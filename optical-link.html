@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a four-test C++ suite that measured the receiver's limits." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=12" />
+<link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
 <header class="nav">
@@ -285,16 +285,33 @@
       <p><b>Why:</b> the end-to-end proof that the link carries real data reliably at the speed chosen in Test 3.</p>
     </div>
     <div class="replay" id="replay">
-      <div class="replay-bar"><span class="dots"><i></i><i></i><i></i></span><span>serial monitor · replay of logged run</span><button type="button" id="rp-btn">Pause</button><button type="button" id="rp-restart">Restart</button></div>
+      <div class="replay-bar"><span class="dots"><i></i><i></i><i></i></span><span id="rp-mode-label">serial monitor · replay of logged run</span>
+        <span class="rp-modes" role="group" aria-label="Demo mode"><button type="button" id="rp-mode-replay" class="on">Replay my run</button><button type="button" id="rp-mode-live">Try it yourself</button></span>
+        <button type="button" id="rp-btn">Pause</button></div>
       <div class="replay-stage">
-        <div class="replay-box"><span class="replay-label">ENCODER → LASER (SENT)</span><span class="replay-val" id="rp-sent">0</span></div>
-        <div class="beam" aria-hidden="true"><div class="beam-line"></div><div id="rp-bits"></div></div>
+        <div class="enc-wrap">
+          <svg class="enc" id="rp-enc" viewBox="0 0 160 160" role="slider" tabindex="0" aria-label="Rotary encoder. Drag, scroll or use the arrow keys to turn it; press Enter to reset." aria-valuemin="-99" aria-valuemax="99" aria-valuenow="0">
+            <rect x="8" y="8" width="144" height="144" rx="10" class="enc-pcb"/>
+            <circle cx="22" cy="22" r="5" class="enc-hole"/><circle cx="138" cy="138" r="5" class="enc-hole"/>
+            <g id="rp-ticks"></g>
+            <circle cx="80" cy="80" r="46" class="enc-body"/>
+            <g id="rp-knob"><circle cx="80" cy="80" r="34" class="enc-knob"/><circle cx="80" cy="80" r="30" class="enc-knob-top"/><rect x="76" y="52" width="8" height="26" rx="3" class="enc-flat"/></g>
+          </svg>
+          <span class="replay-label">ENC101 · KY-040</span>
+          <span class="replay-val" id="rp-sent">0</span>
+          <span class="enc-hint" id="rp-hint">drag the knob · click to reset</span>
+        </div>
+        <div class="beam-wrap">
+          <div class="frame" id="rp-frame" aria-hidden="true"></div>
+          <div class="beam" aria-hidden="true"><div class="beam-line"></div><div id="rp-bits"></div></div>
+          <div class="frame-label">D3 → laser → LDR → A0 · 60 ms per bit</div>
+        </div>
         <div class="replay-box"><span class="replay-label">PHOTORESISTOR (RECEIVED)</span><span class="replay-val" id="rp-recv">0</span></div>
       </div>
       <div class="serial" id="rp-serial" aria-live="off"></div>
-      <div class="replay-foot"><span>transfers <b id="rp-count">0</b>/31</span><span>failed <b class="okc">0</b></span><span>bit time <b>60 ms</b></span><span>speed <b>~1.5× real time</b></span></div>
+      <div class="replay-foot"><span>transfers <b id="rp-count">0</b></span><span>failed <b class="okc">0</b></span><span>bit time <b>60 ms</b></span><span id="rp-speed">speed <b>~1.5× real time</b></span></div>
     </div>
-    <p class="chart-note">The values and timestamps are my real logged output. The moving beam is only an illustration of each transfer.</p>
+    <p class="chart-note"><b>Replay my run</b> plays my real logged values and timestamps, with the knob turned to match. <b>Try it yourself</b> lets you turn the knob: it simulates the link using my V1 timing (60 ms bits), with the bit frame simplified to 8 bits. The moving beam is an illustration.</p>
     <div class="callout"><b>What it showed:</b> across this logged run, every value I dialled in, from −6 up to 15 and back to 0, was received exactly as sent, with <b>0 failed transfers</b>. That includes negative values, so the sign is encoded and decoded correctly.</div>
     <details><summary>View raw serial log</summary><a href="assets/log-encoder-demo.png" target="_blank" rel="noopener"><img width="1564" height="1164" src="assets/log-encoder-demo.png" alt="Serial monitor output of the encoder demo showing sent and received values matching with zero failures" class="log-img" /></a></details>
   </div>
@@ -346,10 +363,11 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=12"></script>
-<script src="charts.js?v=12"></script>
-<script src="story.js?v=12"></script>
+<script src="site.js?v=14"></script>
+<script src="charts.js?v=14"></script>
+<script src="encdemo.js?v=14"></script>
+<script src="story.js?v=14"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
-<script type="module" src="model3d.js?v=12"></script>
+<script type="module" src="model3d.js?v=14"></script>
 </body>
 </html>
