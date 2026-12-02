@@ -42,7 +42,7 @@ body {
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 a { color: var(--copper); text-decoration: none; }
 a:hover { color: var(--copper-2); }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 code { font-family: var(--mono); font-size: 0.85em; background: #07100c; border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; color: var(--copper-2); }
 .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .mono { font-family: var(--mono); }
@@ -342,7 +342,7 @@ details[open] .log-img { animation: drop 0.4s var(--ease); }
 .serial { font-family: var(--mono); font-size: 0.8rem; padding: 10px 16px 14px; border-top: 1px solid var(--line); height: 190px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
 .serial div { color: #8fa39a; white-space: nowrap; animation: line-in 0.35s var(--ease); }
 .serial div:last-child { color: var(--text); }
-.serial .t { color: #5f7a6e; }
+.serial .t { color: #7f9a8d; }
 .serial .okv { color: var(--led-green); }
 @keyframes line-in { from { opacity: 0; transform: translateY(6px); } }
 .replay-foot { display: flex; flex-wrap: wrap; gap: 18px; padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
@@ -575,3 +575,41 @@ figure.photo img { aspect-ratio: 4 / 3; object-fit: cover; }
 .story.static .story-text { min-height: 0; }
 .story.static .step { position: relative; top: 0; left: 0; opacity: 1; transform: none; margin-bottom: 14px; }
 .story.static .story-progress { display: none; }
+
+/* ---------- Keyboard focus ---------- */
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 4px; }
+.hs:focus-visible { outline-offset: 0; }
+
+/* ---------- "Now building" status ---------- */
+.now {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line-2); border-radius: 10px; background: rgba(17,27,23,0.85);
+  color: var(--muted); font-size: 0.9rem; max-width: 640px;
+  transition: border-color 0.3s, transform 0.35s var(--ease), color 0.3s;
+}
+.now b { color: var(--text); font-weight: 600; }
+.now:hover { border-color: var(--copper); color: var(--text); transform: translateX(4px); }
+.now-tag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 0.72rem; color: var(--led-amber); border: 1px solid rgba(255,179,71,0.4); border-radius: 5px; padding: 3px 8px; letter-spacing: 0.08em; flex: none; }
+.now .arrow { color: var(--copper); transition: transform 0.35s var(--ease); flex: none; }
+.now:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Project card without its own page ---------- */
+.proj-card.static:hover { transform: none; border-color: var(--line-2); box-shadow: none; }
+.proj-card.static:hover .proj-thumb img { transform: none; }
+
+/* ---------- Lessons cards ---------- */
+.lesson .ref { display: inline-block; margin-bottom: 10px; font-size: 0.7rem; }
+.lesson ul { padding-left: 18px; }
+.lesson li { margin-bottom: 8px; font-size: 0.94rem; color: #c9d4cf; }
+.lesson li strong { display: inline; color: var(--text); margin: 0; }
+
+/* ---------- 404 ---------- */
+.nf { text-align: center; padding: 120px 0 140px; }
+.nf .lead { margin: 0 auto 28px; }
+.nf h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 8px 0 12px; }
+.nf-art { width: min(520px, 90%); margin: 0 auto 28px; display: block; }
+.nf-art .trace { fill: none; stroke: var(--copper); stroke-width: 3; stroke-linecap: round; }
+.nf-art .sw { transform-origin: 190px 70px; animation: sw 2.4s var(--ease) infinite alternate; }
+@keyframes sw { from { transform: rotate(0deg); } to { transform: rotate(-12deg); } }
+.nf-art .node { fill: var(--bg); stroke: var(--copper); stroke-width: 2.5; }
+.nf-art text { fill: var(--muted); font: 600 12px var(--mono); letter-spacing: 0.1em; }

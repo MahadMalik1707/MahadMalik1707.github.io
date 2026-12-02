@@ -4,10 +4,24 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik</title>
-<meta name="description" content="Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo." />
+<meta name="description" content="ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion." />
 <meta name="theme-color" content="#0a100e" />
+<link rel="canonical" href="https://mahadmalik1707.github.io/rep-tracker.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Muhammad Mahad Malik · Portfolio" />
+<meta property="og:title" content="Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik" />
+<meta property="og:description" content="ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion." />
+<meta property="og:url" content="https://mahadmalik1707.github.io/rep-tracker.html" />
+<meta property="og:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Muhammad Mahad Malik, Electrical Engineering, University of Waterloo: portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik" />
+<meta name="twitter:description" content="ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion." />
+<meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=8" />
+<link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 <header class="nav">
@@ -33,7 +47,7 @@
   </div>
 </div>
 <div class="container doc">
-  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#enclosure">3D enclosure</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#enclosure">3D enclosure</a></li><li><a href="#lessons">Lessons</a></li></ol></nav>
   <div class="doc-body">
 
 <section id="overview">
@@ -56,17 +70,31 @@
   <h2><span class="ref">3</span>3D enclosure design</h2>
   <p class="reveal">I designed the wearable enclosure that holds the ESP32 and the sensor in Autodesk Fusion, and it was 3D-printed. It has two parts: a base and a separate lid.</p>
   <div class="grid-2">
-    <figure class="dark reveal"><a href="assets/enclosure-base.webp" target="_blank" rel="noopener"><img src="assets/enclosure-base.webp" alt="Autodesk Fusion model of the rep tracker enclosure base, with internal posts, an end-wall cutout, and side flanges with a slot" /></a><figcaption>Enclosure base: a rectangular shell with internal cylindrical posts, a rectangular cutout in the end wall, and side flanges with a long slot.</figcaption></figure>
-    <figure class="dark reveal" style="--d:.12s"><a href="assets/enclosure-lid.webp" target="_blank" rel="noopener"><img src="assets/enclosure-lid.webp" alt="Autodesk Fusion model of the rep tracker enclosure lid with rounded corners and a stepped lip" /></a><figcaption>Lid: rounded-corner plate with a stepped lip that sits inside the base walls.</figcaption></figure>
+    <figure class="dark reveal"><a href="assets/enclosure-base.webp" target="_blank" rel="noopener"><img width="1772" height="1144" src="assets/enclosure-base.webp" alt="Autodesk Fusion model of the rep tracker enclosure base, with internal posts, an end-wall cutout, and side flanges with a slot" /></a><figcaption>Enclosure base: a rectangular shell with internal cylindrical posts, a rectangular cutout in the end wall, and side flanges with a long slot.</figcaption></figure>
+    <figure class="dark reveal" style="--d:.12s"><a href="assets/enclosure-lid.webp" target="_blank" rel="noopener"><img width="1512" height="774" src="assets/enclosure-lid.webp" alt="Autodesk Fusion model of the rep tracker enclosure lid with rounded corners and a stepped lip" /></a><figcaption>Lid: rounded-corner plate with a stepped lip that sits inside the base walls.</figcaption></figure>
   </div>
   <h4>Design features</h4>
   <div class="grid g2" data-stagger>
     <div class="card"><strong>Internal posts</strong><span class="sub">Locate and support the electronics inside the shell.</span></div>
-    <div class="card"><strong>End-wall cutout</strong><span class="sub">Access to the board, for example the USB port for programming and power.</span></div>
+    <div class="card"><strong>End-wall cutout</strong><span class="sub">Lets the USB cable through, which powers and programs the ESP32 from a laptop.</span></div>
     <div class="card"><strong>Side flanges with a slot</strong><span class="sub">A strap passes through so the device can be worn.</span></div>
     <div class="card"><strong>Stepped-lip lid</strong><span class="sub">Sits inside the walls, keeping it aligned and closing the enclosure.</span></div>
   </div>
   <p class="reveal" style="margin-top:16px">I kept the shapes simple and printable, with flat bases and no large overhangs.</p>
+</section>
+
+<section id="lessons">
+  <h2><span class="ref">4</span>What I learned &amp; what I'd change</h2>
+  <div class="grid g2" data-stagger>
+    <div class="card lesson"><span class="ref">LEARNED</span><ul>
+      <li><strong>How to build a 3D model for a real case.</strong> Designing the rep counter's two-part enclosure in Autodesk Fusion around the ESP32 and sensor, then 3D-printing it.</li>
+    </ul></div>
+    <div class="card lesson"><span class="ref">I'D CHANGE</span><ul>
+      <li><strong>Make it smaller.</strong> Shrink the enclosure's dimensions so the wearable is less bulky.</li>
+      <li><strong>A snugger lid.</strong> Tighten the lid's fit so it doesn't come off as easily.</li>
+      <li><strong>Its own power source.</strong> Add a battery so it doesn't need to be plugged into a laptop.</li>
+    </ul></div>
+  </div>
   <div class="pager"><a href="optical-link.html"><small>← PREVIOUS · P-01</small>Free-Space Optical Data Link</a><a class="next" href="motor-control.html"><small>NEXT · P-03 →</small>Start/Stop Motor Control Circuit</a></div>
 </section>
 
@@ -81,12 +109,12 @@
       <div><small>DRAWN BY</small><span>M. Malik</span></div>
       <div><small>CONTACT</small><span><a href="mailto:mmmalik1707@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/mmahad-malik" target="_blank" rel="noopener">LinkedIn</a></span></div>
       <div><small>REV</small><span>C · <span data-year>2026</span></span></div>
-      <div><small>SHEET</small><span>4 OF 6</span></div>
+      <div><small>SHEET</small><span>4 OF 4</span></div>
     </div>
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=9"></script>
 
 </body>
 </html>
