@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Free-Space Optical Data Link | Muhammad Mahad Malik</title>
-<meta name="description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a four-test C++ suite that measured the receiver's limits." />
+<meta name="description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a five-test C++ suite that measured the receiver's limits." />
 <meta name="theme-color" content="#0a100e" />
 <link rel="canonical" href="https://mahadmalik1707.github.io/optical-link.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Muhammad Mahad Malik · Portfolio" />
 <meta property="og:title" content="Free-Space Optical Data Link | Muhammad Mahad Malik" />
-<meta property="og:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a four-test C++ suite that measured the receiver's limits." />
+<meta property="og:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a five-test C++ suite that measured the receiver's limits." />
 <meta property="og:url" content="https://mahadmalik1707.github.io/optical-link.html" />
 <meta property="og:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -18,10 +18,10 @@
 <meta property="og:image:alt" content="Muhammad Mahad Malik, Electrical Engineering, University of Waterloo: portfolio" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Free-Space Optical Data Link | Muhammad Mahad Malik" />
-<meta name="twitter:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a four-test C++ suite that measured the receiver's limits." />
+<meta name="twitter:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a five-test C++ suite that measured the receiver's limits." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=15" />
+<link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
 <header class="nav">
@@ -41,7 +41,7 @@
     <p class="crumbs"><a href="index.html">home</a> / <a href="projects.html">projects</a> / p-01</p>
     <div class="proj-top" style="justify-content:flex-start;gap:14px"><span class="ref">P-01</span><span class="state"><span class="led amber"></span>V1 complete · V2 in progress</span></div>
     <h1>Free-Space Optical Data Link</h1>
-    <p class="lead">A laser-to-photoresistor data link on an Arduino Nano, with a four-test C++ suite that measured the receiver's limits and set a safe operating speed.</p>
+    <p class="lead">A laser-to-photoresistor data link on an Arduino Nano, with a five-test C++ suite that measured the receiver's limits and set a safe operating speed.</p>
     <div class="meta-row"><span>Role <b>Solo: hardware, firmware, schematic, test</b></span><span>Date <b>Nov 2026 – Present</b></span><span>Tools <b>C++, AutoCAD Electrical</b></span></div>
     <div class="tags"><span class="tag">C++</span><span class="tag">Arduino Nano</span><span class="tag">AutoCAD Electrical</span><span class="tag">Optoelectronics</span><span class="tag">Test automation</span></div>
   </div>
@@ -53,7 +53,7 @@
   <a class="result" href="#build"><span class="r-k">BUILT BY</span><span class="r-v">Solo</span><span class="r-s">every part of V1 →</span></a>
 </div></div>
 <div class="container doc">
-  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#how">How it works</a></li><li><a href="#build">Hardware build</a></li><li><a href="#schematic">Schematic</a></li><li><a href="#testing">Testing</a></li><li><a href="#debugging">Debugging</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#v2">Version 2</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#how">How it works</a></li><li><a href="#build">Hardware build</a></li><li><a href="#schematic">Schematic</a></li><li><a href="#testing">Testing</a></li><li><a href="#debugging">Debugging</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#v2">Version 2</a></li></ol></nav>
   <div class="doc-body">
 
 <section id="overview">
@@ -167,10 +167,10 @@
         <div class="story-progress" id="story-progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="step" data-step="0"><span class="ref">00</span><h3>The system</h3><p>An Arduino Nano in the middle, a rotary encoder as the input, a laser to transmit and a photoresistor to receive. One copper trace in this model stands for each wire in my schematic.</p></div>
         <div class="step" data-step="1"><span class="ref">01 · INPUT</span><h3>Turn the knob</h3><p>The KY-040 encoder sends quadrature pulses on CLK and DT to pins D2 and D4. The Nano counts them to track the knob's position. Here it lands on <b>12</b>.</p></div>
-        <div class="step" data-step="2"><span class="ref">02 · ENCODE</span><h3>Turn the value into bits</h3><p>The Nano breaks the value into a frame of bits. Each bit gets a fixed <b>60 ms</b> slot, the speed my bit-rate sweep proved safe. (The frame here is simplified to 8 bits.)</p></div>
-        <div class="step" data-step="3"><span class="ref">03 · TRANSMIT</span><h3>Send it as light</h3><p>Pin D3 switches the KY-008 laser: on for a 1, off for a 0. The data crosses the gap as pulses of light, with no wire between transmitter and receiver.</p></div>
+        <div class="step" data-step="2"><span class="ref">02 · ENCODE</span><h3>Turn the value into bits</h3><p>Each transfer is a <b>24-bit frame</b>: the value as two bytes, most significant bit first, plus an XOR checksum byte. Each bit gets a fixed <b>60 ms</b> slot, double the fastest error-free speed from my sweep. (Only the low byte is drawn here.)</p></div>
+        <div class="step" data-step="3"><span class="ref">03 · TRANSMIT</span><h3>Send it as light</h3><p>The Nano switches the KY-008 laser: on for a 1, off for a 0. The data crosses the gap as pulses of light, with no wire between transmitter and receiver.</p></div>
         <div class="step" data-step="4"><span class="ref">04 · RECEIVE</span><h3>Read the beam</h3><p>The photoresistor's reading on A0 drops to about <b>25</b> the instant the beam hits it. When the beam goes off it climbs back to about <b>980</b> slowly (~155 ms turn-off vs 0.2 ms turn-on), so each bit needs a long slot.</p></div>
-        <div class="step" data-step="5"><span class="ref">05 · VERIFY</span><h3>Decode and check</h3><p>During each slot the Nano compares the reading to a threshold to recover the bit, rebuilds the value and prints it next to what was sent. In my logged run: <b>0 failed transfers</b>.</p></div>
+        <div class="step" data-step="5"><span class="ref">05 · VERIFY</span><h3>Decode and check</h3><p>At the end of each bit the Nano reads A0 and decides whether it's closer to the calibrated "on" or "off" level. It rebuilds the bytes, checks the checksum, and prints the value next to what was sent. In my logged run: <b>0 failed transfers</b>.</p></div>
       </div>
     </div>
   </div>
@@ -179,7 +179,7 @@
 <section id="build">
   <h2><span class="ref">3</span>Hardware build</h2>
   <p class="reveal">Version 1 is built on a single breadboard. The Nano clone sits on the board, and each module connects to it with jumper wires, matching the wire numbers in the schematic below. Click any photo to enlarge it.</p>
-  <div class="m3 reveal" id="model3d" data-module="model3d.js?v=15">
+  <div class="m3 reveal" id="model3d" data-module="model3d.js?v=18">
     <div class="m3-bar"><span class="ref">3D</span><span>Bench setup · drag to rotate, scroll to zoom, hover a part</span>
       <span class="m3-btns"><button type="button" data-act="beam">Laser: on</button><button type="button" data-act="rotate">Auto-rotate: on</button><button type="button" data-act="reset">Reset view</button></span></div>
     <div class="m3-stage"><div class="m3-loading">Loading 3D model…</div></div>
@@ -242,7 +242,7 @@
       <p><b>Why:</b> to check the beam is aligned, find the "light" and "dark" levels so I can set a detection threshold, and see how the sensor behaves when the beam changes.</p>
     </div>
     <div class="scope reveal" id="scope-live" role="img" aria-label="Oscilloscope-style plot of the logged photoresistor reading (channel 1) and laser state (channel 2). When the laser turns on, the reading falls from about 933 to 24 within one sample. When it turns off, the reading climbs slowly back towards 933 over about 29 samples.">
-      <div class="scope-top"><span class="ch ch1">CH1</span><span>sensor · A0 · 128 counts/div</span><span class="ch ch2">CH2</span><span>laser · D3 · on/off</span><span class="tb">H ≈ 59 ms/div</span><span class="run"><i></i>LOG</span></div>
+      <div class="scope-top"><span class="ch ch1">CH1</span><span>sensor · A0 · 128 counts/div</span><span class="ch ch2">CH2</span><span>laser · on/off</span><span class="tb">H ≈ 59 ms/div</span><span class="run"><i></i>LOG</span></div>
       <div class="scope-screen"></div>
       <div class="scope-meas"><span>CH1 min <b>24</b></span><span>CH1 max <b>933</b></span><span>fall <b>1 sample (≈10 ms)</b></span><span>rise <b>≈29 samples (≈290 ms)</b></span><span class="cur">cursor <b>—</b></span></div>
     </div>
@@ -254,7 +254,7 @@
   <div class="test-card reveal" id="test-2">
     <div class="test-head"><span class="test-num">TEST 2</span><h3>Response timing</h3></div>
     <div class="test-why">
-      <p><b>What it does:</b> repeatedly switches the laser and times how long the sensor takes to cross its threshold after turning on and after turning off. It also reports the "on" and "off" ADC levels for each trial.</p>
+      <p><b>What it does:</b> calibrates the "on" and "off" ADC levels, then switches the laser and times how long the reading takes to move from <b>10% to 90%</b> of the way to its new level, once for turning on and once for turning off. It repeats this every few seconds and prints each round.</p>
       <p><b>Why:</b> to put a number on the slow turn-off seen in Test 1. The slower response sets the shortest time a bit can last, which sets the maximum speed of the link.</p>
     </div>
     <div class="stats">
@@ -275,7 +275,7 @@
   <div class="test-card reveal" id="test-3">
     <div class="test-head"><span class="test-num">TEST 3</span><h3>Bit-rate sweep with error counting</h3></div>
     <div class="test-why">
-      <p><b>What it does:</b> sends 500 known bits at each speed, from 50 ms per bit (20 bit/s) down to 0.5 ms per bit (~1,400 bit/s), and counts how many bits arrive wrong.</p>
+      <p><b>What it does:</b> sends the same 500 pseudo-random bits at each speed, from 50 ms per bit (20 bit/s) down to 0.5 ms per bit (~1,400 bit/s), reading each bit at the end of its slot and counting how many arrive wrong. It re-calibrates before every speed, and the bit rates shown are measured, including code overhead.</p>
       <p><b>Why:</b> to find the fastest speed the link can run with zero errors, measured directly instead of estimated from the timing numbers.</p>
     </div>
     <div class="chart" id="chart-sweep" role="img" aria-label="Column chart of bit error rate against bit rate. 20 and 33 bit/s have 0 percent errors. 40 to 66 bit/s have 25 percent errors, rising to 49 percent at 312 bit/s and above, which is the same as random guessing."></div>
@@ -287,7 +287,7 @@
   <div class="test-card reveal" id="test-4">
     <div class="test-head"><span class="test-num">TEST 4</span><h3>Encoder demo: live data across the beam</h3></div>
     <div class="test-why">
-      <p><b>What it does:</b> reads the rotary encoder's position, sends it over the laser at 60 ms per bit, decodes it at the photoresistor, and prints the sent value, the received value, and a count of failed transfers. Pressing the knob resets the count to zero.</p>
+      <p><b>What it does:</b> decodes the KY-040's quadrature signals to count clicks, then sends the count as a <b>24-bit frame</b> (two bytes plus an XOR checksum byte) at 60 ms per bit. It keeps counting clicks even while bits are being sent. If the checksum fails, it keeps showing the last good value and adds one to the failed count.</p>
       <p><b>Why:</b> the end-to-end proof that the link carries real data reliably at the speed chosen in Test 3.</p>
     </div>
     <div class="replay" id="replay">
@@ -305,21 +305,56 @@
           </svg>
           <span class="replay-label">ENC101 · KY-040</span>
           <span class="replay-val" id="rp-sent">0</span>
-          <span class="enc-hint" id="rp-hint">drag the knob · click to reset</span>
+          <span class="enc-hint" id="rp-hint">drag, scroll or use arrow keys</span>
         </div>
         <div class="beam-wrap">
           <div class="frame" id="rp-frame" aria-hidden="true"></div>
           <div class="beam" aria-hidden="true"><div class="beam-line"></div><div id="rp-bits"></div></div>
-          <div class="frame-label">D3 → laser → LDR → A0 · 60 ms per bit</div>
+          <div class="frame-label">laser → LDR → A0 · 24-bit frame · 60 ms per bit</div>
         </div>
         <div class="replay-box"><span class="replay-label">PHOTORESISTOR (RECEIVED)</span><span class="replay-val" id="rp-recv">0</span></div>
       </div>
       <div class="serial" id="rp-serial" aria-live="off"></div>
       <div class="replay-foot"><span>transfers <b id="rp-count">0</b></span><span>failed <b class="okc">0</b></span><span>bit time <b>60 ms</b></span><span id="rp-speed">speed <b>~1.5× real time</b></span></div>
     </div>
-    <p class="chart-note"><b>Replay my run</b> plays my real logged values and timestamps, with the knob turned to match. <b>Try it yourself</b> lets you turn the knob: it simulates the link using my V1 timing (60 ms bits), with the bit frame simplified to 8 bits. The moving beam is an illustration.</p>
+    <p class="chart-note"><b>Replay my run</b> plays my real logged values and timestamps, with the knob turned to match. <b>Try it yourself</b> lets you turn the knob: it simulates the link with the same 24-bit frame and timing as my code (60 ms bits plus a 200 ms pause, about 1.65 s per transfer), shown at about 1.5× speed. The moving beam is an illustration.</p>
     <div class="callout"><b>What it showed:</b> across this logged run, every value I dialled in, from −6 up to 15 and back to 0, was received exactly as sent, with <b>0 failed transfers</b>. That includes negative values, so the sign is encoded and decoded correctly.</div>
     <details><summary>View raw serial log</summary><a href="assets/log-encoder-demo.png" target="_blank" rel="noopener"><img width="1564" height="1164" src="assets/log-encoder-demo.png" alt="Serial monitor output of the encoder demo showing sent and received values matching with zero failures" class="log-img" /></a></details>
+  </div>
+
+  <div class="test-card reveal" id="test-5">
+    <div class="test-head"><span class="test-num">TEST 5</span><h3>Message transfer: text across the beam</h3></div>
+    <div class="test-why">
+      <p><b>What it does:</b> I type a message (up to 60 characters) into the serial monitor. The Nano calibrates the on/off levels, then sends each character as <b>8 bits, most significant bit first</b>, followed by one <b>XOR checksum byte</b>. Characters are printed as they arrive. At the end it reports the time taken, characters per second, whether the checksum matched, and how many characters came through wrong.</p>
+      <p><b>Why:</b> Test 4 proves the link can carry numbers. This proves it can carry any data, with a checksum to catch errors. It also makes the speed limit easy to feel: at 60 ms per bit, every character takes about half a second.</p>
+    </div>
+    <div class="msg" id="msgdemo">
+      <div class="replay-bar"><span class="dots"><i></i><i></i><i></i></span><span>serial monitor · Test 5 simulation</span>
+        <span class="rp-modes" role="group" aria-label="Speed"><button type="button" class="on" data-speed="1">Real speed</button><button type="button" data-speed="4">4× faster</button></span></div>
+      <form class="msg-input" id="msg-form" autocomplete="off">
+        <span class="msg-prompt">&gt;</span>
+        <input id="msg-text" type="text" maxlength="60" value="Hello World" aria-label="Message to send over the laser link" spellcheck="false" />
+        <button type="submit" id="msg-send">Send</button>
+      </form>
+      <div class="msg-stage">
+        <div class="msg-tx">
+          <span class="replay-label" id="msg-tx-label">TX · LASER</span>
+          <span class="msg-char" id="msg-char">·</span>
+          <span class="msg-code" id="msg-code">ASCII —</span>
+        </div>
+        <div class="beam-wrap">
+          <div class="frame" id="msg-frame" aria-hidden="true"></div>
+          <div class="beam" aria-hidden="true"><div class="beam-line"></div><div id="msg-bits"></div></div>
+          <div class="frame-label" id="msg-progress">ready</div>
+        </div>
+        <div class="msg-rx">
+          <span class="replay-label">SERIAL MONITOR</span>
+          <div class="msg-screen" id="msg-screen" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="replay-foot"><span>characters <b id="msg-count">0/0</b></span><span>bits <b id="msg-nbits">0</b></span><span>air time at 60 ms/bit <b id="msg-time">0.00 s</b></span></div>
+    </div>
+    <p class="chart-note">A simulation that follows my <code>test5_message</code> code: on/off calibration, 8 bits per character (MSB first) at 60 ms per bit, then an XOR checksum byte (starting from 0xA5). <b>Real speed</b> matches how long it takes on the hardware. The output lines are in the same format my code prints. Type your own message and press Send.</p>
   </div>
 
   <div class="callout reveal"><strong>Conclusion:</strong> the photoresistor turns off about 770× more slowly than it turns on, and that limits V1 to about 33 bit/s with zero errors. Version 2, now in progress, replaces it with a BPW34 photodiode and a transimpedance amplifier, which respond far faster, to raise that limit.</div>
@@ -334,8 +369,46 @@
   </div>
 </section>
 
+<section id="firmware">
+  <h2><span class="ref">7</span>Firmware</h2>
+  <p class="reveal">All five tests are one Arduino sketch with a serial menu. Each test lives in its own tab, and only the main tab has <code>setup()</code> and <code>loop()</code>. The code is public on GitHub.</p>
+  <div class="btns reveal" style="margin:14px 0 18px"><a class="btn primary" href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/tree/main/code/optical_test_bench" target="_blank" rel="noopener">View the code on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <figure class="code reveal"><figcaption><span>Sending a byte over the laser, one bit at a time (used by Tests 4 and 5)</span><a href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/optical_test_bench/test4_encoder_link.ino#L66-L83" target="_blank" rel="noopener">test4_encoder_link.ino · lines 66–83 ↗</a></figcaption><pre><code><span class="c">// Send one bit with the laser and read back what the photoresistor saw</span>
+<span class="k">bool</span> <span class="f">sendAndReceiveBit</span>(<span class="k">bool</span> bit) {
+  <span class="f">digitalWrite</span>(LASER, bit);
+  <span class="f">waitAndPollEncoder</span>(demoBitTimeUs);   <span class="c">// hold the bit for one bit time</span>
+  <span class="k">return</span> <span class="f">readBit</span>();
+}
+
+<span class="c">// Send 8 bits, most significant bit first, and rebuild the byte that was received</span>
+<span class="k">byte</span> <span class="f">sendAndReceiveByte</span>(<span class="k">byte</span> out) {
+  <span class="k">byte</span> in = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">7</span>; i &gt;= <span class="n">0</span>; i--) {
+    <span class="k">bool</span> bit = (out &gt;&gt; i) &amp; <span class="n">1</span>;
+    <span class="k">if</span> (<span class="f">sendAndReceiveBit</span>(bit)) {
+      in |= (<span class="n">1</span> &lt;&lt; i);
+    }
+  }
+  <span class="k">return</span> in;
+}</code></pre></figure>
+  <figure class="code reveal"><figcaption><span>Deciding whether a bit is 1 or 0 from the calibrated levels</span><a href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/optical_test_bench/optical_test_bench.ino#L62-L66" target="_blank" rel="noopener">optical_test_bench.ino · lines 62–66 ↗</a></figcaption><pre><code><span class="c">// A reading closer to the &quot;on&quot; level counts as a 1, closer to &quot;off&quot; counts as a 0</span>
+<span class="k">bool</span> <span class="f">readBit</span>() {
+  <span class="k">int</span> v = <span class="f">analogRead</span>(LDR);
+  <span class="k">return</span> <span class="f">abs</span>(v - onLevel) &lt; <span class="f">abs</span>(v - offLevel);
+}</code></pre></figure>
+  <figure class="code reveal"><figcaption><span>The core of the bit-rate sweep (Test 3)</span><a href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/optical_test_bench/test3_bitrate_sweep.ino#L31-L39" target="_blank" rel="noopener">test3_bitrate_sweep.ino · lines 31–39 ↗</a></figcaption><pre><code><span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; SWEEP_BITS; i++) {
+  <span class="k">bool</span> bit = <span class="f">random</span>(<span class="n">2</span>);
+  <span class="f">digitalWrite</span>(LASER, bit);                 <span class="c">// send the bit</span>
+  <span class="k">unsigned</span> <span class="k">long</span> bitStart = <span class="f">micros</span>();
+  <span class="k">while</span> (<span class="f">micros</span>() - bitStart &lt; sweepBitTimesUs[t]) {
+    <span class="c">// hold the bit for one bit time</span>
+  }
+  <span class="k">if</span> (<span class="f">readBit</span>() != bit) errors++;           <span class="c">// read it at the end of the bit</span>
+}</code></pre></figure>
+</section>
+
 <section id="lessons">
-  <h2><span class="ref">7</span>What I learned &amp; what I'd change</h2>
+  <h2><span class="ref">8</span>What I learned &amp; what I'd change</h2>
   <div class="grid g2" data-stagger>
     <div class="card lesson"><span class="ref">LEARNED</span><ul>
       <li><strong>How data is sent through light.</strong> Turning a value into bits, sending each bit as the laser switching on or off, and recovering it on the other side by comparing the sensor reading to a threshold.</li>
@@ -348,7 +421,7 @@
 </section>
 
 <section id="v2">
-  <h2><span class="ref">8</span>Version 2: in progress</h2>
+  <h2><span class="ref">9</span>Version 2: in progress</h2>
   <p class="reveal">The V1 tests showed exactly what to fix, and that's what Version 2 is built around. It uses two Nanos, one transmitting and one receiving, so it becomes a true point-to-point link. It replaces the slow photoresistor with a <strong>BPW34 photodiode</strong> and an <strong>MCP6002 transimpedance amplifier</strong>. The amplifier turns the photodiode's small current into a voltage, and the faster sensor should remove the turn-off delay that limited V1. I'll run the same test suite on it to measure the improvement.</p>
   <div class="pager"><a href="projects.html"><small>← BACK</small>All projects</a><a class="next" href="rep-tracker.html"><small>NEXT · P-02 →</small>Wearable Exercise Rep Tracker</a></div>
 </section>
@@ -369,10 +442,11 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=15"></script>
-<script src="charts.js?v=15"></script>
-<script src="encdemo.js?v=15"></script>
-<script src="story.js?v=15"></script>
+<script src="site.js?v=18"></script>
+<script src="charts.js?v=18"></script>
+<script src="encdemo.js?v=18"></script>
+<script src="msgdemo.js?v=18"></script>
+<script src="story.js?v=18"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 // Test 4 demo for the Optical Data Link page.
 // "Replay my run" plays my real logged values/timestamps; "Try it yourself" lets the visitor turn a
-// KY-040-style encoder (20 detents per turn) and simulates each transfer with V1 timing (60 ms bits).
+// KY-040-style encoder (20 detents per turn). Each transfer follows test4_encoder_link.ino:
+// a 24-bit frame (high byte, low byte, checksum = high ^ low ^ 0xA5), MSB first, 60 ms per bit,
+// then a 200 ms pause (about 1.65 s per transfer, matching the log). Shown at ~1.5x speed.
 (function () {
   const root = document.getElementById("replay");
   if (!root) return;
@@ -22,8 +24,8 @@
     ["22:27:05.099", 0]
   ];
   const DETENT = 18;           // KY-040: 20 detents per revolution
-  const CYCLE = 1100;          // one transfer every ~1.1 s (the log shows ~1.65 s, so ~1.5x real time)
-  const FLIGHT = 880;          // 8 simplified bits, drawn ~2x slower than 8 x 60 ms so they can be seen
+  const CYCLE = 1100;          // (24 x 60 ms + 200 ms) / 1.5
+  const FLIGHT = 960;          // 24 bits x 60 ms / 1.5
   const NS = "http://www.w3.org/2000/svg";
 
   // detent ticks
@@ -35,9 +37,19 @@
     l.setAttribute("class", "enc-tick");
     ticksG.appendChild(l);
   }
-  // frame cells
+  // frame cells: 3 bytes (high, low, checksum)
   const cells = [];
-  for (let i = 0; i < 8; i++) { const c = document.createElement("span"); c.textContent = "0"; frame.appendChild(c); cells.push(c); }
+  ["HIGH", "LOW", "CHECK"].forEach((name) => {
+    const g = document.createElement("div"); g.className = "byte";
+    const row = document.createElement("div"); row.className = "byte-bits";
+    for (let i = 0; i < 8; i++) { const c = document.createElement("span"); c.textContent = "0"; row.appendChild(c); cells.push(c); }
+    const lab = document.createElement("small"); lab.textContent = name;
+    g.appendChild(row); g.appendChild(lab); frame.appendChild(g);
+  });
+  const frameBits = (v) => {
+    const hi = (v >> 8) & 0xff, lo = v & 0xff, ck = hi ^ lo ^ 0xa5;
+    return [hi, lo, ck].map((x) => x.toString(2).padStart(8, "0")).join("");
+  };
 
   let value = 0, shownAngle = 0, mode = "replay", playing = false, started = false;
   let logIdx = 0, timer = null, count = 0, flightTimers = [];
@@ -56,7 +68,7 @@
     value = Math.max(-99, Math.min(99, v));
     sentEl.textContent = value;
     enc.setAttribute("aria-valuenow", value);
-    const b = (value & 0xff).toString(2).padStart(8, "0");
+    const b = frameBits(value);
     cells.forEach((c, i) => { c.textContent = b[i]; c.classList.toggle("one", b[i] === "1"); c.classList.remove("cur"); });
   }
 
@@ -67,10 +79,10 @@
   }
   function transmit(v, ts) {
     flightTimers.forEach(clearTimeout); flightTimers = [];
-    const b = (v & 0xff).toString(2).padStart(8, "0");
+    const b = frameBits(v);
     recvEl.classList.add("wait"); recvBox.classList.remove("flash");   // keep last value, dimmed, while bits are in flight
-    const step = FLIGHT / 8;
-    for (let i = 0; i < 8; i++) {
+    const step = FLIGHT / 24;
+    for (let i = 0; i < 24; i++) {
       flightTimers.push(setTimeout(() => {
         cells.forEach((c, k) => c.classList.toggle("cur", k === i));
         if (b[i] === "1" && !reduce) {
@@ -89,7 +101,7 @@
       line.innerHTML = `<span class="t">${ts} -></span> sent:${v},received:${v},failed:<span class="okv">0</span>`;
       serial.appendChild(line);
       while (serial.children.length > 9) serial.removeChild(serial.firstChild);
-    }, FLIGHT + 150));
+    }, FLIGHT + 20));
   }
 
   // ----- modes -----
@@ -114,9 +126,9 @@
     serial.innerHTML = ""; count = 0; countEl.textContent = 0;
     bReplay.classList.toggle("on", m === "replay"); bLive.classList.toggle("on", m === "live");
     modeLabel.textContent = m === "replay" ? "serial monitor · replay of logged run" : "serial monitor · live simulation";
-    speedEl.innerHTML = m === "replay" ? "speed <b>~1.5× real time</b>" : "bits <b>shown ~2× slower</b>";
+    speedEl.innerHTML = "speed <b>~1.5× real time</b>";
     if (m === "replay") { logIdx = 0; setValue(0); }
-    else { hint.textContent = "drag the knob · click to reset"; }
+    else { hint.textContent = "drag, scroll or use arrow keys"; }
     play();
   }
   bReplay.addEventListener("click", () => setMode("replay"));
@@ -134,7 +146,7 @@
   function reset() {
     if (mode !== "live") setMode("live");
     setValue(0);
-    hint.textContent = "SW pressed → reset to 0";
+    hint.textContent = "reset to 0";
   }
   let drag = null;
   const angleAt = (e) => {
