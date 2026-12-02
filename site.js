@@ -105,3 +105,51 @@
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
+
+// Lightbox for [data-lightbox] links, grouped by attribute value.
+(function () {
+  const links = Array.from(document.querySelectorAll("a[data-lightbox]"));
+  if (!links.length) return;
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<button class="lb-btn lb-close" aria-label="Close">✕</button><button class="lb-btn lb-prev" aria-label="Previous photo">‹</button><button class="lb-btn lb-next" aria-label="Next photo">›</button><figure><img alt="" /><figcaption></figcaption></figure>';
+  document.body.appendChild(box);
+  const img = box.querySelector("img"), cap = box.querySelector("figcaption");
+  let group = [], idx = 0, lastFocus = null;
+  function render(dir) {
+    const a = group[idx];
+    img.classList.remove("swap"); void img.offsetWidth;
+    img.style.setProperty("--dir", (dir || 0) * 24 + "px");
+    img.src = a.getAttribute("href");
+    img.alt = (a.querySelector("img") || {}).alt || "";
+    cap.innerHTML = `<span class="lb-count">${idx + 1}/${group.length}</span>` + (a.dataset.caption || "");
+    if (dir) img.classList.add("swap");
+    box.querySelector(".lb-prev").style.display = box.querySelector(".lb-next").style.display = group.length > 1 ? "" : "none";
+  }
+  function open(a) {
+    group = links.filter((l) => l.dataset.lightbox === a.dataset.lightbox);
+    // de-duplicate by href, keep first occurrence
+    group = group.filter((l, i) => group.findIndex((m) => m.getAttribute("href") === l.getAttribute("href")) === i);
+    idx = Math.max(0, group.findIndex((l) => l.getAttribute("href") === a.getAttribute("href")));
+    lastFocus = document.activeElement;
+    render(0);
+    box.classList.add("open");
+    document.body.style.overflow = "hidden";
+    box.querySelector(".lb-close").focus();
+  }
+  function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  function step(d) { idx = (idx + d + group.length) % group.length; render(d); }
+  links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(a); }));
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-prev").addEventListener("click", () => step(-1));
+  box.querySelector(".lb-next").addEventListener("click", () => step(1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+})();
