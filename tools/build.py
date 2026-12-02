@@ -6,7 +6,7 @@ Edit page content HERE, not in the generated *.html files."""
 import pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1])
-V = "21"  # cache-busting version for CSS/JS
+V = "23"  # cache-busting version for CSS/JS
 
 EMAIL = "mmmalik1707@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mmahad-malik"
@@ -112,8 +112,8 @@ PROJECTS = [
     dict(slug="rep-tracker.html", ref="P-02", title="Wearable Exercise Rep Tracker",
          status=("green", "Built & demoed · ECE 198"), date="Fall 2026",
          thumb='<div class="proj-thumb dark"><img src="assets/thumb-case-3d.webp" alt="3D model of the rep tracker enclosure with the lid on" /></div>',
-         summary="Team of four. A wearable that counts reps and checks form for CCCARE instructors. I wrote the ESP32 firmware for the MPU-6050 IMU and designed the 3D-printed enclosure in Fusion.",
-         tags=["ESP32", "C++", "MPU-6050 · I2C", "Autodesk Fusion", "3D printing"]),
+         summary="Team of four. Wearable bands that count reps and check form in CCCARE exercise classes, with a live instructor dashboard. I wrote the ESP32 band and hub firmware, the dashboard, and designed the 3D-printed enclosure.",
+         tags=["ESP32", "C++", "MPU-6050 · I2C", "ESP-NOW", "Sensor fusion", "Autodesk Fusion"]),
     dict(slug="motor-control.html", ref="P-03", title="Start/Stop Motor Control Circuit",
          status=("green", "Drawing complete"), date="Nov 2026",
          thumb='<div class="proj-thumb"><img class="contain" src="assets/motor-starter-schematic.png" alt="Ladder diagram of a start/stop motor circuit" /></div>',
@@ -213,14 +213,14 @@ def _hl_line(line):
     if sep:
         code += '<span class="c">' + _html.escape(sep + comment) + "</span>"
     return code
-def snippet(fname, start_marker, end_marker, title, extra=0):
-    src = (CODE_DIR / fname).read_text(encoding="utf-8").splitlines()
+def snippet(fname, start_marker, end_marker, title, extra=0, folder="optical_test_bench"):
+    src = (OUT / "code" / folder / fname).read_text(encoding="utf-8").splitlines()
     i = next(k for k, l in enumerate(src) if start_marker in l)
     j = next(k for k in range(i, len(src)) if end_marker in src[k]) + extra
     import textwrap as _tw
     body = "\n".join(_hl_line(l) for l in _tw.dedent("\n".join(src[i:j + 1])).splitlines())
-    gh = f"https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/optical_test_bench/{fname}#L{i+1}-L{j+1}"
-    return f'''<figure class="code reveal"><figcaption><span>{title}</span><a href="{gh}" target="_blank" rel="noopener">{fname} · lines {i+1}–{j+1} ↗</a></figcaption><pre><code>{body}</code></pre></figure>'''
+    gh = f"https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/{folder}/{fname}#L{i+1}-L{j+1}"
+    return f'''<figure class="code reveal"><figcaption><span>{title}</span><a href="{gh}" target="_blank" rel="noopener">{fname.split("/")[-1]} · lines {i+1}–{j+1} ↗</a></figcaption><pre><code>{body}</code></pre></figure>'''
 
 # ------------------------------------------------------------------ HOME
 HERO_BG = '''<svg class="hero-bg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -759,30 +759,81 @@ P = PROJECTS[1]
 rep_sections = f'''
 <section id="overview">
   <h2><span class="ref">1</span>Overview</h2>
-  <p class="reveal">For ECE 198 (Project Studio), our team of four built and demoed a wearable that counts exercise repetitions and checks movement quality. It was designed for <strong>CCCARE</strong> instructors, so they can track a participant's reps and form during a session.</p>
+  <p class="reveal">For ECE 198 (Project Studio), our team of four built and demoed a wearable system for <strong>CCCARE</strong> exercise classes. Each participant wears a band that counts their reps and checks their form, and the instructor sees the whole class live on an iPad, with alerts for anyone who needs help.</p>
+  <p class="reveal">I wrote the firmware for the bands and the hub, the instructor dashboard and a sensor test sketch, and I designed the 3D-printed enclosure.</p>
   <h4>System summary</h4>
   {spec("REP TRACKER · SYSTEM", [
-      ("Microcontroller", "ESP32"),
-      ("Motion sensor", "MPU-6050 6-axis IMU"),
-      ("Sensor interface", "I2C"),
-      ("Firmware", "C++"),
-      ("Enclosure", "2-part, 3D-printed (Fusion)"),
-      ("Enclosure size", "82 × 53.5 × 33.1 mm (lid on)"),
+      ("Band", "ESP32 + MPU-6050 6-axis IMU (I2C, 400 kHz)"),
+      ("Sensor sampling", "100 Hz"),
+      ("Band → hub radio", "ESP-NOW broadcast · 10 status packets/s"),
+      ("Hub", "ESP32 · own Wi-Fi hotspot + web server"),
+      ("Class size", "up to 30 bands per hub"),
+      ("Firmware", "C++ (Arduino, esp32 core)"),
+      ("Enclosure", "2-part, 3D-printed (Fusion) · 82 × 53.5 × 33.1 mm"),
       ("Team", "4 students · ECE 198"),
-      ("My roles", "Firmware · enclosure design"),
+      ("My roles", "Band & hub firmware · dashboard · enclosure"),
   ], "DS-02")}
 </section>
 
+<section id="system">
+  <h2><span class="ref">2</span>How the system fits together</h2>
+  <div class="arch reveal" aria-label="System diagram: bands send status over ESP-NOW to the hub, which serves the dashboard to an iPad over its own Wi-Fi">
+    <div class="arch-node"><span class="ref">BAND × up to 30</span><strong>ESP32 + MPU-6050</strong><span class="sub">Reads the IMU 100×/s, works out the limb angle, counts and judges every rep</span></div>
+    <div class="arch-link"><span>ESP-NOW broadcast</span><i></i><span>status 10×/s →<br>← commands</span></div>
+    <div class="arch-node"><span class="ref">HUB</span><strong>ESP32</strong><span class="sub">Collects every band, runs its own Wi-Fi hotspot and serves the dashboard</span></div>
+    <div class="arch-link"><span>Wi-Fi hotspot · HTTP</span><i></i><span>live data 4×/s →<br>← commands</span></div>
+    <div class="arch-node"><span class="ref">IPAD</span><strong>Instructor dashboard</strong><span class="sub">A live card per participant, with alerts for who needs help</span></div>
+  </div>
+  <div class="grid g3" data-stagger style="margin-top:16px">
+    <div class="card"><strong>No internet needed</strong><span class="sub">The hub makes its own Wi-Fi network, so it works in any room. Bands use ESP-NOW broadcast, so there's no pairing: each band just has an ID from 1 to 30.</span></div>
+    <div class="card"><strong>Reliable commands</strong><span class="sub">Calibrate and start-set are sent 3 times with a sequence number, and bands ignore repeats. Each band reports its settings version, and the hub quietly re-sends settings to any band that missed them.</span></div>
+    <div class="card"><strong>Feedback on the band</strong><span class="sub">The band's LED blinks short after a good rep and long after a flagged one, so participants get feedback without looking at a screen.</span></div>
+  </div>
+</section>
+
+<section id="reps">
+  <h2><span class="ref">3</span>How a rep is counted and judged</h2>
+  <div class="grid g3" data-stagger>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">1 · CALIBRATE</span><strong>Record "rest"</strong><span class="sub">Hold still for about 2 s. The band averages 150 readings to record which way gravity points at rest and the gyro's zero offset, and retries if you moved.</span></div>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">2 · TRACK</span><strong>Sensor fusion</strong><span class="sub">A complementary filter (98% gyro, 2% accelerometer) tracks gravity's direction. The limb angle is the angle between that and the rest direction, so it works however the band is strapped on.</span></div>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">3 · COUNT</span><strong>State machine</strong><span class="sub">A rep starts when the angle passes 30% of the target and ends when it falls below 15%. Using two thresholds (hysteresis) stops small wobbles from counting as reps.</span></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">Each finished rep is checked against the instructor's settings and flagged as <b>range too small</b> (below 85% of the target angle), <b>too far</b> (more than 40° past it), <b>too fast</b> (too quick or jerky) or <b>too slow</b>. Try it below: the simulation runs the same counting and judging logic as the band firmware.</p>
+  <div class="repsim reveal" id="repsim">
+    <div class="replay-bar"><span class="dots"><i></i><i></i><i></i></span><span>band firmware · rep logic simulation · target 90°</span><button type="button" id="rs-pause">Pause</button></div>
+    <div class="rs-chart" id="rs-chart"></div>
+    <div class="rs-controls">
+      <label>Height <b id="rs-h-v">90°</b><input type="range" id="rs-h" min="20" max="160" value="90" /></label>
+      <label>Time <b id="rs-t-v">3.0 s</b><input type="range" id="rs-t" min="6" max="80" value="30" /></label>
+      <button type="button" id="rs-go" class="rs-go">Do this rep</button>
+      <span class="rs-tally">reps <b id="rs-reps">0</b> · good <b id="rs-good">0</b></span>
+    </div>
+    <div class="serial" id="rs-serial" aria-live="polite"></div>
+  </div>
+  <p class="chart-note">A simulation: the angle traces are generated, but the counting and judging code is a line-for-line port of <code>RepCounter</code> from my <code>motion.h</code>, run at 100 Hz with the default settings (target 90°, 1.2–6 s per rep, max 300°/s). The output lines use the same format the band prints over serial.</p>
+</section>
+
+<section id="dashboard">
+  <h2><span class="ref">4</span>Instructor dashboard</h2>
+  <p class="reveal">The hub serves this page to the instructor's iPad. Participants who need help are sorted to the top and listed in a red banner, and an optional chime sounds. The instructor can pick an exercise preset, send settings to every band, calibrate everyone, restart a set, and give individual participants their own dose or target angle.</p>
+  <div class="dash reveal">
+    <div class="replay-bar"><span class="dots"><i></i><i></i><i></i></span><span>live demo · the real dashboard file in its built-in demo mode</span><a href="code/ece198-rep-tracker/dashboard.html?demo" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <iframe src="code/ece198-rep-tracker/dashboard.html?demo" title="CCCARE class monitor dashboard, demo mode with simulated bands" loading="lazy"></iframe>
+  </div>
+  <p class="chart-note">This is the actual dashboard I wrote, unchanged. Away from the hub it switches to demo mode: 12 simulated participants with made-up names who behave like real bands, including someone with small reps, someone going too fast, one who stops early and one who goes offline. Tap a card to set someone's own dose.</p>
+</section>
+
 <section id="firmware">
-  <h2><span class="ref">2</span>Firmware</h2>
-  <ul class="reveal">
-    <li>Wrote the ESP32 firmware in C++ to read the <strong>MPU-6050</strong> 6-axis IMU (3-axis accelerometer and 3-axis gyroscope) over <strong>I2C</strong>.</li>
-    <li>Used the motion data to detect each repetition and to check movement quality (form).</li>
-  </ul>
+  <h2><span class="ref">5</span>Firmware</h2>
+  <p class="reveal">Three programs: <code>band</code> (one per participant), <code>hub</code> (one per class) and <code>band_uno_test</code>, which runs the same rep maths on an Arduino Uno so the sensor and logic could be tested before the ESP32s arrived. The movement maths lives in <code>motion.h</code>, plain C++ with no Arduino calls, so it can be tested on a laptop.</p>
+  <div class="btns reveal" style="margin:14px 0 18px"><a class="btn primary" href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/tree/main/code/ece198-rep-tracker" target="_blank" rel="noopener">View the code on GitHub {ICON["arrow"]}</a></div>
+  {snippet("band/motion.h", "  // accelG in g, gyroDps in deg/s", "g = pred;", "Sensor fusion: tracking which way gravity points (complementary filter)", extra=2, folder="ece198-rep-tracker")}
+  {snippet("band/motion.h", "    // Back near rest: the rep is over.", "if (dur > cfg.maxRepMs)", "Judging a finished rep", folder="ece198-rep-tracker")}
+  {snippet("band/protocol.h", "// Band -> hub, sent 10 times per second.", "} StatusPacket;", "The status packet each band broadcasts 10 times a second", folder="ece198-rep-tracker")}
 </section>
 
 <section id="enclosure">
-  <h2><span class="ref">3</span>3D enclosure design</h2>
+  <h2><span class="ref">6</span>3D enclosure design</h2>
   <p class="reveal">I designed the wearable enclosure that holds the ESP32 and the sensor in Autodesk Fusion, and it was 3D-printed. It has two parts: a base and a separate lid. The model below is loaded straight from my Fusion STL exports, so the geometry and dimensions are exact.</p>
   <div class="m3 reveal" id="case3d" data-module="case3d.js?v={V}">
     <div class="m3-bar"><span class="ref">3D</span><span>Enclosure · drag to rotate, scroll to zoom</span>
@@ -806,7 +857,7 @@ rep_sections = f'''
 </section>
 
 <section id="lessons">
-  <h2><span class="ref">4</span>What I learned &amp; what I'd change</h2>
+  <h2><span class="ref">7</span>What I learned &amp; what I'd change</h2>
   <div class="grid g2" data-stagger>
     <div class="card lesson"><span class="ref">LEARNED</span><ul>
       <li><strong>How to build a 3D model for a real case.</strong> Designing the rep counter's two-part enclosure in Autodesk Fusion around the ESP32 and sensor, then 3D-printing it.</li>
@@ -820,9 +871,16 @@ rep_sections = f'''
   {pager(1)}
 </section>
 '''
-rep_page = page_head(P, "A wearable for CCCARE instructors that counts exercise reps and checks movement quality, built by a team of four for ECE 198.",
-                     [("Role", "Firmware & enclosure design"), ("Date", P["date"]), ("Team", "4")]) + doc(
-    [("overview", "Overview"), ("firmware", "Firmware"), ("enclosure", "3D enclosure"), ("lessons", "Lessons")], rep_sections)
+REP_RESULTS = '''<div class="container"><div class="results" data-stagger aria-label="Key facts">
+  <a class="result" href="#reps"><span class="r-k">SENSOR SAMPLING</span><span class="r-v">100<small> Hz</small></span><span class="r-s">IMU read and fused on the band →</span></a>
+  <a class="result" href="#system"><span class="r-k">CLASS SIZE</span><span class="r-v">30<small> bands</small></span><span class="r-s">per hub, over ESP-NOW →</span></a>
+  <a class="result" href="#reps"><span class="r-k">FORM CHECKS</span><span class="r-v">4<small> per rep</small></span><span class="r-s">range, over-extension, speed →</span></a>
+  <a class="result" href="#dashboard"><span class="r-k">INTERNET NEEDED</span><span class="r-v">None</span><span class="r-s">hub runs its own Wi-Fi →</span></a>
+</div></div>
+'''
+rep_page = page_head(P, "Wearable bands that count exercise reps and check form, plus a hub and live instructor dashboard for CCCARE classes. Built by a team of four for ECE 198.",
+                     [("Role", "Firmware, dashboard & enclosure"), ("Date", P["date"]), ("Team", "4")]) + REP_RESULTS + doc(
+    [("overview", "Overview"), ("system", "System"), ("reps", "Rep counting"), ("dashboard", "Dashboard"), ("firmware", "Firmware"), ("enclosure", "3D enclosure"), ("lessons", "Lessons")], rep_sections)
 
 # ------------------------------------------------------------------ MOTOR CONTROL
 P = PROJECTS[2]
@@ -893,7 +951,7 @@ notfound_body = f'''
 desc = "Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo: embedded C++, AutoCAD Electrical schematics, 3D-printed enclosures and test data."
 DESCS = {
     "optical-link.html": "A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a five-test C++ suite that measured the receiver's limits.",
-    "rep-tracker.html": "ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion.",
+    "rep-tracker.html": "ECE 198 team project: ESP32 + MPU-6050 bands that count reps and check form, an ESP-NOW hub with its own Wi-Fi, a live instructor dashboard, and a 3D-printed enclosure.",
     "motor-control.html": "A conveyor-motor start/stop circuit with seal-in and overload protection, drawn as an AutoCAD Electrical ladder diagram.",
 }
 n = 1 + len([p for p in PROJECTS if p.get("slug")])
@@ -901,7 +959,7 @@ pages = [
     ("index.html", "Muhammad Mahad Malik | Electrical Engineering Co-op", "Home", home_body, 1, ""),
     ("projects.html", "Projects | Muhammad Mahad Malik", "Projects", projects_body, 2, ""),
     ("optical-link.html", "Free-Space Optical Data Link | Muhammad Mahad Malik", "Projects", optical_page, 3, f'<script src="charts.js?v={V}"></script>\n<script src="schematic.js?v={V}"></script>\n<script src="encdemo.js?v={V}"></script>\n<script src="msgdemo.js?v={V}"></script>\n<script src="story.js?v={V}"></script>\n<script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}}}</script>'),
-    ("rep-tracker.html", "Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik", "Projects", rep_page, 4, f'<script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}}}</script>'),
+    ("rep-tracker.html", "Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik", "Projects", rep_page, 4, f'<script src="repsim.js?v={V}"></script>\n<script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}}}</script>'),
     ("motor-control.html", "Start/Stop Motor Control | Muhammad Mahad Malik", "Projects", motor_page, 5, f'<script src="schematic.js?v={V}"></script>'),
     ("404.html", "Page not found | Muhammad Mahad Malik", "", notfound_body, "—", ""),
 ]

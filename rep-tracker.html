@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik</title>
-<meta name="description" content="ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion." />
+<meta name="description" content="ECE 198 team project: ESP32 + MPU-6050 bands that count reps and check form, an ESP-NOW hub with its own Wi-Fi, a live instructor dashboard, and a 3D-printed enclosure." />
 <meta name="theme-color" content="#0a100e" />
 <link rel="canonical" href="https://mahadmalik1707.github.io/rep-tracker.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Muhammad Mahad Malik · Portfolio" />
 <meta property="og:title" content="Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik" />
-<meta property="og:description" content="ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion." />
+<meta property="og:description" content="ECE 198 team project: ESP32 + MPU-6050 bands that count reps and check form, an ESP-NOW hub with its own Wi-Fi, a live instructor dashboard, and a 3D-printed enclosure." />
 <meta property="og:url" content="https://mahadmalik1707.github.io/rep-tracker.html" />
 <meta property="og:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -18,10 +18,10 @@
 <meta property="og:image:alt" content="Muhammad Mahad Malik, Electrical Engineering, University of Waterloo: portfolio" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik" />
-<meta name="twitter:description" content="ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion." />
+<meta name="twitter:description" content="ECE 198 team project: ESP32 + MPU-6050 bands that count reps and check form, an ESP-NOW hub with its own Wi-Fi, a live instructor dashboard, and a 3D-printed enclosure." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=21" />
+<link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
 <header class="nav">
@@ -41,35 +41,138 @@
     <p class="crumbs"><a href="index.html">home</a> / <a href="projects.html">projects</a> / p-02</p>
     <div class="proj-top" style="justify-content:flex-start;gap:14px"><span class="ref">P-02</span><span class="state"><span class="led "></span>Built & demoed · ECE 198</span></div>
     <h1>Wearable Exercise Rep Tracker</h1>
-    <p class="lead">A wearable for CCCARE instructors that counts exercise reps and checks movement quality, built by a team of four for ECE 198.</p>
-    <div class="meta-row"><span>Role <b>Firmware & enclosure design</b></span><span>Date <b>Fall 2026</b></span><span>Team <b>4</b></span></div>
-    <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">MPU-6050 · I2C</span><span class="tag">Autodesk Fusion</span><span class="tag">3D printing</span></div>
+    <p class="lead">Wearable bands that count exercise reps and check form, plus a hub and live instructor dashboard for CCCARE classes. Built by a team of four for ECE 198.</p>
+    <div class="meta-row"><span>Role <b>Firmware, dashboard & enclosure</b></span><span>Date <b>Fall 2026</b></span><span>Team <b>4</b></span></div>
+    <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">MPU-6050 · I2C</span><span class="tag">ESP-NOW</span><span class="tag">Sensor fusion</span><span class="tag">Autodesk Fusion</span></div>
   </div>
 </div>
+<div class="container"><div class="results" data-stagger aria-label="Key facts">
+  <a class="result" href="#reps"><span class="r-k">SENSOR SAMPLING</span><span class="r-v">100<small> Hz</small></span><span class="r-s">IMU read and fused on the band →</span></a>
+  <a class="result" href="#system"><span class="r-k">CLASS SIZE</span><span class="r-v">30<small> bands</small></span><span class="r-s">per hub, over ESP-NOW →</span></a>
+  <a class="result" href="#reps"><span class="r-k">FORM CHECKS</span><span class="r-v">4<small> per rep</small></span><span class="r-s">range, over-extension, speed →</span></a>
+  <a class="result" href="#dashboard"><span class="r-k">INTERNET NEEDED</span><span class="r-v">None</span><span class="r-s">hub runs its own Wi-Fi →</span></a>
+</div></div>
 <div class="container doc">
-  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#enclosure">3D enclosure</a></li><li><a href="#lessons">Lessons</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#system">System</a></li><li><a href="#reps">Rep counting</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#enclosure">3D enclosure</a></li><li><a href="#lessons">Lessons</a></li></ol></nav>
   <div class="doc-body">
 
 <section id="overview">
   <h2><span class="ref">1</span>Overview</h2>
-  <p class="reveal">For ECE 198 (Project Studio), our team of four built and demoed a wearable that counts exercise repetitions and checks movement quality. It was designed for <strong>CCCARE</strong> instructors, so they can track a participant's reps and form during a session.</p>
+  <p class="reveal">For ECE 198 (Project Studio), our team of four built and demoed a wearable system for <strong>CCCARE</strong> exercise classes. Each participant wears a band that counts their reps and checks their form, and the instructor sees the whole class live on an iPad, with alerts for anyone who needs help.</p>
+  <p class="reveal">I wrote the firmware for the bands and the hub, the instructor dashboard and a sensor test sketch, and I designed the 3D-printed enclosure.</p>
   <h4>System summary</h4>
   <div class="spec reveal"><div class="spec-title"><span>REP TRACKER · SYSTEM</span><span>DS-02</span></div>
-<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Microcontroller</td><td class="v">ESP32</td></tr><tr><td>Motion sensor</td><td class="v">MPU-6050 6-axis IMU</td></tr><tr><td>Sensor interface</td><td class="v">I2C</td></tr><tr><td>Firmware</td><td class="v">C++</td></tr><tr><td>Enclosure</td><td class="v">2-part, 3D-printed (Fusion)</td></tr><tr><td>Enclosure size</td><td class="v">82 × 53.5 × 33.1 mm (lid on)</td></tr><tr><td>Team</td><td class="v">4 students · ECE 198</td></tr><tr><td>My roles</td><td class="v">Firmware · enclosure design</td></tr></tbody></table></div></div>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Band</td><td class="v">ESP32 + MPU-6050 6-axis IMU (I2C, 400 kHz)</td></tr><tr><td>Sensor sampling</td><td class="v">100 Hz</td></tr><tr><td>Band → hub radio</td><td class="v">ESP-NOW broadcast · 10 status packets/s</td></tr><tr><td>Hub</td><td class="v">ESP32 · own Wi-Fi hotspot + web server</td></tr><tr><td>Class size</td><td class="v">up to 30 bands per hub</td></tr><tr><td>Firmware</td><td class="v">C++ (Arduino, esp32 core)</td></tr><tr><td>Enclosure</td><td class="v">2-part, 3D-printed (Fusion) · 82 × 53.5 × 33.1 mm</td></tr><tr><td>Team</td><td class="v">4 students · ECE 198</td></tr><tr><td>My roles</td><td class="v">Band & hub firmware · dashboard · enclosure</td></tr></tbody></table></div></div>
+</section>
+
+<section id="system">
+  <h2><span class="ref">2</span>How the system fits together</h2>
+  <div class="arch reveal" aria-label="System diagram: bands send status over ESP-NOW to the hub, which serves the dashboard to an iPad over its own Wi-Fi">
+    <div class="arch-node"><span class="ref">BAND × up to 30</span><strong>ESP32 + MPU-6050</strong><span class="sub">Reads the IMU 100×/s, works out the limb angle, counts and judges every rep</span></div>
+    <div class="arch-link"><span>ESP-NOW broadcast</span><i></i><span>status 10×/s →<br>← commands</span></div>
+    <div class="arch-node"><span class="ref">HUB</span><strong>ESP32</strong><span class="sub">Collects every band, runs its own Wi-Fi hotspot and serves the dashboard</span></div>
+    <div class="arch-link"><span>Wi-Fi hotspot · HTTP</span><i></i><span>live data 4×/s →<br>← commands</span></div>
+    <div class="arch-node"><span class="ref">IPAD</span><strong>Instructor dashboard</strong><span class="sub">A live card per participant, with alerts for who needs help</span></div>
+  </div>
+  <div class="grid g3" data-stagger style="margin-top:16px">
+    <div class="card"><strong>No internet needed</strong><span class="sub">The hub makes its own Wi-Fi network, so it works in any room. Bands use ESP-NOW broadcast, so there's no pairing: each band just has an ID from 1 to 30.</span></div>
+    <div class="card"><strong>Reliable commands</strong><span class="sub">Calibrate and start-set are sent 3 times with a sequence number, and bands ignore repeats. Each band reports its settings version, and the hub quietly re-sends settings to any band that missed them.</span></div>
+    <div class="card"><strong>Feedback on the band</strong><span class="sub">The band's LED blinks short after a good rep and long after a flagged one, so participants get feedback without looking at a screen.</span></div>
+  </div>
+</section>
+
+<section id="reps">
+  <h2><span class="ref">3</span>How a rep is counted and judged</h2>
+  <div class="grid g3" data-stagger>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">1 · CALIBRATE</span><strong>Record "rest"</strong><span class="sub">Hold still for about 2 s. The band averages 150 readings to record which way gravity points at rest and the gyro's zero offset, and retries if you moved.</span></div>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">2 · TRACK</span><strong>Sensor fusion</strong><span class="sub">A complementary filter (98% gyro, 2% accelerometer) tracks gravity's direction. The limb angle is the angle between that and the rest direction, so it works however the band is strapped on.</span></div>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">3 · COUNT</span><strong>State machine</strong><span class="sub">A rep starts when the angle passes 30% of the target and ends when it falls below 15%. Using two thresholds (hysteresis) stops small wobbles from counting as reps.</span></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">Each finished rep is checked against the instructor's settings and flagged as <b>range too small</b> (below 85% of the target angle), <b>too far</b> (more than 40° past it), <b>too fast</b> (too quick or jerky) or <b>too slow</b>. Try it below: the simulation runs the same counting and judging logic as the band firmware.</p>
+  <div class="repsim reveal" id="repsim">
+    <div class="replay-bar"><span class="dots"><i></i><i></i><i></i></span><span>band firmware · rep logic simulation · target 90°</span><button type="button" id="rs-pause">Pause</button></div>
+    <div class="rs-chart" id="rs-chart"></div>
+    <div class="rs-controls">
+      <label>Height <b id="rs-h-v">90°</b><input type="range" id="rs-h" min="20" max="160" value="90" /></label>
+      <label>Time <b id="rs-t-v">3.0 s</b><input type="range" id="rs-t" min="6" max="80" value="30" /></label>
+      <button type="button" id="rs-go" class="rs-go">Do this rep</button>
+      <span class="rs-tally">reps <b id="rs-reps">0</b> · good <b id="rs-good">0</b></span>
+    </div>
+    <div class="serial" id="rs-serial" aria-live="polite"></div>
+  </div>
+  <p class="chart-note">A simulation: the angle traces are generated, but the counting and judging code is a line-for-line port of <code>RepCounter</code> from my <code>motion.h</code>, run at 100 Hz with the default settings (target 90°, 1.2–6 s per rep, max 300°/s). The output lines use the same format the band prints over serial.</p>
+</section>
+
+<section id="dashboard">
+  <h2><span class="ref">4</span>Instructor dashboard</h2>
+  <p class="reveal">The hub serves this page to the instructor's iPad. Participants who need help are sorted to the top and listed in a red banner, and an optional chime sounds. The instructor can pick an exercise preset, send settings to every band, calibrate everyone, restart a set, and give individual participants their own dose or target angle.</p>
+  <div class="dash reveal">
+    <div class="replay-bar"><span class="dots"><i></i><i></i><i></i></span><span>live demo · the real dashboard file in its built-in demo mode</span><a href="code/ece198-rep-tracker/dashboard.html?demo" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <iframe src="code/ece198-rep-tracker/dashboard.html?demo" title="CCCARE class monitor dashboard, demo mode with simulated bands" loading="lazy"></iframe>
+  </div>
+  <p class="chart-note">This is the actual dashboard I wrote, unchanged. Away from the hub it switches to demo mode: 12 simulated participants with made-up names who behave like real bands, including someone with small reps, someone going too fast, one who stops early and one who goes offline. Tap a card to set someone's own dose.</p>
 </section>
 
 <section id="firmware">
-  <h2><span class="ref">2</span>Firmware</h2>
-  <ul class="reveal">
-    <li>Wrote the ESP32 firmware in C++ to read the <strong>MPU-6050</strong> 6-axis IMU (3-axis accelerometer and 3-axis gyroscope) over <strong>I2C</strong>.</li>
-    <li>Used the motion data to detect each repetition and to check movement quality (form).</li>
-  </ul>
+  <h2><span class="ref">5</span>Firmware</h2>
+  <p class="reveal">Three programs: <code>band</code> (one per participant), <code>hub</code> (one per class) and <code>band_uno_test</code>, which runs the same rep maths on an Arduino Uno so the sensor and logic could be tested before the ESP32s arrived. The movement maths lives in <code>motion.h</code>, plain C++ with no Arduino calls, so it can be tested on a laptop.</p>
+  <div class="btns reveal" style="margin:14px 0 18px"><a class="btn primary" href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/tree/main/code/ece198-rep-tracker" target="_blank" rel="noopener">View the code on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <figure class="code reveal"><figcaption><span>Sensor fusion: tracking which way gravity points (complementary filter)</span><a href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/ece198-rep-tracker/band/motion.h#L47-L62" target="_blank" rel="noopener">motion.h · lines 47–62 ↗</a></figcaption><pre><code><span class="c">// accelG in g, gyroDps in deg/s (bias already removed), dt in seconds</span>
+<span class="k">void</span> <span class="f">update</span>(Vec3 accelG, Vec3 gyroDps, <span class="k">float</span> dt) {
+  <span class="c">// A direction fixed in the room, seen from a sensor spinning at w,</span>
+  <span class="c">// changes as  dg/dt = g x w.  Integrate the gyro to predict it...</span>
+  Vec3 w = <span class="f">vscale</span>(gyroDps, DEG2RAD);
+  Vec3 pred = <span class="f">vnormalize</span>(<span class="f">vadd</span>(g, <span class="f">vscale</span>(<span class="f">vcross</span>(g, w), dt)));
+  <span class="c">// ...then gently pull toward the accelerometer, but only when the</span>
+  <span class="c">// accelerometer is mostly measuring gravity (not a fast swing).</span>
+  <span class="k">float</span> an = <span class="f">vnorm</span>(accelG);
+  <span class="k">if</span> (an &gt; <span class="n">0</span>.85f &amp;&amp; an &lt; <span class="n">1</span>.15f) {
+    Vec3 meas = <span class="f">vscale</span>(accelG, <span class="n">1</span>.0f / an);
+    g = <span class="f">vnormalize</span>(<span class="f">vadd</span>(<span class="f">vscale</span>(pred, alpha), <span class="f">vscale</span>(meas, <span class="n">1</span>.0f - alpha)));
+  } <span class="k">else</span> {
+    g = pred;
+  }
+}</code></pre></figure>
+  <figure class="code reveal"><figcaption><span>Judging a finished rep</span><a href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/ece198-rep-tracker/band/motion.h#L123-L133" target="_blank" rel="noopener">motion.h · lines 123–133 ↗</a></figcaption><pre><code><span class="c">// Back near rest: the rep is over.</span>
+inRep = <span class="k">false</span>;
+uint32_t dur = now - repStartMs;
+<span class="k">if</span> (dur &lt; <span class="n">250</span>) <span class="k">return</span> <span class="k">false</span>;  <span class="c">// too short to be a real rep (a bump)</span>
+
+uint8_t f = <span class="n">0</span>;
+<span class="k">float</span> tooHighAt = cfg.targetRom + <span class="f">fmaxf</span>(<span class="n">40</span>.0f, cfg.targetRom * <span class="n">0</span>.25f);  <span class="c">// 90 + 40 = 130 deg limit</span>
+<span class="k">if</span> (peak &lt; cfg.targetRom * <span class="n">0</span>.85f) f |= F_PARTIAL;
+<span class="k">if</span> (peak &gt; tooHighAt)             f |= F_TOO_HIGH;
+<span class="k">if</span> (dur &lt; cfg.minRepMs || peakSpeed &gt; cfg.maxSpeedDps) f |= F_TOO_FAST;
+<span class="k">if</span> (dur &gt; cfg.maxRepMs)           f |= F_TOO_SLOW;</code></pre></figure>
+  <figure class="code reveal"><figcaption><span>The status packet each band broadcasts 10 times a second</span><a href="https://github.com/MahadMalik1707/mahadmalik1707.github.io/blob/main/code/ece198-rep-tracker/band/protocol.h#L29-L51" target="_blank" rel="noopener">protocol.h · lines 29–51 ↗</a></figcaption><pre><code><span class="c">// Band -&gt; hub, sent 10 times per second.</span>
+typedef struct <span class="f">__attribute__</span>((packed)) {
+  uint8_t  magic;         <span class="c">// PROTO_MAGIC</span>
+  uint8_t  type;          <span class="c">// PKT_STATUS</span>
+  uint8_t  bandId;        <span class="c">// 1..MAX_BAND_ID</span>
+  uint8_t  seq;           <span class="c">// increments every packet (lets hub spot packet loss)</span>
+  int16_t  angle10;       <span class="c">// current limb angle away from rest position, 0.1 deg</span>
+  int16_t  speedDps;      <span class="c">// current angular speed, deg/s</span>
+  uint16_t reps;          <span class="c">// reps completed this set</span>
+  uint16_t goodReps;      <span class="c">// reps with full range of motion and good tempo</span>
+  uint8_t  inRep;         <span class="c">// 1 while a rep is in progress</span>
+  uint8_t  liveFlags;     <span class="c">// F_* flags describing the band right now</span>
+  uint8_t  lastFlags;     <span class="c">// F_* flags of the most recent rep (0 = perfect)</span>
+  uint8_t  history;       <span class="c">// last 8 reps, bit0 = newest, 1 = good, 0 = bad</span>
+  uint8_t  historyCount;  <span class="c">// how many bits of history are valid (0..8)</span>
+  uint8_t  configVer;     <span class="c">// version of the settings the band is using</span>
+  int16_t  lastPeak10;    <span class="c">// peak angle of last rep, 0.1 deg</span>
+  uint16_t lastDurMs;     <span class="c">// duration of last rep, ms</span>
+  int16_t  lastPeakSpeed; <span class="c">// peak angular speed of last rep, deg/s</span>
+  uint16_t targetReps;    <span class="c">// settings currently in use (echoed for the dashboard)</span>
+  uint16_t targetRom;
+  uint32_t uptimeMs;
+} StatusPacket;</code></pre></figure>
 </section>
 
 <section id="enclosure">
-  <h2><span class="ref">3</span>3D enclosure design</h2>
+  <h2><span class="ref">6</span>3D enclosure design</h2>
   <p class="reveal">I designed the wearable enclosure that holds the ESP32 and the sensor in Autodesk Fusion, and it was 3D-printed. It has two parts: a base and a separate lid. The model below is loaded straight from my Fusion STL exports, so the geometry and dimensions are exact.</p>
-  <div class="m3 reveal" id="case3d" data-module="case3d.js?v=21">
+  <div class="m3 reveal" id="case3d" data-module="case3d.js?v=23">
     <div class="m3-bar"><span class="ref">3D</span><span>Enclosure · drag to rotate, scroll to zoom</span>
       <span class="m3-btns"><button type="button" data-act="lid">Open lid</button><button type="button" data-act="xray">X-ray: off</button><button type="button" data-act="rotate">Auto-rotate: on</button><button type="button" data-act="reset">Reset view</button></span></div>
     <div class="m3-stage"><div class="m3-loading">Loading 3D model…</div></div>
@@ -91,7 +194,7 @@
 </section>
 
 <section id="lessons">
-  <h2><span class="ref">4</span>What I learned &amp; what I'd change</h2>
+  <h2><span class="ref">7</span>What I learned &amp; what I'd change</h2>
   <div class="grid g2" data-stagger>
     <div class="card lesson"><span class="ref">LEARNED</span><ul>
       <li><strong>How to build a 3D model for a real case.</strong> Designing the rep counter's two-part enclosure in Autodesk Fusion around the ESP32 and sensor, then 3D-printing it.</li>
@@ -121,7 +224,8 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=21"></script>
+<script src="site.js?v=23"></script>
+<script src="repsim.js?v=23"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
 </body>
 </html>
