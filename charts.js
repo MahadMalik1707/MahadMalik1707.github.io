@@ -56,82 +56,174 @@
     el("text", { class: "axis-title", x: c.iw / 2, y: c.ih + c.margin.b - 6, "text-anchor": "middle" }, c.g).textContent = text;
   }
 
-  /* ---------- Test 1: live readings (line) ---------- */
+  /* ---------- Oscilloscope helper ---------- */
+  function scopeScreen(rootId, W, H, divX, divY) {
+    const root = document.getElementById(rootId);
+    if (!root) return null;
+    const screen = root.querySelector(".scope-screen");
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet" }, screen);
+    const pad = { l: 14, r: 14, t: 14, b: 14 };
+    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+    const g = el("g", { transform: `translate(${pad.l},${pad.t})` }, svg);
+    const dx = iw / divX, dy = ih / divY;
+    for (let i = 0; i <= divX * 5; i++) { const x = (i * dx) / 5; if (i % 5) el("line", { class: "g-minor", x1: x, x2: x, y1: 0, y2: ih }, g); }
+    for (let j = 0; j <= divY * 5; j++) { const y = (j * dy) / 5; if (j % 5) el("line", { class: "g-minor", x1: 0, x2: iw, y1: y, y2: y }, g); }
+    for (let i = 0; i <= divX; i++) el("line", { class: i === divX / 2 ? "g-axis" : "g-major", x1: i * dx, x2: i * dx, y1: 0, y2: ih }, g);
+    for (let j = 0; j <= divY; j++) el("line", { class: j === divY / 2 ? "g-axis" : "g-major", x1: 0, x2: iw, y1: j * dy, y2: j * dy }, g);
+    for (let i = 0; i <= divX * 5; i++) { const x = (i * dx) / 5; el("line", { class: "tick", x1: x, x2: x, y1: ih / 2 - 4, y2: ih / 2 + 4 }, g); }
+    for (let j = 0; j <= divY * 5; j++) { const y = (j * dy) / 5; el("line", { class: "tick", x1: iw / 2 - 4, x2: iw / 2 + 4, y1: y, y2: y }, g); }
+    return { root, svg, g, iw, ih, cur: root.querySelector(".cur b") };
+  }
+  function drawIn(path, root) {
+    const len = path.getTotalLength();
+    path.classList.add("trace-draw");
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = reduce ? 0 : len;
+    root.addEventListener("revealed", () => { path.style.strokeDashoffset = 0; });
+    if (root.classList.contains("in")) path.style.strokeDashoffset = 0;
+  }
+
+  /* ---------- Test 1: live readings on a scope ---------- */
   const offRise1 = [273, 427, 536, 605, 662, 707, 743, 770, 790, 811, 826, 842, 853, 861, 871, 880, 884, 893, 898, 903, 907, 911, 916, 919, 923, 924, 927, 929, 933];
   const onLevel = [26].concat(Array(26).fill(24));
   const offRise2 = [88, 309];
   const live = [];
   offRise1.forEach((v) => live.push({ laser: 0, v }));
-  onLevel.forEach((v) => live.push({ laser: 1023, v }));
+  onLevel.forEach((v) => live.push({ laser: 1, v }));
   offRise2.forEach((v) => live.push({ laser: 0, v }));
+  const SPAN_MS = 587; // 22:18:26.303 -> 22:18:26.890
 
   (function () {
-    const c = setup("chart-live", 340, { t: 26, r: 20, b: 44, l: 64 });
-    if (!c) return;
-    const n = live.length, max = 1023;
-    const x = (i) => (i / (n - 1)) * c.iw;
-    const y = (v) => c.ih - (v / max) * c.ih;
-    const s = offRise1.length, e = s + onLevel.length - 1;
-    el("rect", { class: "area", x: x(s) - 3, y: 0, width: x(e) - x(s) + 6, height: c.ih, fill: "rgba(255,90,90,0.08)" }, c.g);
-    el("text", { class: "ann", x: (x(s) + x(e)) / 2, y: -8, "text-anchor": "middle" }, c.g).textContent = "Laser ON";
-    el("text", { class: "ann", x: x(s) / 2, y: -8, "text-anchor": "middle" }, c.g).textContent = "Laser OFF: slow climb";
-    yAxis(c, max, [0, 250, 500, 750, 1000], (v) => v, "ADC reading (0–1023)");
-    const ax = el("g", { class: "axis" }, c.g);
-    [0, 10, 20, 30, 40, 50].forEach((i) => { el("text", { x: x(i), y: c.ih + 18, "text-anchor": "middle" }, ax).textContent = i + 1; });
-    xTitle(c, "Sample number");
-    const d = live.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.v)}`).join(" ");
-    el("path", { class: "area", d: d + ` L${x(n - 1)},${c.ih} L0,${c.ih} Z`, fill: AREA }, c.g);
-    const line = el("path", { class: "line", d, fill: "none", stroke: ACCENT, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, c.g);
-    const len = line.getTotalLength();
-    line.style.strokeDasharray = len;
-    line.style.strokeDashoffset = reduce ? 0 : len;
-    c.host.addEventListener("revealed", () => { line.style.strokeDashoffset = 0; });
-    el("text", { class: "ann", x: x(s) + 8, y: y(24) - 10 }, c.g).textContent = "drops to 24 in one sample";
-
-    const cross = el("line", { y1: 0, y2: c.ih, stroke: "#93a59d", "stroke-width": 1, opacity: 0 }, c.g);
-    const dot = el("circle", { r: 5, fill: ACCENT, stroke: SURFACE, "stroke-width": 2, opacity: 0 }, c.g);
-    const hit = el("rect", { x: 0, y: 0, width: c.iw, height: c.ih, fill: "transparent" }, c.g);
+    const s = scopeScreen("scope-live", 1000, 420, 10, 8);
+    if (!s) return;
+    const n = live.length, dt = SPAN_MS / (n - 1);
+    const x = (i) => (i / (n - 1)) * s.iw;
+    const y1 = (v) => s.ih - (v / 1024) * s.ih;              // CH1: 128 counts/div over 8 div
+    const y2 = (on) => (on ? s.ih * 0.12 : s.ih * 0.3);       // CH2: digital trace near top
+    // CH2 laser (square wave, steps between samples)
+    let d2 = `M0,${y2(live[0].laser)}`;
+    live.forEach((p, i) => { if (i) { const xm = (x(i - 1) + x(i)) / 2; d2 += ` H${xm} V${y2(p.laser)}`; } });
+    d2 += ` H${s.iw}`;
+    const t2 = el("path", { class: "tr2", d: d2 }, s.g);
+    // CH1 sensor
+    const d1 = live.map((p, i) => `${i ? "L" : "M"}${x(i)},${y1(p.v)}`).join(" ");
+    const t1 = el("path", { class: "tr1", d: d1 }, s.g);
+    drawIn(t2, s.root); drawIn(t1, s.root);
+    // channel markers on the left edge
+    el("text", { class: "s-lbl", x: 6, y: y1(0) - 6 }, s.g).textContent = "1 ▸";
+    el("text", { class: "s-lbl", x: 6, y: y2(0) + 16 }, s.g).textContent = "2 ▸";
+    // annotations
+    const iOn = offRise1.length;
+    el("line", { class: "ann-line", x1: x(iOn) + 4, x2: x(iOn) + 40, y1: y1(24) - 4, y2: y1(24) - 40 }, s.g);
+    el("text", { class: "ann-s", x: x(iOn) + 44, y: y1(24) - 44 }, s.g).textContent = "laser on: falls to 24 in 1 sample";
+    el("line", { class: "ann-line", x1: x(6), x2: x(9), y1: y1(707) + 6, y2: y1(560) }, s.g);
+    el("text", { class: "ann-s", x: x(9) + 4, y: y1(560) + 14 }, s.g).textContent = "laser off: slow climb (~290 ms)";
+    // cursor
+    const cl = el("line", { class: "cursor-l", y1: 0, y2: s.ih }, s.g);
+    const mk = el("circle", { class: "mark", r: 4.5, opacity: 0 }, s.g);
+    const hit = el("rect", { x: 0, y: 0, width: s.iw, height: s.ih, fill: "transparent" }, s.g);
     hit.addEventListener("mousemove", (evt) => {
-      const pt = c.svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
-      const loc = pt.matrixTransform(c.g.getScreenCTM().inverse());
-      const i = Math.max(0, Math.min(n - 1, Math.round((loc.x / c.iw) * (n - 1))));
-      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 0.6);
-      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(live[i].v)); dot.setAttribute("opacity", 1);
-      showTip(c, `<span class="k">sample</span> ${i + 1}<br><span class="k">laser </span> ${live[i].laser ? "ON (1023)" : "OFF (0)"}<br><span class="k">sensor</span> ${live[i].v}`, evt);
+      const pt = s.svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+      const loc = pt.matrixTransform(s.g.getScreenCTM().inverse());
+      const i = Math.max(0, Math.min(n - 1, Math.round((loc.x / s.iw) * (n - 1))));
+      cl.setAttribute("x1", x(i)); cl.setAttribute("x2", x(i)); cl.style.opacity = 0.8;
+      mk.setAttribute("cx", x(i)); mk.setAttribute("cy", y1(live[i].v)); mk.setAttribute("opacity", 1);
+      s.cur.textContent = `t≈${Math.round(i * dt)} ms · CH1 ${live[i].v} · CH2 ${live[i].laser ? "ON" : "OFF"}`;
     });
-    hit.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); hideTip(c); });
+    hit.addEventListener("mouseleave", () => { cl.style.opacity = 0; mk.setAttribute("opacity", 0); s.cur.textContent = "—"; });
   })();
 
-  /* ---------- Test 2: response timing (columns) ---------- */
+  /* ---------- Test 2: response timing as a scope trend ---------- */
   const offTimes = [161.5, 159.5, 158.9, 156.4, 157.6, 157.0, 155.6, 155.3, 156.6, 156.0, 155.1, 155.0, 153.5, 153.8, 153.1, 153.4, 154.3, 154.3, 152.5, 151.5, 151.8, 149.3, 151.1, 153.0];
   const onLv = [25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 25, 26, 26, 26, 26, 36, 33, 29, 27, 27, 27, 27, 27, 27];
   const offLv = [975, 977, 978, 978, 979, 979, 979, 980, 980, 980, 980, 980, 980, 980, 980, 980, 981, 981, 981, 981, 981, 980, 980, 981];
 
   (function () {
-    const c = setup("chart-response", 300, { t: 20, r: 20, b: 44, l: 64 });
-    if (!c) return;
-    const n = offTimes.length, max = 180;
-    const band = c.iw / n, w = Math.min(24, band - 2);
-    yAxis(c, max, [0, 45, 90, 135, 180], (v) => v + " ms", "Turn-off time");
-    const ax = el("g", { class: "axis" }, c.g);
+    const s = scopeScreen("scope-response", 1000, 360, 12, 8);
+    if (!s) return;
+    const n = offTimes.length, max = 200; // 25 ms/div x 8 div
+    const x = (i) => ((i + 0.5) / n) * s.iw;
+    const y = (v) => s.ih - (v / max) * s.ih;
+    const d = offTimes.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+    const t = el("path", { class: "tr1", d }, s.g);
+    drawIn(t, s.root);
     offTimes.forEach((v, i) => {
-      const h = (v / max) * c.ih, bx = i * band + (band - w) / 2;
-      const p = el("path", { class: "bar", d: colPath(bx, c.ih - h, w, h, 4), fill: ACCENT }, c.g);
-      p.style.transitionDelay = i * 0.03 + "s";
-      if (i % 3 === 0 || i === n - 1) el("text", { x: bx + w / 2, y: c.ih + 18, "text-anchor": "middle" }, ax).textContent = i + 1;
-      const hit = el("rect", { x: i * band, y: 0, width: band, height: c.ih, fill: "transparent" }, c.g);
-      hit.addEventListener("mousemove", (evt) => {
-        p.style.opacity = 0.7;
-        showTip(c, `<span class="k">trial   </span> ${i + 1}<br><span class="k">turn-off</span> ${v.toFixed(1)} ms<br><span class="k">turn-on </span> 0.2 ms<br><span class="k">on/off  </span> ${onLv[i]} / ${offLv[i]}`, evt);
-      });
-      hit.addEventListener("mouseleave", () => { p.style.opacity = 1; hideTip(c); });
+      const c = el("circle", { class: "pt", cx: x(i), cy: y(v), r: 3.5 }, s.g);
+      c.style.transitionDelay = (0.2 + i * 0.06) + "s";
     });
-    const mx = offTimes.indexOf(Math.max(...offTimes)), mn = offTimes.indexOf(Math.min(...offTimes));
-    [[mx, "161.5"], [mn, "149.3"]].forEach(([i, txt]) => {
-      const h = (offTimes[i] / max) * c.ih;
-      el("text", { class: "ann", x: i * band + band / 2, y: c.ih - h - 6, "text-anchor": "middle" }, c.g).textContent = txt;
+    // turn-on level (0.2 ms) along the bottom, essentially zero at this scale
+    const on = el("path", { class: "tr2", d: `M${x(0)},${y(0.2)} H${x(n - 1)}` }, s.g);
+    drawIn(on, s.root);
+    el("text", { class: "s-lbl", x: 6, y: y(0) - 8 }, s.g).textContent = "2 ▸ turn-on 0.2 ms";
+    el("text", { class: "s-lbl", x: 6, y: y(150) - 46 }, s.g).textContent = "1 ▸ turn-off";
+    el("text", { class: "s-lbl", x: s.iw - 6, y: y(150) + 15, "text-anchor": "end" }, s.g).textContent = "150 ms";
+    el("text", { class: "s-lbl", x: s.iw - 6, y: y(100) + 15, "text-anchor": "end" }, s.g).textContent = "100 ms";
+    el("text", { class: "s-lbl", x: s.iw - 6, y: y(50) + 15, "text-anchor": "end" }, s.g).textContent = "50 ms";
+    const cl = el("line", { class: "cursor-l", y1: 0, y2: s.ih }, s.g);
+    const mk = el("circle", { class: "mark", r: 5.5, opacity: 0 }, s.g);
+    const hit = el("rect", { x: 0, y: 0, width: s.iw, height: s.ih, fill: "transparent" }, s.g);
+    hit.addEventListener("mousemove", (evt) => {
+      const pt = s.svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+      const loc = pt.matrixTransform(s.g.getScreenCTM().inverse());
+      const i = Math.max(0, Math.min(n - 1, Math.floor((loc.x / s.iw) * n)));
+      cl.setAttribute("x1", x(i)); cl.setAttribute("x2", x(i)); cl.style.opacity = 0.8;
+      mk.setAttribute("cx", x(i)); mk.setAttribute("cy", y(offTimes[i])); mk.setAttribute("opacity", 1);
+      s.cur.textContent = `trial ${i + 1} · off ${offTimes[i].toFixed(1)} ms · on 0.2 ms · ADC ${onLv[i]}/${offLv[i]}`;
     });
-    xTitle(c, "Trial number");
+    hit.addEventListener("mouseleave", () => { cl.style.opacity = 0; mk.setAttribute("opacity", 0); s.cur.textContent = "—"; });
+  })();
+
+  /* ---------- Interactive schematic ---------- */
+  const PARTS = {
+    A101: { name: "Arduino Nano", part: "Nano Type-C · ATmega328P", job: "The controller. It reads the encoder, switches the laser to send each bit, samples the photoresistor with its 10-bit ADC, decodes the bits and prints the results over USB serial.",
+      pins: [["5V", "100", "+5 V rail to ENC101 and PE106"], ["GND", "100A", "ground rail"], ["D2", "101", "ENC101 CLK"], ["D4", "102", "ENC101 DT"], ["D5", "103", "ENC101 SW"], ["D3", "104", "LSR104 signal"], ["A0", "106", "PE106 signal (ADC)"]] },
+    ENC101: { name: "Rotary encoder", part: "KY-040", job: "The data source. Turning the knob changes the position value that gets sent across the beam; pressing it resets the count to zero.",
+      pins: [["+", "100", "+5 V"], ["GND", "100A", "ground"], ["CLK", "101", "Nano D2"], ["DT", "102", "Nano D4"], ["SW", "103", "Nano D5 (push button)"]] },
+    LSR104: { name: "Laser diode module", part: "KY-008", job: "The transmitter. The Nano switches it on and off from D3 to send each bit as light.",
+      pins: [["S", "104", "Nano D3"], ["−", "100A", "ground"]] },
+    PE106: { name: "Photoresistor module", part: "KY-018 (LDR)", job: "The receiver. Its output voltage changes with light and is read on A0: about 25 when the beam hits it, about 980 in the dark. Its slow turn-off (~155 ms) is what limits the V1 bit rate.",
+      pins: [["+", "100", "+5 V"], ["−", "100A", "ground"], ["S", "106", "Nano A0"]] },
+    R100: { name: "Wire 100: +5 V rail", part: "Net 100", job: "The positive supply rail, fed from the Nano's 5 V pin. I measured it slightly under 5 V, which explained a gap between my calculated and measured voltages.",
+      pins: [["A101", "5V", "source"], ["ENC101", "+", "load"], ["PE106", "+", "load"]] },
+    R100A: { name: "Wire 100A: ground rail", part: "Net 100A", job: "The common ground return shared by every module.",
+      pins: [["A101", "GND", ""], ["ENC101", "GND", ""], ["LSR104", "−", ""], ["PE106", "−", ""]] },
+  };
+  (function () {
+    const stage = document.querySelector(".schem-stage");
+    const panel = document.getElementById("schem-panel");
+    if (!stage || !panel) return;
+    const hint = '<p class="hint"><i></i>Hover or tap a component on the drawing (or a rail) to inspect it.</p>';
+    panel.innerHTML = hint;
+    const spots = stage.querySelectorAll(".hs");
+    let locked = null;
+    function show(key) {
+      const p = PARTS[key];
+      spots.forEach((b) => b.classList.toggle("on", b.dataset.part === key));
+      stage.classList.add("dim");
+      document.querySelectorAll("tr[data-tag]").forEach((r) => r.classList.toggle("hit", r.dataset.tag === key));
+      const isRail = key.startsWith("R");
+      const pins = p.pins.map(([a, b, c], i) =>
+        `<span class="sp-pin" style="animation-delay:${i * 0.04}s">${isRail ? `<b>${a}</b>.${b}` : `<b>${a}</b> → wire ${b}`}${c ? ` <span>· ${c}</span>` : ""}</span>`).join("");
+      panel.innerHTML = `<div class="sp-head"><span class="ref">${isRail ? key.slice(1) : key}</span><strong>${p.name}</strong><span class="part">${p.part}</span></div>
+        <p class="sp-job">${p.job}</p><div class="sp-pins">${pins}</div>`;
+    }
+    function clear() {
+      spots.forEach((b) => b.classList.remove("on"));
+      stage.classList.remove("dim");
+      document.querySelectorAll("tr[data-tag]").forEach((r) => r.classList.remove("hit"));
+      panel.innerHTML = hint;
+    }
+    spots.forEach((b) => {
+      b.addEventListener("mouseenter", () => show(b.dataset.part));
+      b.addEventListener("focus", () => show(b.dataset.part));
+      b.addEventListener("mouseleave", () => (locked ? show(locked) : clear()));
+      b.addEventListener("blur", () => (locked ? show(locked) : clear()));
+      b.addEventListener("click", () => { locked = locked === b.dataset.part ? null : b.dataset.part; locked ? show(locked) : clear(); });
+    });
+    document.querySelectorAll("tr[data-tag]").forEach((r) => {
+      r.addEventListener("mouseenter", () => show(r.dataset.tag));
+      r.addEventListener("mouseleave", () => (locked ? show(locked) : clear()));
+    });
   })();
 
   /* ---------- Test 3: bit-rate sweep (columns) ---------- */

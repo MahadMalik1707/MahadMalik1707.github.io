@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo." />
 <meta name="theme-color" content="#0a100e" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
 <header class="nav">
@@ -46,9 +46,19 @@
 
 <section id="schematic">
   <h2><span class="ref">2</span>AutoCAD Electrical schematic</h2>
-  <figure class="reveal">
-    <a href="assets/Optical_Link_V1_Schematic.pdf" target="_blank" rel="noopener"><img src="assets/optical-link-schematic.png" alt="AutoCAD Electrical schematic of the Optical Data Link V1 showing the Arduino Nano, KY-040 rotary encoder, KY-008 laser and KY-018 LDR, with a bill of materials and a wire from/to table" /></a>
-    <figcaption>Drawing "Optical Data Link V1 – System Wiring". Ladder-style layout with numbered rungs (100–107), custom component symbols, and auto-generated BOM and wire from/to reports. Click to open the full title-blocked PDF.</figcaption>
+  <p class="reveal">Hover over a component (or tap it on a phone) to highlight it and see its pins, the wire numbers it connects to, and its job in the circuit.</p>
+  <figure class="schem reveal" id="schem">
+    <div class="schem-stage">
+      <img src="assets/optical-link-schematic.png" alt="AutoCAD Electrical schematic of the Optical Data Link V1 showing the Arduino Nano, KY-040 rotary encoder, KY-008 laser and KY-018 LDR, with a bill of materials and a wire from/to table" />
+      <button type="button" class="hs rail" data-part="R100" style="left:5.1%;top:4.5%;width:2%;height:89.5%" aria-label="Wire 100, +5 V rail"></button>
+      <button type="button" class="hs rail" data-part="R100A" style="left:56%;top:4.5%;width:2%;height:89.5%" aria-label="Wire 100A, ground rail"></button>
+      <button type="button" class="hs" data-part="A101" style="left:13.4%;top:16.2%;width:11.4%;height:55.6%" aria-label="A101 Arduino Nano"><i></i></button>
+      <button type="button" class="hs" data-part="ENC101" style="left:39.5%;top:17.4%;width:11.4%;height:33.4%" aria-label="ENC101 rotary encoder"><i></i></button>
+      <button type="button" class="hs" data-part="LSR104" style="left:29.1%;top:49.2%;width:5.8%;height:11.3%" aria-label="LSR104 laser"><i></i></button>
+      <button type="button" class="hs" data-part="PE106" style="left:28.6%;top:71.4%;width:5.8%;height:11.4%" aria-label="PE106 photoresistor module"><i></i></button>
+    </div>
+    <div class="schem-panel" id="schem-panel" aria-live="polite"></div>
+    <figcaption>Drawing "Optical Data Link V1 – System Wiring". Ladder-style layout with numbered rungs (100–107), custom component symbols, and auto-generated BOM and wire from/to reports. <a href="assets/Optical_Link_V1_Schematic.pdf" target="_blank" rel="noopener">Open the full title-blocked PDF ↗</a></figcaption>
   </figure>
   <div class="grid-2">
     <div class="reveal">
@@ -63,10 +73,10 @@
     </div>
     <div class="spec reveal" style="--d:.1s"><div class="spec-title"><span>BILL OF MATERIALS</span><span>BOM-01</span></div>
       <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Part</th><th>Description</th></tr></thead><tbody>
-        <tr><td><code>A101</code></td><td>Nano Type-C</td><td>MCU module</td></tr>
-        <tr><td><code>ENC101</code></td><td>KY-040</td><td>Rotary encoder</td></tr>
-        <tr><td><code>LSR104</code></td><td>KY-008</td><td>Laser diode</td></tr>
-        <tr><td><code>PE106</code></td><td>KY-018</td><td>LDR module</td></tr>
+        <tr data-tag="A101"><td><code>A101</code></td><td>Nano Type-C</td><td>MCU module</td></tr>
+        <tr data-tag="ENC101"><td><code>ENC101</code></td><td>KY-040</td><td>Rotary encoder</td></tr>
+        <tr data-tag="LSR104"><td><code>LSR104</code></td><td>KY-008</td><td>Laser diode</td></tr>
+        <tr data-tag="PE106"><td><code>PE106</code></td><td>KY-018</td><td>LDR module</td></tr>
       </tbody></table></div></div>
   </div>
 </section>
@@ -81,8 +91,12 @@
       <p><b>What it does:</b> switches the laser on and off and streams the laser state and the raw ADC value (0–1023) from the photoresistor on <code>A0</code>.</p>
       <p><b>Why:</b> to check the beam is aligned, find the "light" and "dark" levels so I can set a detection threshold, and see how the sensor behaves when the beam changes.</p>
     </div>
-    <div class="chart" id="chart-live" role="img" aria-label="Line chart of photoresistor ADC reading by sample. When the laser turns on the reading drops from about 933 to 24 within one sample. When the laser turns off the reading climbs slowly from 273 to 933 over about 29 samples."></div>
-    <p class="chart-note">Readings in the order they were logged (about 590 ms in total). Lower ADC means more light: the module reads low when the beam hits it.</p>
+    <div class="scope reveal" id="scope-live" role="img" aria-label="Oscilloscope-style plot of the logged photoresistor reading (channel 1) and laser state (channel 2). When the laser turns on, the reading falls from about 933 to 24 within one sample. When it turns off, the reading climbs slowly back towards 933 over about 29 samples.">
+      <div class="scope-top"><span class="ch ch1">CH1</span><span>sensor · A0 · 128 counts/div</span><span class="ch ch2">CH2</span><span>laser · D3 · on/off</span><span class="tb">H ≈ 59 ms/div</span><span class="run"><i></i>LOG</span></div>
+      <div class="scope-screen"></div>
+      <div class="scope-meas"><span>CH1 min <b>24</b></span><span>CH1 max <b>933</b></span><span>fall <b>1 sample (≈10 ms)</b></span><span>rise <b>≈29 samples (≈290 ms)</b></span><span class="cur">cursor <b>—</b></span></div>
+    </div>
+    <p class="chart-note">Drawn like an oscilloscope screen from my logged ADC samples (58 samples over 587 ms, about 10 ms apart); it is not a capture from a real scope. Lower ADC means more light: the module reads low when the beam hits it. Hover to move the cursor.</p>
     <div class="callout"><b>What it showed:</b> when the laser turns on, the reading drops to about 24 almost immediately. When it turns off, the reading climbs back slowly, taking around 29 samples to settle near 930. The sensor turns on fast and turns off slowly, so I measured that properly in Test 2.</div>
     <details><summary>View raw serial log</summary><a href="assets/log-live-readings.png" target="_blank" rel="noopener"><img src="assets/log-live-readings.png" alt="Serial monitor output of the live readings test" class="log-img narrow" /></a></details>
   </div>
@@ -98,8 +112,12 @@
       <div class="stat"><span class="stat-label">Turn-off response (mean)</span><span class="stat-value" data-count="154.8" data-dec="1" data-suffix=" ms">154.8 ms</span><span class="stat-sub">range 149.3–161.5 ms</span></div>
       <div class="stat"><span class="stat-label">Turn-off vs. turn-on</span><span class="stat-value" data-count="770" data-dec="0" data-prefix="~" data-suffix="× slower">~770× slower</span><span class="stat-sub">ADC on ≈ 25–36 · off ≈ 975–981</span></div>
     </div>
-    <div class="chart" id="chart-response" role="img" aria-label="Column chart of turn-off response time over 24 trials, all between 149.3 and 161.5 milliseconds, slowly trending down."></div>
-    <p class="chart-note">Turn-off response time for each trial. Turn-on was 0.2 ms every time, too small to see at this scale.</p>
+    <div class="scope reveal" id="scope-response" role="img" aria-label="Oscilloscope trend display of turn-off response time over 24 trials. All values are between 149.3 and 161.5 milliseconds and drift slowly downward.">
+      <div class="scope-top"><span class="ch ch1">CH1</span><span>turn-off time · 25 ms/div</span><span class="tb">TREND · 24 trials</span><span class="run"><i></i>LOG</span></div>
+      <div class="scope-screen"></div>
+      <div class="scope-meas"><span>rise (turn-on) <b>0.2 ms</b></span><span>fall mean <b>154.8 ms</b></span><span>min <b>149.3</b></span><span>max <b>161.5</b></span><span>std dev <b>2.8 ms</b></span><span class="cur">cursor <b>—</b></span></div>
+    </div>
+    <p class="chart-note">Scope-style trend of the turn-off time measured in each trial, plotted from my logged results. Turn-on was 0.2 ms every time, too small to show at this scale.</p>
     <div class="callout"><b>What it showed:</b> turn-on is essentially instant, but turn-off takes about 155 ms. The results were consistent across 24 trials, so the slow turn-off is a property of the photoresistor itself and not noise. This is the bottleneck of the V1 link.</div>
     <details><summary>View raw serial log</summary><a href="assets/log-response-timing.png" target="_blank" rel="noopener"><img src="assets/log-response-timing.png" alt="Serial monitor output of the response timing test" class="log-img" /></a></details>
   </div>
@@ -171,7 +189,7 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=4"></script>
-<script src="charts.js?v=4"></script>
+<script src="site.js?v=5"></script>
+<script src="charts.js?v=5"></script>
 </body>
 </html>
