@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a five-test C++ suite that measured the receiver's limits." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=19" />
+<link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
 <header class="nav">
@@ -179,7 +179,7 @@
 <section id="build">
   <h2><span class="ref">3</span>Hardware build</h2>
   <p class="reveal">Version 1 is built on a single breadboard. The Nano clone sits on the board, and each module connects to it with jumper wires, matching the wire numbers in the schematic below. Click any photo to enlarge it.</p>
-  <div class="m3 reveal" id="model3d" data-module="model3d.js?v=19">
+  <div class="m3 reveal" id="model3d" data-module="model3d.js?v=20">
     <div class="m3-bar"><span class="ref">3D</span><span>Bench setup · drag to rotate, scroll to zoom, hover a part</span>
       <span class="m3-btns"><button type="button" data-act="beam">Laser: on</button><button type="button" data-act="rotate">Auto-rotate: on</button><button type="button" data-act="reset">Reset view</button></span></div>
     <div class="m3-stage"><div class="m3-loading">Loading 3D model…</div></div>
@@ -197,7 +197,7 @@
 <section id="schematic">
   <h2><span class="ref">4</span>AutoCAD Electrical schematic</h2>
   <p class="reveal">Hover over a component (or tap it on a phone) to highlight it and see its pins, the wire numbers it connects to, and its job in the circuit.</p>
-  <figure class="schem reveal" id="schem">
+  <figure class="schem reveal" id="schem" data-schem="optical">
     <div class="schem-stage">
       <img width="2417" height="1229" src="assets/optical-link-schematic.png" alt="AutoCAD Electrical schematic of the Optical Data Link V1 showing the Arduino Nano, KY-040 rotary encoder, KY-008 laser and KY-018 LDR, with a bill of materials and a wire from/to table" />
       <button type="button" class="hs rail" data-part="R100" style="left:5.1%;top:4.5%;width:2%;height:89.5%" aria-label="Wire 100, +5 V rail"></button>
@@ -221,7 +221,7 @@
         <li><strong>Custom symbols</strong> for each module, so tags, catalog numbers and pins carry through into the reports.</li>
       </ul>
     </div>
-    <div class="spec reveal" style="--d:.1s"><div class="spec-title"><span>BILL OF MATERIALS</span><span>BOM-01</span></div>
+    <div class="spec reveal" style="--d:.1s" data-bom="optical"><div class="spec-title"><span>BILL OF MATERIALS</span><span>BOM-01</span></div>
       <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Part</th><th>Description</th></tr></thead><tbody>
         <tr data-tag="A101"><td><code>A101</code></td><td>Nano Type-C</td><td>MCU module</td></tr>
         <tr data-tag="ENC101"><td><code>ENC101</code></td><td>KY-040</td><td>Rotary encoder</td></tr>
@@ -442,11 +442,12 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=19"></script>
-<script src="charts.js?v=19"></script>
-<script src="encdemo.js?v=19"></script>
-<script src="msgdemo.js?v=19"></script>
-<script src="story.js?v=19"></script>
+<script src="site.js?v=20"></script>
+<script src="charts.js?v=20"></script>
+<script src="schematic.js?v=20"></script>
+<script src="encdemo.js?v=20"></script>
+<script src="msgdemo.js?v=20"></script>
+<script src="story.js?v=20"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
 </body>
 </html>

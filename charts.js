@@ -173,59 +173,6 @@
     hit.addEventListener("mouseleave", () => { cl.style.opacity = 0; mk.setAttribute("opacity", 0); s.cur.textContent = "—"; });
   })();
 
-  /* ---------- Interactive schematic ---------- */
-  const PARTS = {
-    A101: { name: "Arduino Nano", part: "Nano Type-C · ATmega328P", job: "The controller. It reads the encoder, switches the laser to send each bit, samples the photoresistor with its 10-bit ADC, decodes the bits and prints the results over USB serial.",
-      pins: [["5V", "100", "+5 V rail to ENC101 and PE106"], ["GND", "100A", "ground rail"], ["D2", "101", "ENC101 CLK"], ["D4", "102", "ENC101 DT"], ["D5", "103", "ENC101 SW"], ["laser pin", "104", "LSR104 signal"], ["A0", "106", "PE106 signal (ADC)"]] },
-    ENC101: { name: "Rotary encoder", part: "KY-040", job: "The data source. Turning the knob changes the click count that gets sent across the beam.",
-      pins: [["+", "100", "+5 V"], ["GND", "100A", "ground"], ["CLK", "101", "Nano D2"], ["DT", "102", "Nano D4"], ["SW", "103", "Nano D5"]] },
-    LSR104: { name: "Laser diode module", part: "KY-008", job: "The transmitter. The Nano switches it on and off to send each bit as light.",
-      pins: [["S", "104", "Nano laser pin"], ["−", "100A", "ground"]] },
-    PE106: { name: "Photoresistor module", part: "KY-018 (LDR)", job: "The receiver. Its output voltage changes with light and is read on A0: about 25 when the beam hits it, about 980 in the dark. Its slow turn-off (~155 ms) is what limits the V1 bit rate.",
-      pins: [["+", "100", "+5 V"], ["−", "100A", "ground"], ["S", "106", "Nano A0"]] },
-    R100: { name: "Wire 100: +5 V rail", part: "Net 100", job: "The positive supply rail, fed from the Nano's 5 V pin. I measured it slightly under 5 V, which explained a gap between my calculated and measured voltages.",
-      pins: [["A101", "5V", "source"], ["ENC101", "+", "load"], ["PE106", "+", "load"]] },
-    R100A: { name: "Wire 100A: ground rail", part: "Net 100A", job: "The common ground return shared by every module.",
-      pins: [["A101", "GND", ""], ["ENC101", "GND", ""], ["LSR104", "−", ""], ["PE106", "−", ""]] },
-  };
-  (function () {
-    const stage = document.querySelector(".schem-stage");
-    const panel = document.getElementById("schem-panel");
-    if (!stage || !panel) return;
-    const hint = '<p class="hint"><i></i>Hover or tap a component on the drawing (or a rail) to inspect it.</p>';
-    panel.innerHTML = hint;
-    const spots = stage.querySelectorAll(".hs");
-    let locked = null;
-    function show(key) {
-      const p = PARTS[key];
-      spots.forEach((b) => b.classList.toggle("on", b.dataset.part === key));
-      stage.classList.add("dim");
-      document.querySelectorAll("tr[data-tag]").forEach((r) => r.classList.toggle("hit", r.dataset.tag === key));
-      const isRail = key.startsWith("R");
-      const pins = p.pins.map(([a, b, c], i) =>
-        `<span class="sp-pin" style="animation-delay:${i * 0.04}s">${isRail ? `<b>${a}</b>.${b}` : `<b>${a}</b> → wire ${b}`}${c ? ` <span>· ${c}</span>` : ""}</span>`).join("");
-      panel.innerHTML = `<div class="sp-head"><span class="ref">${isRail ? key.slice(1) : key}</span><strong>${p.name}</strong><span class="part">${p.part}</span></div>
-        <p class="sp-job">${p.job}</p><div class="sp-pins">${pins}</div>`;
-    }
-    function clear() {
-      spots.forEach((b) => b.classList.remove("on"));
-      stage.classList.remove("dim");
-      document.querySelectorAll("tr[data-tag]").forEach((r) => r.classList.remove("hit"));
-      panel.innerHTML = hint;
-    }
-    spots.forEach((b) => {
-      b.addEventListener("mouseenter", () => show(b.dataset.part));
-      b.addEventListener("focus", () => show(b.dataset.part));
-      b.addEventListener("mouseleave", () => (locked ? show(locked) : clear()));
-      b.addEventListener("blur", () => (locked ? show(locked) : clear()));
-      b.addEventListener("click", () => { locked = locked === b.dataset.part ? null : b.dataset.part; locked ? show(locked) : clear(); });
-    });
-    document.querySelectorAll("tr[data-tag]").forEach((r) => {
-      r.addEventListener("mouseenter", () => show(r.dataset.tag));
-      r.addEventListener("mouseleave", () => (locked ? show(locked) : clear()));
-    });
-  })();
-
   /* ---------- Test 3: bit-rate sweep (columns) ---------- */
   const sweep = [
     [50.0, 20, 0], [30.0, 33, 0], [25.0, 40, 127], [20.0, 49, 127], [15.0, 66, 127], [10.0, 98, 190],

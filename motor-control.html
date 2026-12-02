@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="A conveyor-motor start/stop circuit with seal-in and overload protection, drawn as an AutoCAD Electrical ladder diagram." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=19" />
+<link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
 <header class="nav">
@@ -53,7 +53,21 @@
 <section id="overview">
   <h2><span class="ref">1</span>Overview</h2>
   <p class="reveal">A standard 3-wire start/stop control circuit for a conveyor motor, drawn as a ladder diagram in AutoCAD Electrical. I used catalog parts so the bill of materials is generated from the drawing.</p>
-  <figure class="reveal"><a href="assets/Motor_Starter_Schematic.pdf" target="_blank" rel="noopener"><img width="2688" height="458" src="assets/motor-starter-schematic.png" alt="AutoCAD Electrical ladder diagram of a start/stop motor starter with stop pushbutton, start pushbutton, M100 contactor coil with seal-in contact, and OL100 overload, plus a bill of materials" /></a><figcaption>Drawing "Start / Stop Motor". Click to open the full title-blocked PDF.</figcaption></figure>
+  <p class="reveal">Hover over a component (or tap it on a phone) to highlight it and see the wires it connects to and its job in the rung.</p>
+  <figure class="schem reveal" data-schem="motor">
+    <div class="schem-stage">
+      <img width="2688" height="458" src="assets/motor-starter-schematic.png" alt="AutoCAD Electrical ladder diagram of a start/stop motor starter with stop pushbutton, start pushbutton, M100 contactor coil with seal-in contact, and OL100 overload, plus a bill of materials" />
+      <button type="button" class="hs rail" data-part="R100" style="left:4.9%;top:17%;width:0.9%;height:59%" aria-label="Wire 100, L1 control rail"></button>
+      <button type="button" class="hs rail" data-part="R100A" style="left:48.2%;top:17%;width:0.9%;height:59%" aria-label="Wire 100A, return rail"></button>
+      <button type="button" class="hs" data-part="PB100" style="left:5.8%;top:14%;width:3.4%;height:22%" aria-label="PB100 stop push button"><i></i></button>
+      <button type="button" class="hs" data-part="PB100A" style="left:17.6%;top:12%;width:4.6%;height:24%" aria-label="PB100A start push button"><i></i></button>
+      <button type="button" class="hs" data-part="M100AUX" style="left:17.6%;top:54%;width:4.6%;height:30%" aria-label="M100 seal-in auxiliary contact"><i></i></button>
+      <button type="button" class="hs" data-part="M100" style="left:32.2%;top:19%;width:4.4%;height:20%" aria-label="M100 contactor coil"><i></i></button>
+      <button type="button" class="hs" data-part="OL100" style="left:44.6%;top:21%;width:3.2%;height:16%" aria-label="OL100 overload contact"><i></i></button>
+    </div>
+    <div class="schem-panel" aria-live="polite"></div>
+    <figcaption>Drawing "Start / Stop Motor". <a href="assets/Motor_Starter_Schematic.pdf" target="_blank" rel="noopener">Open the full title-blocked PDF ↗</a></figcaption>
+  </figure>
 </section>
 
 <section id="operation">
@@ -67,11 +81,11 @@
 
 <section id="bom">
   <h2><span class="ref">3</span>Bill of materials</h2>
-  <div class="spec reveal"><div class="spec-title"><span>BILL OF MATERIALS · ALLEN-BRADLEY</span><span>BOM-03</span></div>
+  <div class="spec reveal" data-bom="motor"><div class="spec-title"><span>BILL OF MATERIALS · ALLEN-BRADLEY</span><span>BOM-03</span></div>
     <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Catalog</th><th>Description</th></tr></thead><tbody>
-      <tr><td><code>M100</code></td><td class="v">100-C60KD10</td><td>IEC contactor, 3 power poles, non-reversing, 60 A, 110 VAC coil</td></tr>
-      <tr><td><code>PB100A</code></td><td class="v">800H-BR1A</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, green, 1 NO 1 NC</td></tr>
-      <tr><td><code>PB100</code></td><td class="v">800H-BR6D2</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, red, 1 NC</td></tr>
+      <tr data-tag="M100"><td><code>M100</code></td><td class="v">100-C60KD10</td><td>IEC contactor, 3 power poles, non-reversing, 60 A, 110 VAC coil</td></tr>
+      <tr data-tag="PB100A"><td><code>PB100A</code></td><td class="v">800H-BR1A</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, green, 1 NO 1 NC</td></tr>
+      <tr data-tag="PB100"><td><code>PB100</code></td><td class="v">800H-BR6D2</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, red, 1 NC</td></tr>
     </tbody></table></div></div>
   <div class="pager"><a href="rep-tracker.html"><small>← PREVIOUS · P-02</small>Wearable Exercise Rep Tracker</a><a class="next" href="projects.html"><small>BACK →</small>All projects</a></div>
 </section>
@@ -92,7 +106,7 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=19"></script>
-
+<script src="site.js?v=20"></script>
+<script src="schematic.js?v=20"></script>
 </body>
 </html>
