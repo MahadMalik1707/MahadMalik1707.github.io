@@ -134,16 +134,82 @@
       </div>
 
       <h4>Testing &amp; Characterization</h4>
-      <p>I wrote a menu-driven C++ test suite that runs on the Nano, so I can choose each test from the serial monitor:</p>
-      <ol class="steps">
-        <li><strong>Live readings:</strong> streams raw ADC values from the photoresistor in real time, to check beam alignment and see how much room light affects the reading.</li>
-        <li><strong>Response timing:</strong> measures how long the receiver takes to turn on and to turn off when the laser switches.</li>
-        <li><strong>Bit-rate sweep with error counting:</strong> raises the transmit bit rate step by step and counts bit errors at each speed.</li>
-      </ol>
+      <p>
+        I wrote a menu-driven C++ test suite that runs on the Nano. I pick a test by typing its number into the
+        serial monitor, and the results stream back with timestamps. Each test answers one question about the link,
+        and each one's result sets up the next. The charts below are plotted from my logged serial output, and you can
+        open the raw log under each test.
+      </p>
+
+      <div class="test-card">
+        <div class="test-head"><span class="test-num">Test 1</span><h5>Live readings</h5></div>
+        <div class="test-why">
+          <p><b>What it does:</b> switches the laser on and off and streams the laser state and the raw ADC value (0–1023) from the photoresistor on <code>A0</code>.</p>
+          <p><b>Why:</b> to check the beam is aligned, find the "light" and "dark" levels so I can set a detection threshold, and see how the sensor behaves when the beam changes.</p>
+        </div>
+        <div class="chart" id="chart-live" role="img" aria-label="Line chart of photoresistor ADC reading by sample. When the laser turns on the reading drops from about 933 to 24 within one sample. When the laser turns off the reading climbs slowly from 273 to 933 over about 29 samples."></div>
+        <p class="chart-note">Readings in the order they were logged (about 590 ms in total). Lower ADC means more light: the module reads low when the beam hits it.</p>
+        <div class="callout"><b>What it showed:</b> when the laser turns on, the reading drops to about 24 almost immediately. When it turns off, the reading climbs back slowly, taking around 29 samples to settle near 930. The sensor turns on fast and turns off slowly, so I measured that properly in Test 2.</div>
+        <details><summary>View raw serial log</summary><a href="assets/log-live-readings.png" target="_blank" rel="noopener"><img src="assets/log-live-readings.png" alt="Serial monitor output of the live readings test" class="log-img narrow" /></a></details>
+      </div>
+
+      <div class="test-card">
+        <div class="test-head"><span class="test-num">Test 2</span><h5>Response timing</h5></div>
+        <div class="test-why">
+          <p><b>What it does:</b> repeatedly switches the laser and times how long the sensor takes to cross its threshold after turning on and after turning off. It also reports the "on" and "off" ADC levels for each trial.</p>
+          <p><b>Why:</b> to put a number on the slow turn-off seen in Test 1. The slower response sets the shortest time a bit can last, which sets the maximum speed of the link.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Turn-on response</span><span class="stat-value">0.2 ms</span><span class="stat-sub">every one of the 24 trials</span></div>
+          <div class="stat"><span class="stat-label">Turn-off response (mean)</span><span class="stat-value">154.8 ms</span><span class="stat-sub">range 149.3–161.5 ms</span></div>
+          <div class="stat"><span class="stat-label">Turn-off vs. turn-on</span><span class="stat-value">~770× slower</span><span class="stat-sub">ADC on ≈ 25–36 · off ≈ 975–981</span></div>
+        </div>
+        <div class="chart" id="chart-response" role="img" aria-label="Column chart of turn-off response time over 24 trials, all between 149.3 and 161.5 milliseconds, slowly trending down."></div>
+        <p class="chart-note">Turn-off response time for each trial. Turn-on was 0.2 ms every time, too small to see at this scale.</p>
+        <div class="callout"><b>What it showed:</b> turn-on is essentially instant, but turn-off takes about 155 ms. The results were consistent across 24 trials, so the slow turn-off is a property of the photoresistor itself and not noise. This is the bottleneck of the V1 link.</div>
+        <details><summary>View raw serial log</summary><a href="assets/log-response-timing.png" target="_blank" rel="noopener"><img src="assets/log-response-timing.png" alt="Serial monitor output of the response timing test" class="log-img" /></a></details>
+      </div>
+
+      <div class="test-card">
+        <div class="test-head"><span class="test-num">Test 3</span><h5>Bit-rate sweep with error counting</h5></div>
+        <div class="test-why">
+          <p><b>What it does:</b> sends 500 known bits at each speed, from 50 ms per bit (20 bit/s) down to 0.5 ms per bit (~1,400 bit/s), and counts how many bits arrive wrong.</p>
+          <p><b>Why:</b> to find the fastest speed the link can run with zero errors, measured directly instead of estimated from the timing numbers.</p>
+        </div>
+        <div class="chart" id="chart-sweep" role="img" aria-label="Column chart of bit error rate against bit rate. 20 and 33 bit/s have 0 percent errors. 40 to 66 bit/s have 25 percent errors, rising to 49 percent at 192 bit/s and above, which is the same as random guessing."></div>
+        <p class="chart-note">Bit errors out of 500 at each bit rate. The dashed line at 50% is what random guessing would score.</p>
+        <div class="callout"><b>What it showed:</b> the link is error-free up to <b>33 bit/s (30 ms per bit)</b>. At 40 bit/s, a quarter of the bits fail. From about 300 bit/s the error rate sits at 49%, the same as guessing, so the receiver can no longer follow the beam at all. The suite then set the demo to <b>60 ms per bit</b>, double the fastest error-free bit time, to leave a safety margin.</div>
+        <details><summary>View raw serial log</summary><a href="assets/log-bitrate-sweep.png" target="_blank" rel="noopener"><img src="assets/log-bitrate-sweep.png" alt="Serial monitor output of the bit-rate sweep test" class="log-img" /></a></details>
+      </div>
+
+      <div class="test-card">
+        <div class="test-head"><span class="test-num">Test 4</span><h5>Encoder demo: live data across the beam</h5></div>
+        <div class="test-why">
+          <p><b>What it does:</b> reads the rotary encoder's position, sends it over the laser at 60 ms per bit, decodes it at the photoresistor, and prints the sent value, the received value, and a count of failed transfers. Pressing the knob resets the count to zero.</p>
+          <p><b>Why:</b> the end-to-end proof that the link carries real data reliably at the speed chosen in Test 3.</p>
+        </div>
+        <div class="replay" id="replay">
+          <div class="replay-row">
+            <div class="replay-box"><span class="replay-label">Encoder → laser (sent)</span><span class="replay-val" id="rp-sent">0</span></div>
+            <div class="beam" aria-hidden="true"><div class="beam-line"></div><div class="beam-bits" id="rp-bits"></div></div>
+            <div class="replay-box"><span class="replay-label">Photoresistor (received)</span><span class="replay-val" id="rp-recv">0</span></div>
+          </div>
+          <div class="replay-foot">
+            <span>Log time <b id="rp-time">22:26:15.734</b></span>
+            <span>Failed transfers <b id="rp-fail">0</b></span>
+            <span id="rp-status" class="ok">✓ match</span>
+            <button type="button" id="rp-btn">Pause</button>
+          </div>
+          <p class="replay-note">Animated replay of my logged serial output from this test, sped up about 1.5×. The values are real; the beam animation is only an illustration.</p>
+        </div>
+        <div class="callout"><b>What it showed:</b> across this logged run, every value I dialled in, from −6 up to 15 and back to 0, was received exactly as sent, with <b>0 failed transfers</b>. That includes negative values, so the sign is encoded and decoded correctly.</div>
+        <details><summary>View raw serial log</summary><a href="assets/log-encoder-demo.png" target="_blank" rel="noopener"><img src="assets/log-encoder-demo.png" alt="Serial monitor output of the encoder demo showing sent and received values matching with zero failures" class="log-img" /></a></details>
+      </div>
+
       <div class="callout">
-        <strong>Result:</strong> the photoresistor turns off much more slowly than it turns on, and that limits the link speed.
-        The sweep gave me a <strong>safe operating bit rate</strong> and showed what to change in Version 2:
-        replace the LDR with a faster sensor.
+        <strong>Conclusion:</strong> the photoresistor turns off about 770× more slowly than it turns on, and that limits V1 to about
+        33 bit/s with zero errors. Version 2 replaces it with a BPW34 photodiode and a transimpedance amplifier, which respond far faster,
+        to raise that limit. I'll run this same test suite on V2 to measure the improvement.
       </div>
 
       <h4>Debugging Log</h4>
@@ -397,5 +463,6 @@
   <div class="container">© 2026 Muhammad Mahad Malik · Waterloo, Ontario</div>
 </footer>
 
+<script src="charts.js"></script>
 </body>
 </html>
