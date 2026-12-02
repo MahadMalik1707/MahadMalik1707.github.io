@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="ECE 198 team project: an ESP32 + MPU-6050 wearable that counts exercise reps and checks form, with a 3D-printed enclosure designed in Autodesk Fusion." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=10" />
+<link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
 <header class="nav">
@@ -55,7 +55,7 @@
   <p class="reveal">For ECE 198 (Project Studio), our team of four built and demoed a wearable that counts exercise repetitions and checks movement quality. It was designed for <strong>CCCARE</strong> instructors, so they can track a participant's reps and form during a session.</p>
   <h4>System summary</h4>
   <div class="spec reveal"><div class="spec-title"><span>REP TRACKER · SYSTEM</span><span>DS-02</span></div>
-<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Microcontroller</td><td class="v">ESP32</td></tr><tr><td>Motion sensor</td><td class="v">MPU-6050 6-axis IMU</td></tr><tr><td>Sensor interface</td><td class="v">I2C</td></tr><tr><td>Firmware</td><td class="v">C++</td></tr><tr><td>Enclosure</td><td class="v">2-part, 3D-printed (Fusion)</td></tr><tr><td>Team</td><td class="v">4 students · ECE 198</td></tr><tr><td>My roles</td><td class="v">Firmware · enclosure design</td></tr></tbody></table></div></div>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Microcontroller</td><td class="v">ESP32</td></tr><tr><td>Motion sensor</td><td class="v">MPU-6050 6-axis IMU</td></tr><tr><td>Sensor interface</td><td class="v">I2C</td></tr><tr><td>Firmware</td><td class="v">C++</td></tr><tr><td>Enclosure</td><td class="v">2-part, 3D-printed (Fusion)</td></tr><tr><td>Enclosure size</td><td class="v">82 × 53.5 × 33.1 mm (lid on)</td></tr><tr><td>Team</td><td class="v">4 students · ECE 198</td></tr><tr><td>My roles</td><td class="v">Firmware · enclosure design</td></tr></tbody></table></div></div>
 </section>
 
 <section id="firmware">
@@ -68,7 +68,14 @@
 
 <section id="enclosure">
   <h2><span class="ref">3</span>3D enclosure design</h2>
-  <p class="reveal">I designed the wearable enclosure that holds the ESP32 and the sensor in Autodesk Fusion, and it was 3D-printed. It has two parts: a base and a separate lid.</p>
+  <p class="reveal">I designed the wearable enclosure that holds the ESP32 and the sensor in Autodesk Fusion, and it was 3D-printed. It has two parts: a base and a separate lid. The model below is loaded straight from my Fusion STL exports, so the geometry and dimensions are exact.</p>
+  <div class="m3 reveal" id="case3d">
+    <div class="m3-bar"><span class="ref">3D</span><span>Enclosure · drag to rotate, scroll to zoom</span>
+      <span class="m3-btns"><button type="button" data-act="lid">Open lid</button><button type="button" data-act="xray">X-ray: off</button><button type="button" data-act="rotate">Auto-rotate: on</button><button type="button" data-act="reset">Reset view</button></span></div>
+    <div class="m3-stage"><div class="m3-loading">Loading 3D model…</div></div>
+    <p class="m3-note">From my Autodesk Fusion STL files. Case <b>82 × 53.5 × 31.1 mm</b> including the side flanges; lid <b>82 × 33.5 × 5 mm</b>; <b>33.1 mm</b> tall with the lid on. The grid squares are 10 mm.</p>
+  </div>
+  <h4>Fusion renders</h4>
   <div class="grid-2">
     <figure class="dark reveal"><a href="assets/enclosure-base.webp" target="_blank" rel="noopener"><img width="1772" height="1144" src="assets/enclosure-base.webp" alt="Autodesk Fusion model of the rep tracker enclosure base, with internal posts, an end-wall cutout, and side flanges with a slot" /></a><figcaption>Enclosure base: a rectangular shell with internal cylindrical posts, a rectangular cutout in the end wall, and side flanges with a long slot.</figcaption></figure>
     <figure class="dark reveal" style="--d:.12s"><a href="assets/enclosure-lid.webp" target="_blank" rel="noopener"><img width="1512" height="774" src="assets/enclosure-lid.webp" alt="Autodesk Fusion model of the rep tracker enclosure lid with rounded corners and a stepped lip" /></a><figcaption>Lid: rounded-corner plate with a stepped lip that sits inside the base walls.</figcaption></figure>
@@ -114,7 +121,8 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=10"></script>
-
+<script src="site.js?v=11"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
+<script type="module" src="case3d.js?v=11"></script>
 </body>
 </html>
