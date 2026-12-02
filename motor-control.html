@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Start/Stop Motor Control | Muhammad Mahad Malik</title>
+<meta name="description" content="Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo." />
+<meta name="theme-color" content="#0a100e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Home"><svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#e8a75a" stroke-width="2" stroke-linecap="round">
+<path d="M14 2v5M20 2v5M28 2v5M34 2v5M14 29v5M20 29v5M28 29v5M34 29v5"/></g>
+<rect x="8" y="7" width="32" height="22" rx="3" fill="#111b17" stroke="#e8a75a" stroke-width="2"/>
+<circle cx="13" cy="12" r="1.6" fill="#e8a75a"/>
+<text x="24" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#e6ece9">MM</text></svg><span>M. Malik<small>ELECTRICAL ENG · UWATERLOO</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu">☰</button>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="projects.html" class="active">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a></li><li><a class="nav-cta" href="index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="container">
+    <p class="crumbs"><a href="index.html">home</a> / <a href="projects.html">projects</a> / p-03</p>
+    <div class="proj-top" style="justify-content:flex-start;gap:14px"><span class="ref">P-03</span><span class="state"><span class="led "></span>Drawing complete</span></div>
+    <h1>Start/Stop Motor Control Circuit</h1>
+    <p class="lead">A conveyor-motor start/stop circuit with seal-in and overload protection, drawn as an AutoCAD Electrical ladder diagram.</p>
+    <div class="meta-row"><span>Type <b>Industrial controls drawing</b></span><span>Date <b>Nov 2026</b></span><span>Tool <b>AutoCAD Electrical</b></span></div>
+    <div class="tags"><span class="tag">AutoCAD Electrical</span><span class="tag">Ladder logic</span><span class="tag">Motor control</span><span class="tag">BOM</span></div>
+  </div>
+</div>
+<div class="container doc">
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#operation">How it works</a></li><li><a href="#bom">Bill of materials</a></li></ol></nav>
+  <div class="doc-body">
+
+<section id="overview">
+  <h2><span class="ref">1</span>Overview</h2>
+  <p class="reveal">A standard 3-wire start/stop control circuit for a conveyor motor, drawn as a ladder diagram in AutoCAD Electrical. I used catalog parts so the bill of materials is generated from the drawing.</p>
+  <figure class="reveal"><a href="assets/Motor_Starter_Schematic.pdf" target="_blank" rel="noopener"><img src="assets/motor-starter-schematic.png" alt="AutoCAD Electrical ladder diagram of a start/stop motor starter with stop pushbutton, start pushbutton, M100 contactor coil with seal-in contact, and OL100 overload, plus a bill of materials" /></a><figcaption>Drawing "Start / Stop Motor". Click to open the full title-blocked PDF.</figcaption></figure>
+</section>
+
+<section id="operation">
+  <h2><span class="ref">2</span>How it works</h2>
+  <div class="grid g3" data-stagger>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">START</span><strong>Energize</strong><span class="sub">Pressing the normally-open START button (<code>PB100A</code>) energizes the contactor coil <code>M100</code>.</span></div>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">HOLD</span><strong>Seal-in</strong><span class="sub">The coil's auxiliary NO contact, wired in parallel with START, keeps it energized after START is released.</span></div>
+    <div class="card"><span class="ref" style="display:inline-block;margin-bottom:8px">STOP</span><strong>Drop out</strong><span class="sub">The normally-closed STOP button (<code>PB100</code>) or the overload contact (<code>OL100</code>) breaks the rung and drops out the coil.</span></div>
+  </div>
+</section>
+
+<section id="bom">
+  <h2><span class="ref">3</span>Bill of materials</h2>
+  <div class="spec reveal"><div class="spec-title"><span>BILL OF MATERIALS · ALLEN-BRADLEY</span><span>BOM-03</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Catalog</th><th>Description</th></tr></thead><tbody>
+      <tr><td><code>M100</code></td><td class="v">100-C60KD10</td><td>IEC contactor, 3 power poles, non-reversing, 60 A, 110 VAC coil</td></tr>
+      <tr><td><code>PB100A</code></td><td class="v">800H-BR1A</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, green, 1 NO 1 NC</td></tr>
+      <tr><td><code>PB100</code></td><td class="v">800H-BR6D2</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, red, 1 NC</td></tr>
+    </tbody></table></div></div>
+  <div class="pager"><a href="rep-tracker.html"><small>← PREVIOUS · P-02</small>Wearable Exercise Rep Tracker</a><a class="next" href="physics-labs.html"><small>NEXT · P-04 →</small>Circuits & Instrumentation Labs</a></div>
+</section>
+
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="container">
+    <div class="title-block">
+      <div><small>TITLE</small><span>Portfolio · Muhammad Mahad Malik</span></div>
+      <div><small>DRAWN BY</small><span>M. Malik</span></div>
+      <div><small>CONTACT</small><span><a href="mailto:mmmalik1707@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/mmahad-malik" target="_blank" rel="noopener">LinkedIn</a></span></div>
+      <div><small>REV</small><span>C · <span data-year>2026</span></span></div>
+      <div><small>SHEET</small><span>5 OF 6</span></div>
+    </div>
+    <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+<script src="site.js?v=4"></script>
+
+</body>
+</html>

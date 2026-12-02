@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik</title>
+<meta name="description" content="Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo." />
+<meta name="theme-color" content="#0a100e" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="Home"><svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#e8a75a" stroke-width="2" stroke-linecap="round">
+<path d="M14 2v5M20 2v5M28 2v5M34 2v5M14 29v5M20 29v5M28 29v5M34 29v5"/></g>
+<rect x="8" y="7" width="32" height="22" rx="3" fill="#111b17" stroke="#e8a75a" stroke-width="2"/>
+<circle cx="13" cy="12" r="1.6" fill="#e8a75a"/>
+<text x="24" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#e6ece9">MM</text></svg><span>M. Malik<small>ELECTRICAL ENG · UWATERLOO</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu">☰</button>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="projects.html" class="active">Projects</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#education">Education</a></li><li><a href="assets/Resume.pdf" target="_blank" rel="noopener">Resume</a></li><li><a class="nav-cta" href="index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="container">
+    <p class="crumbs"><a href="index.html">home</a> / <a href="projects.html">projects</a> / p-02</p>
+    <div class="proj-top" style="justify-content:flex-start;gap:14px"><span class="ref">P-02</span><span class="state"><span class="led "></span>Built & demoed · ECE 198</span></div>
+    <h1>Wearable Exercise Rep Tracker</h1>
+    <p class="lead">A wearable for CCCARE instructors that counts exercise reps and checks movement quality, built by a team of four for ECE 198.</p>
+    <div class="meta-row"><span>Role <b>Firmware & enclosure design</b></span><span>Date <b>Fall 2026</b></span><span>Team <b>4</b></span></div>
+    <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">MPU-6050 · I2C</span><span class="tag">Autodesk Fusion</span><span class="tag">3D printing</span></div>
+  </div>
+</div>
+<div class="container doc">
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#enclosure">3D enclosure</a></li></ol></nav>
+  <div class="doc-body">
+
+<section id="overview">
+  <h2><span class="ref">1</span>Overview</h2>
+  <p class="reveal">For ECE 198 (Project Studio), our team of four built and demoed a wearable that counts exercise repetitions and checks movement quality. It was designed for <strong>CCCARE</strong> instructors, so they can track a participant's reps and form during a session.</p>
+  <h4>System summary</h4>
+  <div class="spec reveal"><div class="spec-title"><span>REP TRACKER · SYSTEM</span><span>DS-02</span></div>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Microcontroller</td><td class="v">ESP32</td></tr><tr><td>Motion sensor</td><td class="v">MPU-6050 6-axis IMU</td></tr><tr><td>Sensor interface</td><td class="v">I2C</td></tr><tr><td>Firmware</td><td class="v">C++</td></tr><tr><td>Enclosure</td><td class="v">2-part, 3D-printed (Fusion)</td></tr><tr><td>Team</td><td class="v">4 students · ECE 198</td></tr><tr><td>My roles</td><td class="v">Firmware · enclosure design</td></tr></tbody></table></div></div>
+</section>
+
+<section id="firmware">
+  <h2><span class="ref">2</span>Firmware</h2>
+  <ul class="reveal">
+    <li>Wrote the ESP32 firmware in C++ to read the <strong>MPU-6050</strong> 6-axis IMU (3-axis accelerometer and 3-axis gyroscope) over <strong>I2C</strong>.</li>
+    <li>Used the motion data to detect each repetition and to check movement quality (form).</li>
+  </ul>
+</section>
+
+<section id="enclosure">
+  <h2><span class="ref">3</span>3D enclosure design</h2>
+  <p class="reveal">I designed the wearable enclosure that holds the ESP32 and the sensor in Autodesk Fusion, and it was 3D-printed. It has two parts: a base and a separate lid.</p>
+  <div class="grid-2">
+    <figure class="dark reveal"><a href="assets/enclosure-base.webp" target="_blank" rel="noopener"><img src="assets/enclosure-base.webp" alt="Autodesk Fusion model of the rep tracker enclosure base, with internal posts, an end-wall cutout, and side flanges with a slot" /></a><figcaption>Enclosure base: a rectangular shell with internal cylindrical posts, a rectangular cutout in the end wall, and side flanges with a long slot.</figcaption></figure>
+    <figure class="dark reveal" style="--d:.12s"><a href="assets/enclosure-lid.webp" target="_blank" rel="noopener"><img src="assets/enclosure-lid.webp" alt="Autodesk Fusion model of the rep tracker enclosure lid with rounded corners and a stepped lip" /></a><figcaption>Lid: rounded-corner plate with a stepped lip that sits inside the base walls.</figcaption></figure>
+  </div>
+  <h4>Design features</h4>
+  <div class="grid g2" data-stagger>
+    <div class="card"><strong>Internal posts</strong><span class="sub">Locate and support the electronics inside the shell.</span></div>
+    <div class="card"><strong>End-wall cutout</strong><span class="sub">Access to the board, for example the USB port for programming and power.</span></div>
+    <div class="card"><strong>Side flanges with a slot</strong><span class="sub">A strap passes through so the device can be worn.</span></div>
+    <div class="card"><strong>Stepped-lip lid</strong><span class="sub">Sits inside the walls, keeping it aligned and closing the enclosure.</span></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">I kept the shapes simple and printable, with flat bases and no large overhangs.</p>
+  <div class="pager"><a href="optical-link.html"><small>← PREVIOUS · P-01</small>Free-Space Optical Data Link</a><a class="next" href="motor-control.html"><small>NEXT · P-03 →</small>Start/Stop Motor Control Circuit</a></div>
+</section>
+
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="container">
+    <div class="title-block">
+      <div><small>TITLE</small><span>Portfolio · Muhammad Mahad Malik</span></div>
+      <div><small>DRAWN BY</small><span>M. Malik</span></div>
+      <div><small>CONTACT</small><span><a href="mailto:mmmalik1707@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/mmahad-malik" target="_blank" rel="noopener">LinkedIn</a></span></div>
+      <div><small>REV</small><span>C · <span data-year>2026</span></span></div>
+      <div><small>SHEET</small><span>4 OF 6</span></div>
+    </div>
+    <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+<script src="site.js?v=4"></script>
+
+</body>
+</html>
