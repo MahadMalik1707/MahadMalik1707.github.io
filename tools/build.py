@@ -6,7 +6,7 @@ Edit page content HERE, not in the generated *.html files."""
 import pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1])
-V = "20"  # cache-busting version for CSS/JS
+V = "21"  # cache-busting version for CSS/JS
 
 EMAIL = "mmmalik1707@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mmahad-malik"

@@ -35,7 +35,7 @@ function init() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 1, 3000);
-    const HOME = new THREE.Vector3(105, 150, 175);
+    const HOME = new THREE.Vector3(-89, 150, -255); // viewed from the laser side, so the beam is in front
     const TARGET = new THREE.Vector3(8, 0, -40);
     camera.position.copy(HOME);
 
