@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo." />
 <meta name="theme-color" content="#0a100e" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 <header class="nav">
@@ -33,7 +33,7 @@
   </div>
 </div>
 <div class="container doc">
-  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#build">Hardware build</a></li><li><a href="#schematic">Schematic</a></li><li><a href="#testing">Testing</a></li><li><a href="#debugging">Debugging</a></li><li><a href="#v2">Version 2</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#how">How it works</a></li><li><a href="#build">Hardware build</a></li><li><a href="#schematic">Schematic</a></li><li><a href="#testing">Testing</a></li><li><a href="#debugging">Debugging</a></li><li><a href="#v2">Version 2</a></li></ol></nav>
   <div class="doc-body">
 
 <section id="overview">
@@ -46,8 +46,118 @@
 <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Max error-free bit rate</td><td class="v">33 bit/s (30 ms/bit)</td></tr><tr><td>Operating bit time</td><td class="v">60 ms/bit (2× margin)</td></tr><tr><td>Receiver turn-on response</td><td class="v">0.2 ms</td></tr><tr><td>Receiver turn-off response</td><td class="v">154.8 ms avg (149.3–161.5)</td></tr><tr><td>Receiver ADC levels</td><td class="v">on ≈ 25 · off ≈ 980 (of 1023)</td></tr><tr><td>Failed transfers in encoder demo</td><td class="v">0</td></tr><tr><td>Controller</td><td class="v">Arduino Nano · ATmega328P</td></tr><tr><td>Transmitter / receiver</td><td class="v">KY-008 laser / KY-018 LDR on A0</td></tr></tbody></table></div></div>
 </section>
 
+<section id="how" class="story-wrap">
+  <h2><span class="ref">2</span>How it works</h2>
+  <p class="reveal">Scroll through one transfer, from turning the knob to the value arriving on the other side of the beam. It's a digital model of my V1 circuit, and the timing and ADC levels come from my measurements.</p>
+  <div class="story" id="story">
+    <div class="story-sticky">
+      <div class="story-stage">
+        <svg viewBox="0 0 1000 560" id="story-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="glowR" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a5a" stop-opacity="0.9"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient>
+            <radialGradient id="glowC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8a75a" stop-opacity="0.8"/><stop offset="1" stop-color="#e8a75a" stop-opacity="0"/></radialGradient>
+            <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(232,167,90,0.12)"/></pattern>
+            <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <rect width="1000" height="560" fill="url(#dots)"/>
+          <g id="cam">
+            <!-- wires (copper traces) -->
+            <g class="st-wires">
+              <path id="w-enc" class="st-wire" d="M190 395 H240 L260 375 V315 H290"/>
+              <path class="st-wire" d="M190 410 H252 L272 390 V330 H290"/>
+              <path class="st-wire" d="M190 425 H264 L284 405 V345 H290"/>
+              <path id="w-las" class="st-wire" d="M470 270 H540 L560 250 H600"/>
+              <path id="w-ldr" class="st-wire" d="M905 330 V470 H420 L400 450 V370"/>
+            </g>
+            <circle class="st-pulse" id="p-enc" r="4"/>
+            <circle class="st-pulse" id="p-las" r="4"/>
+            <circle class="st-pulse" id="p-ldr" r="4"/>
+
+            <!-- encoder -->
+            <g id="g-enc" class="st-part">
+              <rect x="80" y="350" width="110" height="110" rx="8" class="pcb"/>
+              <circle cx="135" cy="405" r="34" fill="#2b2f33" stroke="#4a5156" stroke-width="2"/>
+              <g id="knob"><circle cx="135" cy="405" r="22" fill="#9aa3a8"/><rect x="132" y="385" width="6" height="22" rx="3" fill="#2b2f33"/></g>
+              <text x="135" y="482" class="st-lbl">ENC101 · KY-040</text>
+              <text x="135" y="340" class="st-val" id="enc-val">0</text>
+            </g>
+
+            <!-- nano -->
+            <g id="g-nano" class="st-part">
+              <rect x="290" y="230" width="180" height="140" rx="8" fill="#1d4fa8" stroke="#3a6fd0" stroke-width="2"/>
+              <rect id="chip" x="350" y="270" width="60" height="60" rx="4" fill="#15171a" stroke="#333" stroke-width="2"/>
+              <circle cx="362" cy="282" r="3" fill="#444"/>
+              <rect x="300" y="236" width="26" height="16" rx="2" fill="#c9ced2"/>
+              <g fill="#e2c06b">
+                <rect x="296" y="358" width="6" height="8"/><rect x="314" y="358" width="6" height="8"/><rect x="332" y="358" width="6" height="8"/><rect x="350" y="358" width="6" height="8"/><rect x="368" y="358" width="6" height="8"/><rect x="386" y="358" width="6" height="8"/><rect x="404" y="358" width="6" height="8"/><rect x="422" y="358" width="6" height="8"/><rect x="440" y="358" width="6" height="8"/><rect x="458" y="358" width="6" height="8"/>
+              </g>
+              <circle id="chip-glow" cx="380" cy="300" r="60" fill="url(#glowC)" opacity="0"/>
+              <text x="380" y="222" class="st-lbl">A101 · ARDUINO NANO</text>
+            </g>
+
+            <!-- bit frame strip -->
+            <g id="g-bits" opacity="0">
+              <text x="290" y="98" class="st-lbl" style="text-anchor:start">BIT FRAME · 60 ms PER BIT</text>
+              <g id="bits"></g>
+              <rect id="bit-cursor" x="290" y="110" width="40" height="40" rx="4" fill="none" stroke="#e6ece9" stroke-width="2" opacity="0"/>
+              <g id="rbits"></g>
+            </g>
+
+            <!-- laser -->
+            <g id="g-las" class="st-part">
+              <rect x="600" y="235" width="80" height="70" rx="6" class="pcb"/>
+              <rect x="650" y="257" width="44" height="26" rx="4" fill="#c9a24a" stroke="#e6c46c" stroke-width="2"/>
+              <circle id="las-dot" cx="694" cy="270" r="14" fill="url(#glowR)" opacity="0"/>
+              <text x="645" y="322" class="st-lbl">LSR104 · KY-008</text>
+            </g>
+
+            <!-- beam -->
+            <line id="beam" x1="696" y1="270" x2="880" y2="270" stroke="#ff5a5a" stroke-width="4" stroke-linecap="round" opacity="0"/>
+            <line id="beam-glow" x1="696" y1="270" x2="880" y2="270" stroke="#ff5a5a" stroke-width="14" opacity="0" filter="url(#soft)"/>
+
+            <!-- LDR -->
+            <g id="g-ldr" class="st-part">
+              <rect x="870" y="225" width="70" height="105" rx="6" class="pcb"/>
+              <circle id="ldr-glow" cx="885" cy="270" r="26" fill="url(#glowR)" opacity="0"/>
+              <circle cx="885" cy="270" r="11" fill="#d98a6a" stroke="#f0b090" stroke-width="2"/>
+              <path d="M879 266 h12 M879 270 h12 M879 274 h12" stroke="#8a4a35" stroke-width="1.5"/>
+              <text x="905" y="346" class="st-lbl">PE106 · KY-018</text>
+            </g>
+
+            <!-- ADC meter -->
+            <g id="g-adc" opacity="0">
+              <rect x="955" y="160" width="26" height="200" rx="4" fill="#0b120f" stroke="#2a4238" stroke-width="2"/>
+              <rect id="adc-bar" x="958" y="163" width="20" height="194" rx="2" fill="#f2d94e"/>
+              <line x1="950" y1="260" x2="986" y2="260" stroke="#e6ece9" stroke-dasharray="4 3"/>
+              <text x="968" y="150" class="st-lbl">A0 ADC</text>
+              <text x="968" y="400" class="st-lbl">- - threshold</text>
+              <text x="968" y="385" class="st-val sm" id="adc-val">980</text>
+            </g>
+
+            <!-- serial -->
+            <g id="g-ser" opacity="0">
+              <rect x="560" y="400" width="320" height="56" rx="8" fill="#060b09" stroke="#2a4238" stroke-width="2"/>
+              <text x="576" y="422" class="st-lbl" text-anchor="start">SERIAL MONITOR</text>
+              <text x="576" y="444" class="st-mono" id="ser-line"></text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="story-text">
+        <div class="story-progress" id="story-progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="step" data-step="0"><span class="ref">00</span><h3>The system</h3><p>An Arduino Nano in the middle, a rotary encoder as the input, a laser to transmit and a photoresistor to receive. One copper trace in this model stands for each wire in my schematic.</p></div>
+        <div class="step" data-step="1"><span class="ref">01 · INPUT</span><h3>Turn the knob</h3><p>The KY-040 encoder sends quadrature pulses on CLK and DT to pins D2 and D4. The Nano counts them to track the knob's position. Here it lands on <b>12</b>.</p></div>
+        <div class="step" data-step="2"><span class="ref">02 · ENCODE</span><h3>Turn the value into bits</h3><p>The Nano breaks the value into a frame of bits. Each bit gets a fixed <b>60 ms</b> slot, the speed my bit-rate sweep proved safe. (The frame here is simplified to 8 bits.)</p></div>
+        <div class="step" data-step="3"><span class="ref">03 · TRANSMIT</span><h3>Send it as light</h3><p>Pin D3 switches the KY-008 laser: on for a 1, off for a 0. The data crosses the gap as pulses of light, with no wire between transmitter and receiver.</p></div>
+        <div class="step" data-step="4"><span class="ref">04 · RECEIVE</span><h3>Read the beam</h3><p>The photoresistor's reading on A0 drops to about <b>25</b> the instant the beam hits it. When the beam goes off it climbs back to about <b>980</b> slowly (~155 ms turn-off vs 0.2 ms turn-on), so each bit needs a long slot.</p></div>
+        <div class="step" data-step="5"><span class="ref">05 · VERIFY</span><h3>Decode and check</h3><p>During each slot the Nano compares the reading to a threshold to recover the bit, rebuilds the value and prints it next to what was sent. In my logged run: <b>0 failed transfers</b>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="build">
-  <h2><span class="ref">2</span>Hardware build</h2>
+  <h2><span class="ref">3</span>Hardware build</h2>
   <p class="reveal">Version 1 is built on a single breadboard. The Nano clone sits on the board, and each module connects to it with jumper wires, matching the wire numbers in the schematic below. Click any photo to enlarge it.</p>
   <div class="gallery" data-stagger>
     <a class="g-item wide" href="assets/v1-laser-to-ldr.webp" data-lightbox="v1" data-caption="The optical link itself: the KY-008 laser module (right) aimed across the gap at the KY-018 photoresistor (left)."><img src="assets/v1-laser-to-ldr.webp" alt="KY-008 laser module aimed across a gap at a KY-018 photoresistor module" loading="lazy" /><span>Laser → photoresistor: the link itself</span></a>
@@ -58,7 +168,7 @@
 </section>
 
 <section id="schematic">
-  <h2><span class="ref">3</span>AutoCAD Electrical schematic</h2>
+  <h2><span class="ref">4</span>AutoCAD Electrical schematic</h2>
   <p class="reveal">Hover over a component (or tap it on a phone) to highlight it and see its pins, the wire numbers it connects to, and its job in the circuit.</p>
   <figure class="schem reveal" id="schem">
     <div class="schem-stage">
@@ -95,7 +205,7 @@
 </section>
 
 <section id="testing">
-  <h2><span class="ref">4</span>Testing &amp; characterization</h2>
+  <h2><span class="ref">5</span>Testing &amp; characterization</h2>
   <p class="reveal">I wrote a menu-driven C++ test suite that runs on the Nano. I pick a test by typing its number into the serial monitor, and the results stream back with timestamps. Each test answers one question about the link, and each one's result sets up the next. The charts below are plotted from my logged serial output, and you can open the raw log under each test.</p>
 
   <div class="test-card reveal">
@@ -172,7 +282,7 @@
 </section>
 
 <section id="debugging">
-  <h2><span class="ref">5</span>Debugging log</h2>
+  <h2><span class="ref">6</span>Debugging log</h2>
   <div class="debug" data-stagger>
     <div class="card"><span class="fault">FAULT 01</span><strong>Room-light errors</strong><p>Ambient light caused false bits. I recalibrated the detection thresholds and shielded the sensor from stray light.</p></div>
     <div class="card"><span class="fault">FAULT 02</span><strong>Failed uploads to the Nano clone</strong><p>Fixed by installing the CH340 USB-serial driver and selecting the "Old Bootloader" option for the ATmega328P.</p></div>
@@ -181,7 +291,7 @@
 </section>
 
 <section id="v2">
-  <h2><span class="ref">6</span>Version 2: planned</h2>
+  <h2><span class="ref">7</span>Version 2: planned</h2>
   <p class="reveal">The V1 tests showed exactly what to fix, so Version 2 is my next step. It will use two Nanos, one transmitting and one receiving, so it becomes a true point-to-point link. It will replace the slow photoresistor with a <strong>BPW34 photodiode</strong> and an <strong>MCP6002 transimpedance amplifier</strong>. The amplifier turns the photodiode's small current into a voltage, and the faster sensor should remove the turn-off delay that limited V1. I'll run the same test suite on it to measure the improvement.</p>
   <div class="pager"><a href="projects.html"><small>← BACK</small>All projects</a><a class="next" href="rep-tracker.html"><small>NEXT · P-02 →</small>Wearable Exercise Rep Tracker</a></div>
 </section>
@@ -202,7 +312,8 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=6"></script>
-<script src="charts.js?v=6"></script>
+<script src="site.js?v=7"></script>
+<script src="charts.js?v=7"></script>
+<script src="story.js?v=7"></script>
 </body>
 </html>
