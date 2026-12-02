@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a five-test C++ suite that measured the receiver's limits." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=18" />
+<link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
 <header class="nav">
@@ -179,7 +179,7 @@
 <section id="build">
   <h2><span class="ref">3</span>Hardware build</h2>
   <p class="reveal">Version 1 is built on a single breadboard. The Nano clone sits on the board, and each module connects to it with jumper wires, matching the wire numbers in the schematic below. Click any photo to enlarge it.</p>
-  <div class="m3 reveal" id="model3d" data-module="model3d.js?v=18">
+  <div class="m3 reveal" id="model3d" data-module="model3d.js?v=19">
     <div class="m3-bar"><span class="ref">3D</span><span>Bench setup · drag to rotate, scroll to zoom, hover a part</span>
       <span class="m3-btns"><button type="button" data-act="beam">Laser: on</button><button type="button" data-act="rotate">Auto-rotate: on</button><button type="button" data-act="reset">Reset view</button></span></div>
     <div class="m3-stage"><div class="m3-loading">Loading 3D model…</div></div>
@@ -216,7 +216,7 @@
       <ul>
         <li><strong>Power rails:</strong> wire <code>100</code> (5 V from the Nano) and <code>100A</code> (GND) as the two vertical rails, with every module tied across them.</li>
         <li><strong>Encoder input:</strong> <code>D2</code> to CLK, <code>D4</code> to DT, <code>D5</code> to SW (wires 101–103).</li>
-        <li><strong>Transmitter:</strong> <code>D3</code> drives the laser signal pin (wire 104).</li>
+        <li><strong>Transmitter:</strong> wire 104 runs from the Nano to the laser's signal pin.</li>
         <li><strong>Receiver:</strong> the LDR signal goes to analog pin <code>A0</code> (wire 106) and is read with the ADC.</li>
         <li><strong>Custom symbols</strong> for each module, so tags, catalog numbers and pins carry through into the reports.</li>
       </ul>
@@ -296,7 +296,7 @@
         <button type="button" id="rp-btn">Pause</button></div>
       <div class="replay-stage">
         <div class="enc-wrap">
-          <svg class="enc" id="rp-enc" viewBox="0 0 160 160" role="slider" tabindex="0" aria-label="Rotary encoder. Drag, scroll or use the arrow keys to turn it; press Enter to reset." aria-valuemin="-99" aria-valuemax="99" aria-valuenow="0">
+          <svg class="enc" id="rp-enc" viewBox="0 0 160 160" role="slider" tabindex="0" aria-label="Rotary encoder. Drag, scroll or use the arrow keys to turn it." aria-valuemin="-99" aria-valuemax="99" aria-valuenow="0">
             <rect x="8" y="8" width="144" height="144" rx="10" class="enc-pcb"/>
             <circle cx="22" cy="22" r="5" class="enc-hole"/><circle cx="138" cy="138" r="5" class="enc-hole"/>
             <g id="rp-ticks"></g>
@@ -442,11 +442,11 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=18"></script>
-<script src="charts.js?v=18"></script>
-<script src="encdemo.js?v=18"></script>
-<script src="msgdemo.js?v=18"></script>
-<script src="story.js?v=18"></script>
+<script src="site.js?v=19"></script>
+<script src="charts.js?v=19"></script>
+<script src="encdemo.js?v=19"></script>
+<script src="msgdemo.js?v=19"></script>
+<script src="story.js?v=19"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
 </body>
 </html>

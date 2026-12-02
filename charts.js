@@ -176,11 +176,11 @@
   /* ---------- Interactive schematic ---------- */
   const PARTS = {
     A101: { name: "Arduino Nano", part: "Nano Type-C · ATmega328P", job: "The controller. It reads the encoder, switches the laser to send each bit, samples the photoresistor with its 10-bit ADC, decodes the bits and prints the results over USB serial.",
-      pins: [["5V", "100", "+5 V rail to ENC101 and PE106"], ["GND", "100A", "ground rail"], ["D2", "101", "ENC101 CLK"], ["D4", "102", "ENC101 DT"], ["D5", "103", "ENC101 SW"], ["D3", "104", "LSR104 signal"], ["A0", "106", "PE106 signal (ADC)"]] },
-    ENC101: { name: "Rotary encoder", part: "KY-040", job: "The data source. Turning the knob changes the position value that gets sent across the beam; pressing it resets the count to zero.",
-      pins: [["+", "100", "+5 V"], ["GND", "100A", "ground"], ["CLK", "101", "Nano D2"], ["DT", "102", "Nano D4"], ["SW", "103", "Nano D5 (push button)"]] },
-    LSR104: { name: "Laser diode module", part: "KY-008", job: "The transmitter. The Nano switches it on and off from D3 to send each bit as light.",
-      pins: [["S", "104", "Nano D3"], ["−", "100A", "ground"]] },
+      pins: [["5V", "100", "+5 V rail to ENC101 and PE106"], ["GND", "100A", "ground rail"], ["D2", "101", "ENC101 CLK"], ["D4", "102", "ENC101 DT"], ["D5", "103", "ENC101 SW"], ["laser pin", "104", "LSR104 signal"], ["A0", "106", "PE106 signal (ADC)"]] },
+    ENC101: { name: "Rotary encoder", part: "KY-040", job: "The data source. Turning the knob changes the click count that gets sent across the beam.",
+      pins: [["+", "100", "+5 V"], ["GND", "100A", "ground"], ["CLK", "101", "Nano D2"], ["DT", "102", "Nano D4"], ["SW", "103", "Nano D5"]] },
+    LSR104: { name: "Laser diode module", part: "KY-008", job: "The transmitter. The Nano switches it on and off to send each bit as light.",
+      pins: [["S", "104", "Nano laser pin"], ["−", "100A", "ground"]] },
     PE106: { name: "Photoresistor module", part: "KY-018 (LDR)", job: "The receiver. Its output voltage changes with light and is read on A0: about 25 when the beam hits it, about 980 in the dark. Its slow turn-off (~155 ms) is what limits the V1 bit rate.",
       pins: [["+", "100", "+5 V"], ["−", "100A", "ground"], ["S", "106", "Nano A0"]] },
     R100: { name: "Wire 100: +5 V rail", part: "Net 100", job: "The positive supply rail, fed from the Nano's 5 V pin. I measured it slightly under 5 V, which explained a gap between my calculated and measured voltages.",

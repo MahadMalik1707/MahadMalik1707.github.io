@@ -143,11 +143,6 @@
     setValue(value + steps);
     hint.textContent = steps > 0 ? "clockwise → +1 per click" : "counter-clockwise → −1 per click";
   }
-  function reset() {
-    if (mode !== "live") setMode("live");
-    setValue(0);
-    hint.textContent = "reset to 0";
-  }
   let drag = null;
   const angleAt = (e) => {
     const r = enc.getBoundingClientRect();
@@ -170,7 +165,6 @@
   });
   const end = () => {
     if (!drag) return;
-    if (drag.moved < 5) reset();          // a click without turning = pressing the knob (SW)
     drag = null; enc.classList.remove("grab");
   };
   enc.addEventListener("pointerup", end);
@@ -179,7 +173,6 @@
   enc.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); turn(1); }
     if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reset(); }
   });
 
   setValue(0);

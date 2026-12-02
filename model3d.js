@@ -168,7 +168,7 @@ function init() {
     cyl(3, 11, brass, LX - 10, BEAM_Y, LZ, laser, "x");
     const aperture = cyl(1.2, 0.4, mat(0x330000, { emissive: 0x000000 }), LX - 15.7, BEAM_Y, LZ, laser, "x");
     box(2.5, 8.5, 7.6, mat(0x111111), LX + 9.5, 1.2, LZ, laser);
-    register(laser, "Laser module (LSR104 · KY-008)", "≈ 18.5 × 15 mm PCB · Ø6 × 11 mm laser head", "The transmitter: D3 switches it on and off to send each bit.");
+    register(laser, "Laser module (LSR104 · KY-008)", "≈ 18.5 × 15 mm PCB · Ø6 × 11 mm laser head", "The transmitter: the Nano switches it on and off to send each bit.");
 
     // ---------- KY-018 photoresistor module: ~21 x 15 mm PCB, 5 mm LDR ----------
     const ldr = new THREE.Group();
