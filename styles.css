@@ -613,3 +613,22 @@ figure.photo img { aspect-ratio: 4 / 3; object-fit: cover; }
 @keyframes sw { from { transform: rotate(0deg); } to { transform: rotate(-12deg); } }
 .nf-art .node { fill: var(--bg); stroke: var(--copper); stroke-width: 2.5; }
 .nf-art text { fill: var(--muted); font: 600 12px var(--mono); letter-spacing: 0.1em; }
+
+/* ---------- 3D bench model ---------- */
+.m3 { position: relative; margin: 18px 0 22px; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #15221c 0%, #0a100e 75%); }
+.m3-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid var(--line-2); background: var(--card-2); font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.m3-btns { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.m3-btns button { background: transparent; color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; padding: 4px 10px; font: inherit; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.m3-btns button:hover { border-color: var(--copper); background: var(--copper-dim); }
+.m3-stage { position: relative; height: 460px; }
+.m3-stage canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
+.m3-stage canvas:active { cursor: grabbing; }
+.m3-loading, .m3-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--mono); font-size: 0.85rem; padding: 20px; text-align: center; }
+.m3.ready .m3-loading { display: none; }
+.m3-tip { position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 4; width: 270px; background: #060b09; border: 1px solid var(--copper); border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.m3-tip b { display: block; color: var(--text); margin-bottom: 3px; }
+.m3-tip span { display: block; font-family: var(--mono); color: var(--copper-2); font-size: 0.74rem; margin-bottom: 5px; }
+.m3-tip em { font-style: normal; color: #c9d4cf; }
+.m3-note { padding: 10px 14px 12px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line-2); }
+.m3-note b { color: var(--text); }
+@media (max-width: 760px) { .m3-stage { height: 340px; } .m3-btns { margin-left: 0; } }

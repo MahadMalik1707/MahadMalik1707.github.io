@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a four-test C++ suite that measured the receiver's limits." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=9" />
+<link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 <header class="nav">
@@ -173,6 +173,13 @@
 <section id="build">
   <h2><span class="ref">3</span>Hardware build</h2>
   <p class="reveal">Version 1 is built on a single breadboard. The Nano clone sits on the board, and each module connects to it with jumper wires, matching the wire numbers in the schematic below. Click any photo to enlarge it.</p>
+  <div class="m3 reveal" id="model3d">
+    <div class="m3-bar"><span class="ref">3D</span><span>Bench setup · drag to rotate, scroll to zoom, hover a part</span>
+      <span class="m3-btns"><button type="button" data-act="beam">Laser: on</button><button type="button" data-act="rotate">Auto-rotate: on</button><button type="button" data-act="reset">Reset view</button></span></div>
+    <div class="m3-stage"><div class="m3-loading">Loading 3D model…</div></div>
+    <div class="m3-tip"></div>
+    <p class="m3-note">A 3D model of my V1 bench setup. Part sizes are <b>estimates</b> based on the standard dimensions of these parts (830-point breadboard ≈ 165 × 55 mm, Arduino Nano ≈ 45 × 18 mm, KY modules ≈ 15–26 mm), not measurements. The layout follows my photos.</p>
+  </div>
   <div class="gallery" data-stagger>
     <a class="g-item wide" href="assets/v1-laser-to-ldr.webp" data-lightbox="v1" data-caption="The optical link itself: the KY-008 laser module (right) aimed across the gap at the KY-018 photoresistor (left)."><img width="1500" height="1125" src="assets/v1-laser-to-ldr.webp" alt="KY-008 laser module aimed across a gap at a KY-018 photoresistor module" loading="lazy" /><span>Laser → photoresistor: the link itself</span></a>
     <a class="g-item tall" href="assets/v1-top-view.webp" data-lightbox="v1" data-caption="Top-down layout: wires run from the Nano to the photoresistor module at the top and to the laser and encoder at the bottom."><img width="1200" height="1600" src="assets/v1-top-view.webp" alt="Top-down view of the breadboard with the Nano and wires running to the three modules" loading="lazy" /><span>Top-down layout</span></a>
@@ -339,8 +346,10 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=9"></script>
-<script src="charts.js?v=9"></script>
-<script src="story.js?v=9"></script>
+<script src="site.js?v=10"></script>
+<script src="charts.js?v=10"></script>
+<script src="story.js?v=10"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
+<script type="module" src="model3d.js?v=10"></script>
 </body>
 </html>
