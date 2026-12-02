@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Mahad Malik | Electrical Engineering Co-op Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo. Embedded systems, optoelectronics, AutoCAD Electrical and Fusion CAD projects." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#top" class="brand">M<span>.</span>Malik</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="container">
+    <p class="eyebrow">// Electrical Engineering Co-op · University of Waterloo</p>
+    <h1>Muhammad Mahad Malik</h1>
+    <p class="lead">
+      First-year Honours Electrical Engineering student. I build embedded hardware in C++,
+      draw schematics in AutoCAD Electrical, and design 3D-printed enclosures in Autodesk Fusion.
+      I test what I build and write down what the tests show.
+    </p>
+    <div class="status"><span class="dot"></span>Looking for a 4-month co-op: <strong>January to April 2027</strong></div>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn" href="assets/Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/mmahad-malik" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2><span class="num">01.</span>About Me</h2>
+    <p class="section-sub">Waterloo, Ontario · Originally from Abu Dhabi, UAE</p>
+    <div class="two-col">
+      <div>
+        <p>
+          I'm in the Honours Electrical Engineering Co-op program at the University of Waterloo (class of 2031).
+          I finished A Levels with an <strong>A*</strong> in Physics and A grades in Mathematics and Chemistry,
+          and I came in with a University of Waterloo International Student Entrance Scholarship.
+        </p>
+        <br />
+        <p>
+          Outside class I study AC circuit theory, transformers and motors, impedance, op-amps and photonics.
+          I like projects where I can build the hardware, write the firmware and test it myself.
+          My free-space optical data link is a good example: I wrote a test suite that showed the receiver
+          was the bottleneck, and that result is what Version 2 is built around.
+        </p>
+      </div>
+      <div class="highlights">
+        <div class="hl"><strong>Embedded C++</strong><span>Arduino Nano (ATmega328P), ESP32, I2C sensors, ADC sampling</span></div>
+        <div class="hl"><strong>Electrical CAD</strong><span>AutoCAD Electrical: schematics, custom symbols, BOM and wire reports</span></div>
+        <div class="hl"><strong>Mechanical CAD</strong><span>Autodesk Fusion: 3D-printed wearable enclosure</span></div>
+        <div class="hl"><strong>Test &amp; Measure</strong><span>Oscilloscopes, signal generators, multimeters, power supplies</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="alt">
+  <div class="container">
+    <h2><span class="num">02.</span>Engineering Projects</h2>
+    <p class="section-sub">Hardware, firmware, CAD and test work. Click any drawing or render to open it at full size.</p>
+
+    <!-- ============ OPTICAL DATA LINK ============ -->
+    <article class="project" id="optical-link">
+      <div class="project-head">
+        <h3>Free-Space Optical Data Link</h3>
+        <span class="meta">Nov 2026 – Present</span>
+      </div>
+      <p class="role">Personal project (solo) · Hardware, firmware, schematic &amp; test</p>
+      <div class="tags">
+        <span class="tag done">V1 Complete</span>
+        <span class="tag wip">V2 In Progress</span>
+        <span class="tag">C++</span><span class="tag">Arduino Nano</span><span class="tag">AutoCAD Electrical</span>
+        <span class="tag">Optoelectronics</span><span class="tag">Test Automation</span>
+      </div>
+
+      <h4>Overview</h4>
+      <p>
+        This link sends data through the air on a laser beam. In Version 1 a single Arduino Nano switches a
+        KY-008 laser diode on and off to transmit bits. A KY-018 photoresistor (LDR) module reads the beam
+        on an analog input. To show it working, I sent live positions from a KY-040 rotary encoder across
+        the beam, with a check that flags any transfer that fails.
+      </p>
+
+      <h4>AutoCAD Electrical Schematic: System Wiring</h4>
+      <figure>
+        <a href="assets/Optical_Link_V1_Schematic.pdf" target="_blank" rel="noopener">
+          <img src="assets/optical-link-schematic.png" alt="AutoCAD Electrical schematic of the Optical Data Link V1 showing the Arduino Nano, KY-040 rotary encoder, KY-008 laser and KY-018 LDR, with a bill of materials and a wire from/to table" />
+        </a>
+        <figcaption>Drawing "Optical Data Link V1 – System Wiring". Ladder-style layout with numbered rungs (100–107), custom component symbols, and auto-generated BOM and wire from/to reports. Click to open the full title-blocked PDF.</figcaption>
+      </figure>
+
+      <div class="grid-2">
+        <div>
+          <p><strong>What the drawing shows:</strong></p>
+          <ul>
+            <li><strong>Power rails:</strong> wire <code>100</code> (5 V from the Nano) and <code>100A</code> (GND) as the two vertical rails, with every module tied across them.</li>
+            <li><strong>Encoder input:</strong> <code>D2</code> to CLK, <code>D4</code> to DT, <code>D5</code> to SW (wires 101–103).</li>
+            <li><strong>Transmitter:</strong> <code>D3</code> drives the laser signal pin (wire 104).</li>
+            <li><strong>Receiver:</strong> the LDR signal goes to analog pin <code>A0</code> (wire 106) and is read with the ADC.</li>
+            <li><strong>Custom symbols</strong> for each module, so tags, catalog numbers and pins carry through into the reports.</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Bill of materials (from the drawing):</strong></p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Tag</th><th>Part</th><th>Description</th></tr>
+              <tr><td><code>A101</code></td><td>Nano Type-C</td><td>MCU module</td></tr>
+              <tr><td><code>ENC101</code></td><td>KY-040</td><td>Rotary encoder</td></tr>
+              <tr><td><code>LSR104</code></td><td>KY-008</td><td>Laser diode</td></tr>
+              <tr><td><code>PE106</code></td><td>KY-018</td><td>LDR module</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h4>Testing &amp; Characterization</h4>
+      <p>I wrote a menu-driven C++ test suite that runs on the Nano, so I can choose each test from the serial monitor:</p>
+      <ol class="steps">
+        <li><strong>Live readings:</strong> streams raw ADC values from the photoresistor in real time, to check beam alignment and see how much room light affects the reading.</li>
+        <li><strong>Response timing:</strong> measures how long the receiver takes to turn on and to turn off when the laser switches.</li>
+        <li><strong>Bit-rate sweep with error counting:</strong> raises the transmit bit rate step by step and counts bit errors at each speed.</li>
+      </ol>
+      <div class="callout">
+        <strong>Result:</strong> the photoresistor turns off much more slowly than it turns on, and that limits the link speed.
+        The sweep gave me a <strong>safe operating bit rate</strong> and showed what to change in Version 2:
+        replace the LDR with a faster sensor.
+      </div>
+
+      <h4>Debugging Log</h4>
+      <div class="debug">
+        <div>
+          <b>Room-light errors</b>
+          <p>Ambient light caused false bits. I recalibrated the detection thresholds and shielded the sensor from stray light.</p>
+        </div>
+        <div>
+          <b>Failed uploads to the Nano clone</b>
+          <p>Fixed by installing the CH340 USB-serial driver and selecting the "Old Bootloader" option for the ATmega328P.</p>
+        </div>
+        <div>
+          <b>Calculated vs. measured voltage gap</b>
+          <p>My measured voltages didn't match my calculations. I traced the difference to the Nano's 5 V pin supplying less than 5 V, then accounted for it.</p>
+        </div>
+      </div>
+
+      <h4>Version 2: In Progress</h4>
+      <p>
+        Version 2 uses two Nanos, one transmitting and one receiving, so it is a true point-to-point link.
+        It replaces the slow photoresistor with a <strong>BPW34 photodiode</strong> and an
+        <strong>MCP6002 transimpedance amplifier</strong>. The amplifier turns the photodiode's small current into
+        a voltage, and the faster sensor should remove the turn-off delay that limited V1.
+      </p>
+    </article>
+
+    <!-- ============ ECE 198 ============ -->
+    <article class="project" id="ece198">
+      <div class="project-head">
+        <h3>Wearable Exercise Rep Tracker for CCCARE</h3>
+        <span class="meta">ECE 198 · Fall 2026</span>
+      </div>
+      <p class="role">Team of four · My roles: ESP32 firmware &amp; enclosure design</p>
+      <div class="tags">
+        <span class="tag done">Built &amp; Demoed</span>
+        <span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">MPU-6050</span><span class="tag">I2C</span>
+        <span class="tag">Autodesk Fusion</span><span class="tag">3D Printing</span>
+      </div>
+
+      <h4>Overview</h4>
+      <p>
+        For ECE 198 (Project Studio), our team of four built and demoed a wearable that counts exercise
+        repetitions and checks movement quality. It was designed for <strong>CCCARE</strong> instructors,
+        so they can track a participant's reps and form during a session.
+      </p>
+
+      <h4>Firmware</h4>
+      <ul>
+        <li>Wrote the ESP32 firmware in C++ to read the <strong>MPU-6050</strong> 6-axis IMU (3-axis accelerometer and 3-axis gyroscope) over <strong>I2C</strong>.</li>
+        <li>Used the motion data to detect each repetition and to check movement quality (form).</li>
+      </ul>
+
+      <h4>3D Enclosure Design: Autodesk Fusion</h4>
+      <p>
+        I designed the wearable enclosure that holds the ESP32 and the sensor, and it was 3D-printed.
+        It has two parts: a base and a separate lid.
+      </p>
+      <div class="grid-2">
+        <figure class="dark">
+          <a href="assets/enclosure-base.webp" target="_blank" rel="noopener">
+            <img src="assets/enclosure-base.webp" alt="Autodesk Fusion model of the rep tracker enclosure base, with internal posts, an end-wall cutout, and side flanges with a slot" />
+          </a>
+          <figcaption>Enclosure base: a rectangular shell with internal cylindrical posts, a rectangular cutout in the end wall, and side flanges with a long slot.</figcaption>
+        </figure>
+        <figure class="dark">
+          <a href="assets/enclosure-lid.webp" target="_blank" rel="noopener">
+            <img src="assets/enclosure-lid.webp" alt="Autodesk Fusion model of the rep tracker enclosure lid with rounded corners and a stepped lip" />
+          </a>
+          <figcaption>Lid: rounded-corner plate with a stepped lip that sits inside the base walls.</figcaption>
+        </figure>
+      </div>
+      <p><strong>Design features:</strong></p>
+      <ul>
+        <li><strong>Internal posts</strong> to locate and support the electronics inside the shell.</li>
+        <li><strong>End-wall cutout</strong> to give access to the board (for example, the USB port for programming and power).</li>
+        <li><strong>Side flanges with a slot</strong> so a strap can pass through and the device can be worn.</li>
+        <li><strong>Stepped-lip lid</strong> that sits inside the walls, keeping it aligned and closing the enclosure.</li>
+        <li>Shapes kept simple and printable, with flat bases and no large overhangs.</li>
+      </ul>
+    </article>
+
+    <!-- ============ MOTOR STARTER ============ -->
+    <article class="project" id="motor-starter">
+      <div class="project-head">
+        <h3>Start/Stop Motor Control Circuit</h3>
+        <span class="meta">AutoCAD Electrical · Nov 2026</span>
+      </div>
+      <p class="role">Industrial controls drawing practice</p>
+      <div class="tags">
+        <span class="tag">AutoCAD Electrical</span><span class="tag">Ladder Logic</span><span class="tag">Motor Control</span><span class="tag">BOM</span>
+      </div>
+      <p>
+        A standard 3-wire start/stop control circuit for a conveyor motor, drawn as a ladder diagram with
+        catalog parts, so the BOM is generated from the drawing.
+      </p>
+      <figure>
+        <a href="assets/Motor_Starter_Schematic.pdf" target="_blank" rel="noopener">
+          <img src="assets/motor-starter-schematic.png" alt="AutoCAD Electrical ladder diagram of a start/stop motor starter with stop pushbutton, start pushbutton, M100 contactor coil with seal-in contact, and OL100 overload, plus a bill of materials" />
+        </a>
+        <figcaption>Drawing "Start / Stop Motor". Click to open the full title-blocked PDF.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>How it works:</strong> pressing the normally-open START button (<code>PB100A</code>) energizes the contactor coil <code>M100</code>. The coil's auxiliary NO contact, wired in parallel with START, keeps it energized (<em>seal-in</em>) after START is released.</li>
+        <li><strong>Stopping:</strong> the normally-closed STOP button (<code>PB100</code>) or the overload contact (<code>OL100</code>) breaks the rung and drops out the coil.</li>
+        <li><strong>Catalog parts:</strong> Allen-Bradley 100-C contactor (<code>100-C60KD10</code>, 110 VAC coil), green 800H start button and red 800H stop button (NEMA 4/4X).</li>
+      </ul>
+    </article>
+
+    <!-- ============ PHYSICS LABS ============ -->
+    <article class="project">
+      <div class="project-head">
+        <h3>Electrical Circuits &amp; Instrumentation Labs</h3>
+        <span class="meta">Aug 2024 – Jun 2026</span>
+      </div>
+      <p class="role">A Level Physics core practical coursework</p>
+      <div class="tags"><span class="tag">Circuit Design</span><span class="tag">Excel Curve Fitting</span><span class="tag">Uncertainty Analysis</span></div>
+      <ul>
+        <li>Designed and built test circuits to measure internal resistance, resistivity and component characteristics.</li>
+        <li>Analysed response curves in Excel with best-fit parameters, percentage errors and uncertainties, and wrote them up as formal lab reports.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2><span class="num">03.</span>Technical Skills</h2>
+    <p class="section-sub">Tools and topics I've used in projects and coursework.</p>
+    <div class="skills">
+      <div class="skill">
+        <h3>Programming</h3>
+        <div class="tags"><span class="tag">C++ (Arduino, ESP32)</span><span class="tag">ECE 150 (in progress)</span><span class="tag">Python</span></div>
+      </div>
+      <div class="skill">
+        <h3>Embedded &amp; Optoelectronics</h3>
+        <div class="tags"><span class="tag">Arduino Nano (ATmega328P)</span><span class="tag">ESP32</span><span class="tag">MPU-6050 IMU (I2C)</span><span class="tag">ADC sampling</span><span class="tag">Serial debugging</span><span class="tag">Photodiodes / TIA</span></div>
+      </div>
+      <div class="skill">
+        <h3>Design &amp; CAD</h3>
+        <div class="tags"><span class="tag">AutoCAD Electrical</span><span class="tag">Custom symbols</span><span class="tag">BOM / wire reports</span><span class="tag">Autodesk Fusion</span><span class="tag">3D printing</span></div>
+      </div>
+      <div class="skill">
+        <h3>Electrical Theory</h3>
+        <div class="tags"><span class="tag">AC theory</span><span class="tag">Impedance / reactance</span><span class="tag">Transformers</span><span class="tag">AC &amp; synchronous motors</span><span class="tag">Op-amps</span><span class="tag">Semiconductors &amp; photonics</span></div>
+      </div>
+      <div class="skill">
+        <h3>Lab &amp; Measurement</h3>
+        <div class="tags"><span class="tag">Oscilloscopes</span><span class="tag">Signal generators</span><span class="tag">Multimeters</span><span class="tag">Power supplies</span><span class="tag">Micrometers</span></div>
+      </div>
+      <div class="skill">
+        <h3>Data Analysis</h3>
+        <div class="tags"><span class="tag">CERN / LHC event data</span><span class="tag">Excel curve fitting</span><span class="tag">Uncertainty analysis</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <h2><span class="num">04.</span>Technical Experience</h2>
+        <p class="section-sub">Workshops and programs</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <p class="meta">Sep 2026</p>
+            <h3>EngSkills Microcontroller Workshop</h3>
+            <p class="org">Pearl Sullivan Engineering IDEAs Clinic, University of Waterloo</p>
+            <p>Hands-on workshop on embedded systems basics, Arduino programming, and connecting sensors and actuators (LEDs, buttons, temperature sensors, motors). It ended with a team-built mechatronics prototype.</p>
+          </div>
+          <div class="tl-item">
+            <p class="meta">2025</p>
+            <h3>CERN Particle Physics Masterclass</h3>
+            <p class="org">Khalifa University · Abu Dhabi, UAE</p>
+            <p>Analysed real LHC data with other participants, looking for signals of fundamental particles including the Z boson.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2><span class="num">05.</span>Leadership</h2>
+        <p class="section-sub">Volunteering and leadership</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <p class="meta">Aug 2024 – Jun 2025</p>
+            <h3>Head of Charity Committee</h3>
+            <p class="org">School Leadership</p>
+            <p>Led a school-wide book donation drive, coordinating teachers, collection points and committee members, to set up a small library for underprivileged children. Tutored underprivileged students in mathematics and English.</p>
+          </div>
+          <div class="tl-item">
+            <p class="meta">Jan 2025 – Mar 2025</p>
+            <h3>Chemistry Ambassador &amp; Women in STEM Volunteer</h3>
+            <p class="org">School Activities</p>
+            <p>Helped younger students with exam revision and practical technique. Helped coordinate Women in STEM events with professionals from engineering, medicine and other STEM fields.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <h2><span class="num">06.</span>Education &amp; Awards</h2>
+    <p class="section-sub">&nbsp;</p>
+    <div class="two-col">
+      <div class="timeline">
+        <div class="tl-item">
+          <p class="meta">Sep 2026 – Expected 2031</p>
+          <h3>University of Waterloo</h3>
+          <p class="org">Honours Electrical Engineering, Co-op · Faculty of Engineering</p>
+        </div>
+        <div class="tl-item">
+          <p class="meta">Aug 2024 – Jul 2026</p>
+          <h3>The British School Al Khubairat</h3>
+          <p class="org">GCE A Levels (Pearson Edexcel) · Physics A* · Mathematics A · Chemistry A</p>
+        </div>
+        <div class="tl-item">
+          <p class="meta">Completed Jun 2024</p>
+          <h3>Cranleigh School Abu Dhabi</h3>
+          <p class="org">Pearson Edexcel International GCSEs: 7 subjects, including Mathematics, Physics, Chemistry and English Language</p>
+        </div>
+      </div>
+      <div class="highlights" style="align-content:start">
+        <div class="hl"><strong>International Student Entrance Scholarship</strong><span>University of Waterloo · CAD 10,000</span></div>
+        <div class="hl"><strong>President's Scholarship</strong><span>University of Waterloo · CAD 2,000</span></div>
+        <div class="hl"><strong>Cisco Networking Academy</strong><span>IT Essentials · Intro to Data Science · Programming Essentials in Python</span></div>
+        <div class="hl"><strong>Languages</strong><span>English, Urdu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt contact">
+  <div class="container">
+    <h2><span class="num">07.</span>Get In Touch</h2>
+    <p>I'm looking for a <strong>Winter 2027 (January to April)</strong> co-op in electrical, embedded or hardware engineering. Email or LinkedIn is the best way to reach me.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:mmmalik1707@gmail.com">mmmalik1707@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/mmahad-malik" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="assets/Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Muhammad Mahad Malik · Waterloo, Ontario</div>
+</footer>
+
+</body>
+</html>
