@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Muhammad Mahad Malik, Honours Electrical Engineering Co-op student at the University of Waterloo." />
 <meta name="theme-color" content="#0a100e" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=7" />
+<link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 <header class="nav">
@@ -25,7 +25,7 @@
 <div class="page-head">
   <div class="container">
     <p class="crumbs"><a href="index.html">home</a> / <a href="projects.html">projects</a> / p-01</p>
-    <div class="proj-top" style="justify-content:flex-start;gap:14px"><span class="ref">P-01</span><span class="state"><span class="led amber"></span>V1 complete · V2 planned</span></div>
+    <div class="proj-top" style="justify-content:flex-start;gap:14px"><span class="ref">P-01</span><span class="state"><span class="led amber"></span>V1 complete · V2 in progress</span></div>
     <h1>Free-Space Optical Data Link</h1>
     <p class="lead">A laser-to-photoresistor data link on an Arduino Nano, with a four-test C++ suite that measured the receiver's limits and set a safe operating speed.</p>
     <div class="meta-row"><span>Role <b>Solo: hardware, firmware, schematic, test</b></span><span>Date <b>Nov 2026 – Present</b></span><span>Tools <b>C++, AutoCAD Electrical</b></span></div>
@@ -278,7 +278,7 @@
     <details><summary>View raw serial log</summary><a href="assets/log-encoder-demo.png" target="_blank" rel="noopener"><img src="assets/log-encoder-demo.png" alt="Serial monitor output of the encoder demo showing sent and received values matching with zero failures" class="log-img" /></a></details>
   </div>
 
-  <div class="callout reveal"><strong>Conclusion:</strong> the photoresistor turns off about 770× more slowly than it turns on, and that limits V1 to about 33 bit/s with zero errors. The planned Version 2 replaces it with a BPW34 photodiode and a transimpedance amplifier, which respond far faster, to raise that limit.</div>
+  <div class="callout reveal"><strong>Conclusion:</strong> the photoresistor turns off about 770× more slowly than it turns on, and that limits V1 to about 33 bit/s with zero errors. Version 2, now in progress, replaces it with a BPW34 photodiode and a transimpedance amplifier, which respond far faster, to raise that limit.</div>
 </section>
 
 <section id="debugging">
@@ -291,8 +291,8 @@
 </section>
 
 <section id="v2">
-  <h2><span class="ref">7</span>Version 2: planned</h2>
-  <p class="reveal">The V1 tests showed exactly what to fix, so Version 2 is my next step. It will use two Nanos, one transmitting and one receiving, so it becomes a true point-to-point link. It will replace the slow photoresistor with a <strong>BPW34 photodiode</strong> and an <strong>MCP6002 transimpedance amplifier</strong>. The amplifier turns the photodiode's small current into a voltage, and the faster sensor should remove the turn-off delay that limited V1. I'll run the same test suite on it to measure the improvement.</p>
+  <h2><span class="ref">7</span>Version 2: in progress</h2>
+  <p class="reveal">The V1 tests showed exactly what to fix, and that's what Version 2 is built around. It uses two Nanos, one transmitting and one receiving, so it becomes a true point-to-point link. It replaces the slow photoresistor with a <strong>BPW34 photodiode</strong> and an <strong>MCP6002 transimpedance amplifier</strong>. The amplifier turns the photodiode's small current into a voltage, and the faster sensor should remove the turn-off delay that limited V1. I'll run the same test suite on it to measure the improvement.</p>
   <div class="pager"><a href="projects.html"><small>← BACK</small>All projects</a><a class="next" href="rep-tracker.html"><small>NEXT · P-02 →</small>Wearable Exercise Rep Tracker</a></div>
 </section>
 
@@ -312,8 +312,8 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=7"></script>
-<script src="charts.js?v=7"></script>
-<script src="story.js?v=7"></script>
+<script src="site.js?v=8"></script>
+<script src="charts.js?v=8"></script>
+<script src="story.js?v=8"></script>
 </body>
 </html>
