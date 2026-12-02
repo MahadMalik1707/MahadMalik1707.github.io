@@ -46,21 +46,32 @@
     document.querySelectorAll("[data-stagger] > .reveal").forEach((el) => el.classList.add("in"));
   }
 
-  // Terminal typing line
-  const term = document.querySelector("[data-type]");
-  if (term) {
-    const text = term.getAttribute("data-type");
+  // Terminal typing line(s). data-type="a|b|c" types each phrase; with data-loop it
+  // deletes and cycles through them forever, otherwise it types the first one once.
+  document.querySelectorAll("[data-type]").forEach((term) => {
+    const phrases = term.getAttribute("data-type").split("|");
+    const loop = term.hasAttribute("data-loop") && phrases.length > 1;
     const cursor = '<span class="cursor"></span>';
-    if (reduce) { term.innerHTML = text + cursor; }
-    else {
-      let i = 0;
-      const tick = () => {
-        term.innerHTML = text.slice(0, i) + cursor;
-        if (i++ < text.length) setTimeout(tick, 28 + Math.random() * 40);
-      };
-      setTimeout(tick, 300);
-    }
-  }
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    term.setAttribute("aria-label", phrases[0]);
+    if (reduce) { term.innerHTML = esc(phrases[0]) + cursor; return; }
+    let p = 0, i = 0, deleting = false;
+    const tick = () => {
+      const text = phrases[p];
+      term.innerHTML = esc(text.slice(0, i)) + cursor;
+      if (!deleting) {
+        if (i < text.length) { i++; return setTimeout(tick, 30 + Math.random() * 45); }
+        if (!loop) return;
+        deleting = true;
+        return setTimeout(tick, 2600);           // hold the full line
+      }
+      if (i > 2) { i--; return setTimeout(tick, 18); }   // delete back to the "> " prompt
+      deleting = false;
+      p = (p + 1) % phrases.length;
+      setTimeout(tick, 350);
+    };
+    setTimeout(tick, 300);
+  });
 
   // Count-up numbers: <span data-count="154.8" data-dec="1" data-suffix=" ms">
   document.querySelectorAll("[data-count]").forEach((el) => {

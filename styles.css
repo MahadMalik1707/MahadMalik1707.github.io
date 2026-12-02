@@ -632,3 +632,6 @@ figure.photo img { aspect-ratio: 4 / 3; object-fit: cover; }
 .m3-note { padding: 10px 14px 12px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line-2); }
 .m3-note b { color: var(--text); }
 @media (max-width: 760px) { .m3-stage { height: 340px; } .m3-btns { margin-left: 0; } }
+
+/* Looping hero line: reserve space so the heading never jumps when the line wraps */
+@media (max-width: 760px) { .terminal-line[data-loop] { min-height: 3.3em; } }
