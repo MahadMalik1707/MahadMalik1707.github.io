@@ -668,3 +668,20 @@ figure.photo img { aspect-ratio: 4 / 3; object-fit: cover; }
   .frame span { width: 22px; }
 }
 .enc:focus:not(:focus-visible) { outline: none; }
+
+/* ---------- Key results strip (project pages) ---------- */
+.results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+.result {
+  display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 12px; color: var(--text);
+  background: var(--card); border: 1px solid var(--line-2); position: relative; overflow: hidden;
+  transition: transform 0.35s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.result::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--copper); transform: scaleY(0.35); transform-origin: top; transition: transform 0.4s var(--ease); }
+.result:hover { color: var(--text); transform: translateY(-3px); border-color: var(--copper); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+.result:hover::before { transform: scaleY(1); }
+.r-k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--muted); }
+.r-v { font-size: 2rem; font-weight: 700; line-height: 1.15; color: var(--copper-2); font-variant-numeric: tabular-nums; }
+.r-v small { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+.r-s { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 960px) { .results { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .results { grid-template-columns: 1fr; } }

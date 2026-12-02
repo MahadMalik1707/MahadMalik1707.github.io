@@ -164,3 +164,22 @@
     if (e.key === "ArrowRight") step(1);
   });
 })();
+
+// Load heavy ES modules (the three.js 3D viewers) only when their section comes near the screen.
+(function () {
+  const els = document.querySelectorAll("[data-module]");
+  if (!els.length) return;
+  const load = (el) => {
+    if (el.dataset.loaded) return;
+    el.dataset.loaded = "1";
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = el.dataset.module;
+    document.body.appendChild(s);
+  };
+  if (!("IntersectionObserver" in window)) { els.forEach(load); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } });
+  }, { rootMargin: "800px 0px" });
+  els.forEach((el) => io.observe(el));
+})();

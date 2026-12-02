@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a four-test C++ suite that measured the receiver's limits." />
 <meta name="twitter:image" content="https://mahadmalik1707.github.io/assets/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='7' width='22' height='18' rx='3' fill='%23111b17' stroke='%23e8a75a' stroke-width='2'/%3E%3Cpath d='M10 3v4M16 3v4M22 3v4M10 25v4M16 25v4M22 25v4' stroke='%23e8a75a' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="styles.css?v=14" />
+<link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
 <header class="nav">
@@ -46,6 +46,12 @@
     <div class="tags"><span class="tag">C++</span><span class="tag">Arduino Nano</span><span class="tag">AutoCAD Electrical</span><span class="tag">Optoelectronics</span><span class="tag">Test automation</span></div>
   </div>
 </div>
+<div class="container"><div class="results" data-stagger aria-label="Key results">
+  <a class="result" href="#test-3"><span class="r-k">MAX ERROR-FREE RATE</span><span class="r-v">33<small> bit/s</small></span><span class="r-s">500-bit sweep · Test 3 →</span></a>
+  <a class="result" href="#test-2"><span class="r-k">RECEIVER RESPONSE</span><span class="r-v">155<small> ms off</small></span><span class="r-s">vs 0.2 ms on · Test 2 →</span></a>
+  <a class="result" href="#test-4"><span class="r-k">FAILED TRANSFERS</span><span class="r-v">0</span><span class="r-s">live encoder data · Test 4 →</span></a>
+  <a class="result" href="#build"><span class="r-k">BUILT BY</span><span class="r-v">Solo</span><span class="r-s">every part of V1 →</span></a>
+</div></div>
 <div class="container doc">
   <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><ol><li><a href="#overview">Overview</a></li><li><a href="#how">How it works</a></li><li><a href="#build">Hardware build</a></li><li><a href="#schematic">Schematic</a></li><li><a href="#testing">Testing</a></li><li><a href="#debugging">Debugging</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#v2">Version 2</a></li></ol></nav>
   <div class="doc-body">
@@ -173,7 +179,7 @@
 <section id="build">
   <h2><span class="ref">3</span>Hardware build</h2>
   <p class="reveal">Version 1 is built on a single breadboard. The Nano clone sits on the board, and each module connects to it with jumper wires, matching the wire numbers in the schematic below. Click any photo to enlarge it.</p>
-  <div class="m3 reveal" id="model3d">
+  <div class="m3 reveal" id="model3d" data-module="model3d.js?v=15">
     <div class="m3-bar"><span class="ref">3D</span><span>Bench setup · drag to rotate, scroll to zoom, hover a part</span>
       <span class="m3-btns"><button type="button" data-act="beam">Laser: on</button><button type="button" data-act="rotate">Auto-rotate: on</button><button type="button" data-act="reset">Reset view</button></span></div>
     <div class="m3-stage"><div class="m3-loading">Loading 3D model…</div></div>
@@ -229,7 +235,7 @@
   <h2><span class="ref">5</span>Testing &amp; characterization</h2>
   <p class="reveal">I wrote a menu-driven C++ test suite that runs on the Nano. I pick a test by typing its number into the serial monitor, and the results stream back with timestamps. Each test answers one question about the link, and each one's result sets up the next. The charts below are plotted from my logged serial output, and you can open the raw log under each test.</p>
 
-  <div class="test-card reveal">
+  <div class="test-card reveal" id="test-1">
     <div class="test-head"><span class="test-num">TEST 1</span><h3>Live readings</h3></div>
     <div class="test-why">
       <p><b>What it does:</b> switches the laser on and off and streams the laser state and the raw ADC value (0–1023) from the photoresistor on <code>A0</code>.</p>
@@ -245,7 +251,7 @@
     <details><summary>View raw serial log</summary><a href="assets/log-live-readings.png" target="_blank" rel="noopener"><img width="284" height="888" src="assets/log-live-readings.png" alt="Serial monitor output of the live readings test" class="log-img narrow" /></a></details>
   </div>
 
-  <div class="test-card reveal">
+  <div class="test-card reveal" id="test-2">
     <div class="test-head"><span class="test-num">TEST 2</span><h3>Response timing</h3></div>
     <div class="test-why">
       <p><b>What it does:</b> repeatedly switches the laser and times how long the sensor takes to cross its threshold after turning on and after turning off. It also reports the "on" and "off" ADC levels for each trial.</p>
@@ -266,7 +272,7 @@
     <details><summary>View raw serial log</summary><a href="assets/log-response-timing.png" target="_blank" rel="noopener"><img width="1646" height="934" src="assets/log-response-timing.png" alt="Serial monitor output of the response timing test" class="log-img" /></a></details>
   </div>
 
-  <div class="test-card reveal">
+  <div class="test-card reveal" id="test-3">
     <div class="test-head"><span class="test-num">TEST 3</span><h3>Bit-rate sweep with error counting</h3></div>
     <div class="test-why">
       <p><b>What it does:</b> sends 500 known bits at each speed, from 50 ms per bit (20 bit/s) down to 0.5 ms per bit (~1,400 bit/s), and counts how many bits arrive wrong.</p>
@@ -278,7 +284,7 @@
     <details><summary>View raw serial log</summary><a href="assets/log-bitrate-sweep.png" target="_blank" rel="noopener"><img width="1218" height="598" src="assets/log-bitrate-sweep.png" alt="Serial monitor output of the bit-rate sweep test" class="log-img" /></a></details>
   </div>
 
-  <div class="test-card reveal">
+  <div class="test-card reveal" id="test-4">
     <div class="test-head"><span class="test-num">TEST 4</span><h3>Encoder demo: live data across the beam</h3></div>
     <div class="test-why">
       <p><b>What it does:</b> reads the rotary encoder's position, sends it over the laser at 60 ms per bit, decodes it at the photoresistor, and prints the sent value, the received value, and a count of failed transfers. Pressing the knob resets the count to zero.</p>
@@ -363,11 +369,10 @@
     <p class="foot-note">Hand-built with HTML, CSS and JavaScript · Hosted on GitHub Pages</p>
   </div>
 </footer>
-<script src="site.js?v=14"></script>
-<script src="charts.js?v=14"></script>
-<script src="encdemo.js?v=14"></script>
-<script src="story.js?v=14"></script>
+<script src="site.js?v=15"></script>
+<script src="charts.js?v=15"></script>
+<script src="encdemo.js?v=15"></script>
+<script src="story.js?v=15"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}</script>
-<script type="module" src="model3d.js?v=14"></script>
 </body>
 </html>
