@@ -160,7 +160,7 @@ def proj_card(p, i):
     <h3>{p["title"]}</h3>
     <p>{p["summary"]}</p>
     <div class="tags">{tags}</div>
-    <span class="proj-link">Open project <span class="arrow">→</span></span>
+    <span class="proj-link">{"Read the research" if p["ref"].startswith("R") else "Open project"} <span class="arrow">→</span></span>
   </div>
 </a>'''
 
