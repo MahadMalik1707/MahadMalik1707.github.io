@@ -789,3 +789,32 @@ figure.code .f { color: #7dffb5; }
 .dash .replay-bar a { margin-left: auto; font-size: 0.75rem; }
 .dash iframe { display: block; width: 100%; height: 720px; border: 0; background: #111418; }
 @media (max-width: 760px) { .dash iframe { height: 640px; } .rs-tally { margin-left: 0; } }
+
+/* ---------- Research page ---------- */
+sup.cite { font: 600 0.7em var(--mono); margin-left: 2px; white-space: nowrap; }
+sup.cite a { color: var(--copper); }
+.srcfig { background: #0d1311; }
+.srcfig img { background: #fff; }
+.srcfig figcaption .src { display: block; margin-top: 4px; font-family: var(--mono); font-size: 0.74rem; color: var(--copper-2); }
+.srcfig.wide img { max-height: 440px; object-fit: contain; }
+.spec-table { border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: var(--card); }
+.spec-table td { font-size: 0.9rem; color: #c9d4cf; }
+.spec-table td.v { white-space: normal; min-width: 130px; }
+.spec-table.fixes td:first-child { min-width: 120px; color: var(--text); }
+.anglecalc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: center; background: #060b09; border: 1px solid var(--line-2); border-radius: 12px; padding: 16px; margin: 12px 0 18px; }
+.anglecalc svg { width: 100%; height: auto; border-radius: 8px; }
+.ac-trace { stroke: var(--laser); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(255,90,90,0.6)); transition: all 0.25s var(--ease); }
+.ac-arc { fill: none; stroke: #e6ece9; stroke-width: 1.5; }
+.ac-lbl { fill: var(--muted); font: 11px var(--mono); }
+.ac-lbl.hi { fill: #e6ece9; }
+.ac-side { display: flex; flex-direction: column; gap: 12px; }
+.ac-side label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 0.88rem; }
+.ac-side label b { color: var(--text); font-family: var(--mono); }
+.ac-side input[type=range] { width: 100%; accent-color: var(--copper); }
+.ac-out { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 14px; }
+.ac-note { color: #c9d4cf; font-size: 0.88rem; }
+ol.refs { padding-left: 22px; }
+ol.refs li { margin-bottom: 14px; color: #c9d4cf; font-size: 0.9rem; scroll-margin-top: 90px; }
+ol.refs li:target { background: var(--copper-dim); border-radius: 6px; }
+ol.refs .note { display: block; margin-top: 4px; color: var(--muted); font-size: 0.84rem; }
+@media (max-width: 760px) { .anglecalc { grid-template-columns: 1fr; } }

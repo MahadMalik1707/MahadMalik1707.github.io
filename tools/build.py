@@ -6,7 +6,7 @@ Edit page content HERE, not in the generated *.html files."""
 import pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1])
-V = "23"  # cache-busting version for CSS/JS
+V = "25"  # cache-busting version for CSS/JS
 
 EMAIL = "mmmalik1707@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mmahad-malik"
@@ -114,6 +114,11 @@ PROJECTS = [
          thumb='<div class="proj-thumb dark"><img src="assets/thumb-case-3d.webp" alt="3D model of the rep tracker enclosure with the lid on" /></div>',
          summary="Team of four. Wearable bands that count reps and check form in CCCARE exercise classes, with a live instructor dashboard. I wrote the ESP32 band and hub firmware, the dashboard, and designed the 3D-printed enclosure.",
          tags=["ESP32", "C++", "MPU-6050 · I2C", "ESP-NOW", "Sensor fusion", "Autodesk Fusion"]),
+    dict(slug="glass-weave-skew.html", ref="R-01", title="Glass-Weave Skew in High-Speed PCBs",
+         status=("amber", "Research in progress"), date="Oct 2026 – Present",
+         thumb='<div class="proj-thumb dark"><img src="assets/research/weave-cross-section.webp" alt="Microscope cross-section of a circuit board: one trace of a differential pair sits over a glass weave bundle and the other over epoxy" loading="lazy" /></div>',
+         summary="Independent research into how the woven fibreglass inside a circuit board makes the two halves of a high-speed differential pair arrive at different times, and a comparison of five published fixes across eight sources.",
+         tags=["Signal integrity", "High-speed PCB", "Differential pairs", "Literature review"]),
     dict(slug="motor-control.html", ref="P-03", title="Start/Stop Motor Control Circuit",
          status=("green", "Drawing complete"), date="Nov 2026",
          thumb='<div class="proj-thumb"><img class="contain" src="assets/motor-starter-schematic.png" alt="Ladder diagram of a start/stop motor circuit" /></div>',
@@ -882,8 +887,122 @@ rep_page = page_head(P, "Wearable bands that count exercise reps and check form,
                      [("Role", "Firmware, dashboard & enclosure"), ("Date", P["date"]), ("Team", "4")]) + REP_RESULTS + doc(
     [("overview", "Overview"), ("system", "System"), ("reps", "Rep counting"), ("dashboard", "Dashboard"), ("firmware", "Firmware"), ("enclosure", "3D enclosure"), ("lessons", "Lessons")], rep_sections)
 
-# ------------------------------------------------------------------ MOTOR CONTROL
+# ------------------------------------------------------------------ GLASS-WEAVE SKEW RESEARCH
 P = PROJECTS[2]
+
+def cite(*ns):
+    return '<sup class="cite">[' + ", ".join(f'<a href="#ref-{n}">{n}</a>' for n in ns) + ']</sup>'
+
+def src_fig(img, alt, caption, ref, wide=False):
+    return f'''<figure class="srcfig{" wide" if wide else ""} reveal"><a href="assets/research/{img}" data-lightbox="gws" data-caption="{_html.escape(caption)}"><img src="assets/research/{img}" alt="{alt}" loading="lazy" /></a>
+    <figcaption>{caption} <span class="src">Source: {ref}</span></figcaption></figure>'''
+
+GWS_RESULTS = '''<div class="container"><div class="results" data-stagger aria-label="Key numbers from the sources">
+  <a class="result" href="#size"><span class="r-k">WORST-CASE SKEW</span><span class="r-v">~7<small> ps/inch</small></span><span class="r-s">measured across glass styles [3] →</span></a>
+  <a class="result" href="#size"><span class="r-k">GLASS vs RESIN Dk</span><span class="r-v">~6<small> vs ~3.5</small></span><span class="r-s">signals slow down over glass [1] →</span></a>
+  <a class="result" href="#fixes"><span class="r-k">ANGLE NEEDED</span><span class="r-v">1–2°<small> in theory</small></span><span class="r-s">10° used in practice [1] →</span></a>
+  <a class="result" href="#fixes"><span class="r-k">COST OF ROTATING</span><span class="r-v">~10%</span><span class="r-s">expected cost adder [1] →</span></a>
+</div></div>
+'''
+
+gws_sections = f'''
+<section id="problem">
+  <h2><span class="ref">1</span>The problem</h2>
+  <p class="reveal">Most circuit boards are made from woven fibreglass cloth held together with epoxy resin. The glass and the epoxy have different dielectric constants (Dk), about <b>6</b> for glass and <b>3.5</b> for epoxy{cite(1)}, and signals travel more slowly through the material with the higher Dk. Published values vary with the material: 4.4–6.1 for glass and about 3.2 for resin in one study{cite(2)}, and about 6.9 and 2.8 in current server-board materials{cite(4)}.</p>
+  <p class="reveal">High-speed data travels on a <b>differential pair</b>: two matched copper traces carrying opposite signals. If one trace runs along a glass bundle while its partner runs over resin, half of the signal arrives late, like a relay team with one runner on pavement and the other on sand. This intra-pair <b>skew</b> turns part of the signal into common-mode noise, shrinks the receiver's eye and can add crosstalk and EMI{cite(1)}. Asymmetry between the two halves of a pair is a main cause of common-mode noise{cite(6)}.</p>
+  <div class="grid-2">
+    {src_fig("weave-styles.webp", "Six woven fibreglass fabric styles under magnification: 106, 1080, 2113, 2116, 1652 and 7628", "Common glass-cloth styles, magnified. Open weaves such as 106 and 1080 leave large resin-only gaps between bundles; tighter styles such as 7628 are more uniform.", "Kuchy &amp; Loyer [1], Fig. 1")}
+    {src_fig("weave-cross-section.webp", "Board cross-section: trace D+ sits over epoxy only while trace D− sits over a glass weave bundle", "A real cross-section. The two traces of one pair (D+ and D−) sit over different materials, epoxy only under one and a glass bundle under the other, so they see different Dk and propagate at different speeds.", "Kuchy &amp; Loyer [1], Fig. 2")}
+  </div>
+  <div class="callout reveal"><b>Why it matters now:</b> high-performance computing needs more than 100 Gb/s per link, and signal integrity on the board and package is named as one of the bottlenecks to reaching it{cite(6)}. Most serial-link specs cap intra-pair skew at about 20% of a bit: roughly <b>20 ps at 10 Gb/s</b> but only <b>8 ps at 28 Gb/s</b>{cite(3)}. Length mismatch is easy to control (about 6 mils of extra length is 1 ps, and layout tools hold pairs within about 5 mils{cite(3, 7)}), so the glass under the traces becomes the skew that's left.</div>
+</section>
+
+<section id="size">
+  <h2><span class="ref">2</span>How big is the effect?</h2>
+  <div class="table-wrap reveal"><table class="spec-table">
+    <thead><tr><th>Finding</th><th>Conditions</th><th>Source</th></tr></thead><tbody>
+      <tr><td class="v">~7 ps/inch</td><td>typical worst case measured across many glass styles</td><td>{cite(3)}</td></tr>
+      <tr><td class="v">60 ps (≈2.5 ps/inch)</td><td>measured between the p and n lines of a 24-inch backplane channel</td><td>{cite(3)}</td></tr>
+      <tr><td class="v">up to 6 ps/inch</td><td>current server-board materials, differential signalling at 64 Gb/s and above</td><td>{cite(4)}</td></tr>
+      <tr><td class="v">7.2 ps</td><td>across a 1.2-inch CPU breakout, too tight for zig-zag routing</td><td>{cite(4)}</td></tr>
+      <tr><td class="v">59 ps (4.2 ps/inch)</td><td>worst case on 3313 glass in uncoupled traces (data from Ritchey et al., DesignCon 2013, as cited in [2])</td><td>{cite(2)}</td></tr>
+      <tr><td class="v">~6 ps over 6 inches</td><td>measured worst case for tightly coupled pairs on 3313 glass; 2116-glass board showed skew "nearly undetectable"</td><td>{cite(2)}</td></tr>
+      <tr><td class="v">eye 38.3 → 35.4 ps wide<br />0.78 → 0.47 V tall</td><td>modelled 25 Gb/s signal, ±10% resin imbalance between the two traces (loosely coupled)</td><td>{cite(2)}</td></tr>
+    </tbody></table></div>
+  {src_fig("eye-skew-25g.webp", "Two eye diagrams at 25 Gb/s: with no imbalance the eye is 38.3 ps wide and 0.78 V tall; with imbalance it shrinks to 35.43 ps and 0.47 V", "What skew does to a 25 Gb/s eye: left, a balanced pair; right, the same link with a ±10% resin imbalance between the traces. The eye loses about 3 ps of width and 40% of its height.", "Shlepnev &amp; Nwachukwu [2], slide 14", wide=True)}
+  {src_fig("backplane-60ps.webp", "Two step responses, one per line of a differential pair, offset in time by about 60 picoseconds", "Measured on a real 24-inch backplane: the same step arrives on the two lines of one pair about 60 ps apart. Boards like this can look like a channel with excess loss, working with some cards and failing with others.", "Bogatin et al. [3], Fig. 2")}
+  <h4>Why reported numbers vary so much</h4>
+  <p class="reveal">Measuring the effect is hard in itself. Bogatin et al. built a test board able to resolve about 0.04 ps/inch, and found that the alignment between the lines and the weave dominates the result{cite(3)}. Over a 4-inch line, drifting by just one weave pitch is only <b>0.32°</b>, and a rotation of <b>0.3°</b> completely hides the true skew. Most of their production boards were misaligned by more than 0.5°, which may explain why published skew values for the same glass vary so widely{cite(3)}. Newer 2D cross-sectional simulation methods aim to predict weave skew more quickly than full 3D models{cite(5)}.</p>
+  {src_fig("skew-vs-angle.webp", "Scatter plot of measured skew in picoseconds per inch against angle in radians, falling from about 6.5 at zero angle to under 1 beyond 0.01 radians, with a model curve", "Measured skew (red) against the angle between lines and weave, with their simple model (blue). By 0.01 rad (about 0.6°) the skew has fallen from over 6 ps/inch to under 1.", "Bogatin et al. [3], Fig. 16", wide=True)}
+</section>
+
+<section id="fixes">
+  <h2><span class="ref">3</span>Five fixes, compared</h2>
+  <p class="reveal">The sources describe five main ways to stop one trace of a pair spending more time over glass than the other. I compared them on how well they work and what they cost to make.</p>
+  <div class="table-wrap reveal"><table class="spec-table fixes">
+    <thead><tr><th>Fix</th><th>How it works</th><th>Evidence</th><th>Trade-offs</th></tr></thead><tbody>
+      <tr><td><b>Glass construction</b></td><td>Choose glass with fewer resin gaps: spread glass, two plies instead of one, or a different glass type, so both traces see a similar mix.</td><td>Two plies of 1067 instead of one cut skew from 6.5–7.6 to 1.23 ps/inch; spread, 2-ply L-glass reached 0.81 ps/inch{cite(3)}. Spread glass alone made no real difference in the one direct test (7.0 vs 6.8 ps/inch){cite(3)}. The more open 3313 performed worse than 1078{cite(4)}, and a 2116 board showed almost no skew{cite(2)}.</td><td>No cost data in the sources.</td></tr>
+      <tr><td><b>Angled routing</b></td><td>Run the pair at a small angle to the weave so both traces cross several bundles and the delays average out.</td><td>Crossing two bundles needs θ = tan⁻¹(0.04/L), only 1–2° for typical lengths{cite(1)}. Traces at 7° showed no imbalance and no significant change in the eye at 25 Gb/s{cite(2)}. A model suggests more than about 0.6° keeps skew acceptable at 28 Gb/s{cite(3)}.</td><td>No added fabrication step, and could be low-cost if laminate and fab vendors controlled the alignment{cite(3)}; but small angles may cause Bloch-wave resonances (seen near 35 GHz at 12°){cite(3)}.</td></tr>
+      <tr><td><b>Zig-zag routing</b></td><td>Route the traces in a gentle zig-zag so each crosses glass and resin in turn.</td><td>Works in open board areas{cite(4)}.</td><td>Not possible in a CPU breakout, where traces must run straight; longer traces can enlarge the board{cite(4)}.</td></tr>
+      <tr><td><b>Rotated layout or glass</b></td><td>Rotate the whole artwork (or the glass) about 10° on the panel.</td><td>Intel test boards showed no manufacturing problems: trace widths, feature positions, solder joints, stiffness and warpage up to 240 °C were all unaffected{cite(1)}.</td><td>Expected ~10% cost adder from larger panels{cite(1)}; the supplier "un-rotated" the first boards, so rotation must be on the fab drawing{cite(1)}.</td></tr>
+      <tr><td><b>Jogged routing</b></td><td>Split a short trace in two and offset the second half by half a weave pitch.</td><td>Over a 1.2-inch breakout, skew fell from 7.2 ps by about 5 ps, roughly two-thirds{cite(4)}. Adding extra copper cut skew below 1 ps/inch but added crosstalk{cite(4)}.</td><td>Cost not discussed.</td></tr>
+    </tbody></table></div>
+
+  <h4>How much angle is enough?</h4>
+  <p class="reveal">If a pair crosses two weave bundles along its length, the fast and slow sections cancel out. With bundles about 20 mils apart, that needs θ = tan⁻¹(0.04/L), where L is the trace length in inches{cite(1)}. The angle needed falls quickly with length, but boards can arrive with the weave itself skewed by up to 5°, which is why Intel chose a conservative 10°{cite(1)}. Try it:</p>
+  <div class="anglecalc reveal" id="anglecalc">
+    <svg viewBox="0 0 420 200" id="ac-svg" role="img" aria-label="Glass weave bundles with a differential pair drawn at the calculated angle"></svg>
+    <div class="ac-side">
+      <label>Trace length <b id="ac-l-v">4.0 in</b><input type="range" id="ac-l" min="5" max="250" value="40" /></label>
+      <div class="ac-out"><span class="r-k">ANGLE TO CROSS 2 BUNDLES</span><span class="r-v" id="ac-deg">0.57°</span><span class="r-s">θ = tan⁻¹(0.04 / L) · from [1]</span></div>
+      <p class="ac-note" id="ac-note"></p>
+    </div>
+  </div>
+  {src_fig("rotation-angle.webp", "Slide showing a 106-style weave with a differential pair at angle theta, the formula theta = arctan(0.04/L), and a graph of required rotation falling from about 2.3 degrees at 1 inch to near 0 at 25 inches", "The source of the angle rule: the pair needs to cross two bundles about 20 mils apart. The graph shows the rotation needed falling below 0.5° beyond about 5 inches.", "Kuchy &amp; Loyer [1], slide &ldquo;How Much Rotation is Enough?&rdquo;", wide=True)}
+  {src_fig("trace-placement-3313.webp", "Magnified 3313 glass with test traces drawn in best-case and worst-case positions relative to the bundles", "How the worst case was found: test pairs were placed at offsets across the weave so that one lands with each trace on a different material (worst case) and another with both on the same (best case).", "Shlepnev &amp; Nwachukwu [2], slide 9", wide=True)}
+</section>
+
+<section id="takeaways">
+  <h2><span class="ref">4</span>What I took away</h2>
+  <div class="grid g2" data-stagger>
+    <div class="card"><strong>Small angles go a long way</strong><span class="sub">Theory says 1–2° is enough{cite(1)}, a 7° model removed the imbalance{cite(2)}, and measurements show skew collapsing by about 0.6°{cite(3)}. Angled routing looks like the best value, but none of the sources put a cost on it.</span></div>
+    <div class="card"><strong>Rotation is proven but costly</strong><span class="sub">Rotating the whole layout works and doesn't hurt manufacturing{cite(1)}, but it costs about 10% more and has to be spelled out on the fab drawing or a supplier may quietly undo it{cite(1)}.</span></div>
+    <div class="card"><strong>Material choice matters</strong><span class="sub">Using two plies of glass instead of one gave the biggest measured drop{cite(3)}, and tighter styles helped in other studies{cite(2, 4)}, but I found no cost data to weigh against the other fixes.</span></div>
+    <div class="card"><strong>Tight spaces need new tricks</strong><span class="sub">Zig-zag routing doesn't fit a CPU breakout, so jogged routing is the newer option for those last 1–2 inches{cite(4)}.</span></div>
+  </div>
+</section>
+
+<section id="sources">
+  <h2><span class="ref">5</span>Sources</h2>
+  <p class="reveal">I checked each source for who wrote it, whether it was peer reviewed, how recent it is and whether the authors had a reason to favour one fix.</p>
+  <ol class="refs reveal">
+    <li id="ref-1">J. Kuchy and J. Loyer, "Image rotation to mitigate the fiberweave effect: Its impact on PCB manufacturing," presented at IPC APEX EXPO, 2008. [Online]. Available: <a href="https://www.ipc.org/system/files/technical_resource/E9%26S32_01.pdf" target="_blank" rel="noopener">ipc.org</a>
+      <span class="note">Intel engineers, published by IPC (the main standards body for PCB manufacturing). Conference paper, not peer reviewed. Older (evaluated 10 Gb/s links), but faster links make skew worse. Intel sells neither board materials nor rotation, so little reason to favour this fix, and the authors report the downsides.</span></li>
+    <li id="ref-2">Y. Shlepnev and C. Nwachukwu, "Modelling skew and jitter induced by fiber weave effect in PCB dielectrics," presented at 2014 IEEE Int. Symp. Electromagn. Compat., Raleigh, NC, USA, Aug. 2014. [Online]. Available: <a href="https://www.isola-group.com/wp-content/uploads/Modelling-Skew-and-Jitter-induced-by-fiber-weave-effect-in-PCB-dielectrics-2.pdf" target="_blank" rel="noopener">isola-group.com</a>
+      <span class="note">Co-authored by Isola, a board-material maker, and Simberian, whose software was used, so results that favour their materials or tools are read with care. Combines modelling with measured test boards.</span></li>
+    <li id="ref-3">E. Bogatin, B. Hargin, V. S. S. T. Paladugu, D. DeGroot, A. Koul, S. Baek, and M. Sapozhnikov, "New characterization technique for glass-weave skew," <i>Signal Integrity Journal</i>, Mar. 2, 2017. Also presented as Part 2 at DesignCon 2017, Santa Clara, CA, USA. [Online]. Available: <a href="https://www.researchgate.net/publication/327079248_New_Characterization_Technique_for_Glass_Weave_Skew_Part_2" target="_blank" rel="noopener">researchgate.net</a>
+      <span class="note">Measurement-focused, with authors from Teledyne LeCroy, the University of Colorado, CCN and Cisco. One co-author works for Nan Ya Plastics, a laminate maker, so material conclusions are read with that in mind. The authors openly report results that didn't match their expectations.</span></li>
+    <li id="ref-4">C. Yan et al., "Mitigation of fiber weave induced intra-pair skew for differential signaling at 64Gbps and above," in Proc. 2024 IEEE Int. Symp. Electromagn. Compat., Signal &amp; Power Integrity (EMC+SIPI), Phoenix, AZ, USA, 2024, pp. 575–579. doi: <a href="https://doi.org/10.1109/EMCSIPI49824.2024.10705575" target="_blank" rel="noopener">10.1109/EMCSIPI49824.2024.10705575</a>
+      <span class="note">Eight Intel engineers, IEEE peer reviewed, recent. Simulation only, one weave direction, no cost data.</span></li>
+    <li id="ref-5">V. Khilkevich and S. Hinaga, "Modelling weave effect in PCBs using 2D cross-sectional analysis," in Proc. 2024 IEEE Int. Symp. Electromagn. Compat., Signal &amp; Power Integrity (EMC+SIPI), Phoenix, AZ, USA, 2024, pp. 330–335. doi: <a href="https://doi.org/10.1109/EMCSIPI49824.2024.10705435" target="_blank" rel="noopener">10.1109/EMCSIPI49824.2024.10705435</a>
+      <span class="note">Recent, peer reviewed; faster simulation of weave skew.</span></li>
+    <li id="ref-6">Y. Zhao, "Research on high-speed PCB design based on signal integrity analysis," in Proc. 2015 Int. Conf. Intell. Syst. Res. Mechatronics Eng. (ISRME), Zhengzhou, China, 2015, pp. 1956–1959. doi: <a href="https://doi.org/10.2991/isrme-15.2015.402" target="_blank" rel="noopener">10.2991/isrme-15.2015.402</a>
+      <span class="note">Broad review of signal integrity and EMC; used for background on data-rate demand and common-mode noise.</span></li>
+    <li id="ref-7">K. Kumar, "A comprehensive study of signal integrity challenges and solutions in high-speed PCB design," TechRxiv, preprint, Sep. 2025. doi: <a href="https://doi.org/10.36227/techrxiv.175825866.66964328/v1" target="_blank" rel="noopener">10.36227/techrxiv.175825866.66964328/v1</a>
+      <span class="note">Recent survey, not peer reviewed; good beginner background on reflections, crosstalk, jitter, TDR and VNA testing. Recommends matching pair lengths within ±5 mils. Doesn't cover glass weave.</span></li>
+    <li id="ref-8">M. Anandan, P. Rajeswari, N. Suresh Kumar, A. Gobinath, and L. Andal, "Extensive signal integrity analysis for high-speed printed circuit boards in advanced IoT applications," in Proc. 2024 Int. BIT Conf. (BITCON), Dhanbad, India, 2024, pp. 1–6. doi: <a href="https://doi.org/10.1109/BITCON63716.2024.10984469" target="_blank" rel="noopener">10.1109/BITCON63716.2024.10984469</a>
+      <span class="note">Background on crosstalk and ways to reduce it (wider spacing, routing adjacent layers at right angles). No measured data, and many self-citations. Doesn't cover glass weave.</span></li>
+  </ol>
+  <p class="chart-note reveal">Figures are reproduced from the openly published papers [1], [2] and [3] for commentary and education, with credit in each caption; they remain the property of their authors and publishers.</p>
+  {pager(2)}
+</section>
+'''
+gws_page = page_head(P, "How the woven fibreglass inside a circuit board skews high-speed differential pairs, how large the effect is, and what the published fixes cost, from eight sources.",
+                     [("Type", "Independent research"), ("Date", P["date"]), ("Sources", "8")]) + GWS_RESULTS + doc(
+    [("problem", "The problem"), ("size", "How big it is"), ("fixes", "Fixes compared"), ("takeaways", "Takeaways"), ("sources", "Sources")], gws_sections)
+
+# ------------------------------------------------------------------ MOTOR CONTROL
+P = PROJECTS[3]
 motor_sections = f'''
 <section id="overview">
   <h2><span class="ref">1</span>Overview</h2>
@@ -922,7 +1041,7 @@ motor_sections = f'''
       <tr data-tag="PB100A"><td><code>PB100A</code></td><td class="v">800H-BR1A</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, green, 1 NO 1 NC</td></tr>
       <tr data-tag="PB100"><td><code>PB100</code></td><td class="v">800H-BR6D2</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, red, 1 NC</td></tr>
     </tbody></table></div></div>
-  {pager(2)}
+  {pager(3)}
 </section>
 '''
 motor_page = page_head(P, "A conveyor-motor start/stop circuit with seal-in and overload protection, drawn as an AutoCAD Electrical ladder diagram.",
@@ -953,6 +1072,7 @@ DESCS = {
     "optical-link.html": "A laser data link on an Arduino Nano: AutoCAD Electrical schematic, hardware photos, and a five-test C++ suite that measured the receiver's limits.",
     "rep-tracker.html": "ECE 198 team project: ESP32 + MPU-6050 bands that count reps and check form, an ESP-NOW hub with its own Wi-Fi, a live instructor dashboard, and a 3D-printed enclosure.",
     "motor-control.html": "A conveyor-motor start/stop circuit with seal-in and overload protection, drawn as an AutoCAD Electrical ladder diagram.",
+    "glass-weave-skew.html": "Research on glass-weave skew in high-speed PCBs: why woven fibreglass skews differential pairs, how large the effect is, and five published fixes compared, with sources.",
 }
 n = 1 + len([p for p in PROJECTS if p.get("slug")])
 pages = [
@@ -960,7 +1080,8 @@ pages = [
     ("projects.html", "Projects | Muhammad Mahad Malik", "Projects", projects_body, 2, ""),
     ("optical-link.html", "Free-Space Optical Data Link | Muhammad Mahad Malik", "Projects", optical_page, 3, f'<script src="charts.js?v={V}"></script>\n<script src="schematic.js?v={V}"></script>\n<script src="encdemo.js?v={V}"></script>\n<script src="msgdemo.js?v={V}"></script>\n<script src="story.js?v={V}"></script>\n<script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}}}</script>'),
     ("rep-tracker.html", "Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik", "Projects", rep_page, 4, f'<script src="repsim.js?v={V}"></script>\n<script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}}}</script>'),
-    ("motor-control.html", "Start/Stop Motor Control | Muhammad Mahad Malik", "Projects", motor_page, 5, f'<script src="schematic.js?v={V}"></script>'),
+    ("glass-weave-skew.html", "Glass-Weave Skew Research | Muhammad Mahad Malik", "Projects", gws_page, 5, f'<script src="gws.js?v={V}"></script>'),
+    ("motor-control.html", "Start/Stop Motor Control | Muhammad Mahad Malik", "Projects", motor_page, 6, f'<script src="schematic.js?v={V}"></script>'),
     ("404.html", "Page not found | Muhammad Mahad Malik", "", notfound_body, "—", ""),
 ]
 import re
