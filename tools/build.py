@@ -24,7 +24,7 @@ CHIP = '''<svg viewBox="0 0 48 36" aria-hidden="true"><g stroke="#e8a75a" stroke
 <circle cx="13" cy="12" r="1.6" fill="#e8a75a"/>
 <text x="24" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#e6ece9">MM</text></svg>'''
 
-NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("index.html#experience", "Experience"), ("index.html#education", "Education")]
+NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("research.html", "Research"), ("index.html#experience", "Experience"), ("index.html#education", "Education")]
 
 
 SITE = "https://mahadmalik1707.github.io/"
@@ -114,11 +114,6 @@ PROJECTS = [
          thumb='<div class="proj-thumb dark"><img src="assets/thumb-case-3d.webp" alt="3D model of the rep tracker enclosure with the lid on" /></div>',
          summary="Team of four. Wearable bands that count reps and check form in CCCARE exercise classes, with a live instructor dashboard. I wrote the ESP32 band and hub firmware, the dashboard, and designed the 3D-printed enclosure.",
          tags=["ESP32", "C++", "MPU-6050 · I2C", "ESP-NOW", "Sensor fusion", "Autodesk Fusion"]),
-    dict(slug="glass-weave-skew.html", ref="R-01", title="Glass-Weave Skew in High-Speed PCBs",
-         status=("amber", "Research in progress"), date="Oct 2026 – Present",
-         thumb='<div class="proj-thumb dark"><img src="assets/research/weave-cross-section.webp" alt="Microscope cross-section of a circuit board: one trace of a differential pair sits over a glass weave bundle and the other over epoxy" loading="lazy" /></div>',
-         summary="Independent research into how the woven fibreglass inside a circuit board makes the two halves of a high-speed differential pair arrive at different times, and a comparison of five published fixes across eight sources.",
-         tags=["Signal integrity", "High-speed PCB", "Differential pairs", "Literature review"]),
     dict(slug="motor-control.html", ref="P-03", title="Start/Stop Motor Control Circuit",
          status=("green", "Drawing complete"), date="Nov 2026",
          thumb='<div class="proj-thumb"><img class="contain" src="assets/motor-starter-schematic.png" alt="Ladder diagram of a start/stop motor circuit" /></div>',
@@ -133,6 +128,15 @@ PROJECTS = [
 <text x="218" y="125" fill="#93a59d" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">ε, r</text></svg></div>''',
          summary="A Level Physics core practicals. I designed and built test circuits to measure internal resistance, resistivity and component characteristics, then analysed the response curves in Excel with best-fit parameters, percentage errors and uncertainties in formal lab reports.",
          tags=["Circuit design", "Excel curve fitting", "Uncertainty analysis"]),
+]
+
+# Research lives in its own tab, separate from the build projects.
+RESEARCH = [
+    dict(slug="glass-weave-skew.html", ref="R-01", title="Glass-Weave Skew in High-Speed PCBs",
+         status=("amber", "Research in progress"), date="Oct 2026 – Present",
+         thumb='<div class="proj-thumb dark"><img src="assets/research/weave-cross-section.webp" style="object-position:center 12%" alt="Microscope cross-section of a circuit board: one trace of a differential pair sits over a glass weave bundle and the other over epoxy" loading="lazy" /></div>',
+         summary="How the woven fibreglass inside a circuit board makes the two halves of a high-speed differential pair arrive at different times, how large the effect is, and five published fixes compared across eight sources.",
+         tags=["Signal integrity", "High-speed PCB", "Differential pairs", "Literature review"]),
 ]
 
 
@@ -170,13 +174,13 @@ def pager(idx):
     return f'<div class="pager">{left}{right}</div>'
 
 
-def page_head(p, lead, meta):
+def page_head(p, lead, meta, section=("projects.html", "projects")):
     led, label = p["status"]
     tags = "".join(f'<span class="tag">{t}</span>' for t in p["tags"])
     meta_html = "".join(f"<span>{k} <b>{v}</b></span>" for k, v in meta)
     return f'''<div class="page-head">
   <div class="container">
-    <p class="crumbs"><a href="index.html">home</a> / <a href="projects.html">projects</a> / {p["ref"].lower()}</p>
+    <p class="crumbs"><a href="index.html">home</a> / <a href="{section[0]}">{section[1]}</a> / {p["ref"].lower()}</p>
     <div class="proj-top" style="justify-content:flex-start;gap:14px"><span class="ref">{p["ref"]}</span><span class="state"><span class="led {"amber" if led=="amber" else ""}"></span>{label}</span></div>
     <h1>{p["title"]}</h1>
     <p class="lead">{lead}</p>
@@ -305,9 +309,20 @@ home_body = f'''
   </div>
 </section>
 
+<section id="research">
+  <div class="container">
+    {sec_head("U3", "Research")}
+    <p class="section-sub">Reading the published work on a problem, checking the sources, and comparing the fixes.</p>
+    <div class="proj-grid">
+      {"".join(proj_card(p, i) for i, p in enumerate(RESEARCH))}
+    </div>
+    <div class="btns reveal" style="margin-top:28px;justify-content:center"><a class="btn" href="research.html">All research {ICON["arrow"]}</a></div>
+  </div>
+</section>
+
 <section id="skills">
   <div class="container">
-    {sec_head("U3", "Technical skills")}
+    {sec_head("U4", "Technical skills")}
     <p class="section-sub">Tools and topics I've used in projects and coursework.</p>
     <div class="grid g3" data-stagger>
       <div class="card skill"><h3><span class="ref">S1</span>Programming</h3><div class="tags"><span class="tag">C++ (Arduino, ESP32)</span><span class="tag">ECE 150 (in progress)</span><span class="tag">Python</span></div></div>
@@ -324,7 +339,7 @@ home_body = f'''
   <div class="container">
     <div class="two-col">
       <div>
-        {sec_head("U4", "Experience")}
+        {sec_head("U5", "Experience")}
         <p class="section-sub">Workshops and programs</p>
         <div class="timeline" data-stagger>
           <div class="tl-item"><span class="when">Sep 2026</span><h3>EngSkills Microcontroller Workshop</h3><span class="org">Pearl Sullivan Engineering IDEAs Clinic, University of Waterloo</span><p>Hands-on workshop on embedded systems basics, Arduino programming, and connecting sensors and actuators (LEDs, buttons, temperature sensors, motors). It ended with a team-built mechatronics prototype.</p></div>
@@ -332,7 +347,7 @@ home_body = f'''
         </div>
       </div>
       <div>
-        {sec_head("U5", "Leadership")}
+        {sec_head("U6", "Leadership")}
         <p class="section-sub">Volunteering and leadership</p>
         <div class="timeline" data-stagger>
           <div class="tl-item"><span class="when">Aug 2024 – Jun 2025</span><h3>Head of Charity Committee</h3><span class="org">School Leadership</span><p>Led a school-wide book donation drive, coordinating teachers, collection points and committee members, to set up a small library for underprivileged children. Tutored underprivileged students in mathematics and English.</p></div>
@@ -345,7 +360,7 @@ home_body = f'''
 
 <section id="education">
   <div class="container">
-    {sec_head("U6", "Education &amp; awards")}
+    {sec_head("U7", "Education &amp; awards")}
     <p class="section-sub">&nbsp;</p>
     <div class="two-col">
       <div class="timeline" data-stagger>
@@ -391,6 +406,26 @@ projects_body = f'''
   <div class="container">
     <div class="proj-grid">
       {"".join(proj_card(p, i) for i, p in enumerate(PROJECTS))}
+    </div>
+  </div>
+</section>
+'''
+
+# ------------------------------------------------------------------ RESEARCH INDEX
+research_body = f'''
+<div class="page-head">
+  <div class="container">
+    <p class="crumbs"><a href="index.html">home</a> / research</p>
+    <p class="terminal-line" data-type="&gt; ls ./research"></p>
+    <h1>Research</h1>
+    <p class="lead">Topics I've researched in depth: what the published papers say, how reliable each source is, and how the proposed fixes compare. Every claim links to its source.</p>
+    <div class="meta-row"><span>Topics <b>{len(RESEARCH)}</b></span><span>Sources reviewed <b>8</b></span></div>
+  </div>
+</div>
+<section>
+  <div class="container">
+    <div class="proj-grid">
+      {"".join(proj_card(p, i) for i, p in enumerate(RESEARCH))}
     </div>
   </div>
 </section>
@@ -888,7 +923,7 @@ rep_page = page_head(P, "Wearable bands that count exercise reps and check form,
     [("overview", "Overview"), ("system", "System"), ("reps", "Rep counting"), ("dashboard", "Dashboard"), ("firmware", "Firmware"), ("enclosure", "3D enclosure"), ("lessons", "Lessons")], rep_sections)
 
 # ------------------------------------------------------------------ GLASS-WEAVE SKEW RESEARCH
-P = PROJECTS[2]
+P = RESEARCH[0]
 
 def cite(*ns):
     return '<sup class="cite">[' + ", ".join(f'<a href="#ref-{n}">{n}</a>' for n in ns) + ']</sup>'
@@ -1006,15 +1041,15 @@ gws_sections = f'''
       <span class="note">Background on crosstalk and ways to reduce it (wider spacing, routing adjacent layers at right angles). No measured data, and many self-citations. Doesn't cover glass weave.</span></li>
   </ol>
   <p class="chart-note reveal">Figures are reproduced from the openly published papers [1], [2] and [3] for commentary and education, with credit in each caption; they remain the property of their authors and publishers.</p>
-  {pager(2)}
+  <div class="pager"><a href="research.html"><small>← BACK</small>All research</a><a class="next" href="projects.html"><small>SEE ALSO →</small>Projects</a></div>
 </section>
 '''
 gws_page = page_head(P, "How the woven fibreglass inside a circuit board skews high-speed differential pairs, how large the effect is, and what the published fixes cost, from eight sources.",
-                     [("Type", "Independent research"), ("Date", P["date"]), ("Sources", "8")]) + GWS_RESULTS + doc(
+                     [("Type", "Independent research"), ("Date", P["date"]), ("Sources", "8")], section=("research.html", "research")) + GWS_RESULTS + doc(
     [("problem", "The problem"), ("size", "How big it is"), ("fixes", "Fixes compared"), ("takeaways", "Takeaways"), ("sources", "Sources")], gws_sections)
 
 # ------------------------------------------------------------------ MOTOR CONTROL
-P = PROJECTS[3]
+P = PROJECTS[2]
 motor_sections = f'''
 <section id="overview">
   <h2><span class="ref">1</span>Overview</h2>
@@ -1053,7 +1088,7 @@ motor_sections = f'''
       <tr data-tag="PB100A"><td><code>PB100A</code></td><td class="v">800H-BR1A</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, green, 1 NO 1 NC</td></tr>
       <tr data-tag="PB100"><td><code>PB100</code></td><td class="v">800H-BR6D2</td><td>Push button, momentary, NEMA 4/4X, 30.5 mm, red, 1 NC</td></tr>
     </tbody></table></div></div>
-  {pager(3)}
+  {pager(2)}
 </section>
 '''
 motor_page = page_head(P, "A conveyor-motor start/stop circuit with seal-in and overload protection, drawn as an AutoCAD Electrical ladder diagram.",
@@ -1085,15 +1120,17 @@ DESCS = {
     "rep-tracker.html": "ECE 198 team project: ESP32 + MPU-6050 bands that count reps and check form, an ESP-NOW hub with its own Wi-Fi, a live instructor dashboard, and a 3D-printed enclosure.",
     "motor-control.html": "A conveyor-motor start/stop circuit with seal-in and overload protection, drawn as an AutoCAD Electrical ladder diagram.",
     "glass-weave-skew.html": "Research on glass-weave skew in high-speed PCBs: why woven fibreglass skews differential pairs, how large the effect is, and five published fixes compared, with sources.",
+    "research.html": "Research by Muhammad Mahad Malik: in-depth reviews of published work on high-speed PCB signal integrity, with every source cited.",
 }
-n = 1 + len([p for p in PROJECTS if p.get("slug")])
+n = 3 + len([p for p in PROJECTS if p.get("slug")]) + len(RESEARCH)
 pages = [
     ("index.html", "Muhammad Mahad Malik | Electrical Engineering Co-op", "Home", home_body, 1, ""),
     ("projects.html", "Projects | Muhammad Mahad Malik", "Projects", projects_body, 2, ""),
     ("optical-link.html", "Free-Space Optical Data Link | Muhammad Mahad Malik", "Projects", optical_page, 3, f'<script src="charts.js?v={V}"></script>\n<script src="schematic.js?v={V}"></script>\n<script src="encdemo.js?v={V}"></script>\n<script src="msgdemo.js?v={V}"></script>\n<script src="story.js?v={V}"></script>\n<script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}}}</script>'),
     ("rep-tracker.html", "Wearable Rep Tracker (ECE 198) | Muhammad Mahad Malik", "Projects", rep_page, 4, f'<script src="repsim.js?v={V}"></script>\n<script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/"}}}}</script>'),
-    ("glass-weave-skew.html", "Glass-Weave Skew Research | Muhammad Mahad Malik", "Projects", gws_page, 5, f'<script src="gws.js?v={V}"></script>'),
-    ("motor-control.html", "Start/Stop Motor Control | Muhammad Mahad Malik", "Projects", motor_page, 6, f'<script src="schematic.js?v={V}"></script>'),
+    ("motor-control.html", "Start/Stop Motor Control | Muhammad Mahad Malik", "Projects", motor_page, 5, f'<script src="schematic.js?v={V}"></script>'),
+    ("research.html", "Research | Muhammad Mahad Malik", "Research", research_body, 6, ""),
+    ("glass-weave-skew.html", "Glass-Weave Skew Research | Muhammad Mahad Malik", "Research", gws_page, 7, f'<script src="gws.js?v={V}"></script>'),
     ("404.html", "Page not found | Muhammad Mahad Malik", "", notfound_body, "—", ""),
 ]
 import re
