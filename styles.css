@@ -818,3 +818,4 @@ ol.refs li { margin-bottom: 14px; color: #c9d4cf; font-size: 0.9rem; scroll-marg
 ol.refs li:target { background: var(--copper-dim); border-radius: 6px; }
 ol.refs .note { display: block; margin-top: 4px; color: var(--muted); font-size: 0.84rem; }
 @media (max-width: 760px) { .anglecalc { grid-template-columns: 1fr; } }
+.srcfig.own img { background: transparent; }

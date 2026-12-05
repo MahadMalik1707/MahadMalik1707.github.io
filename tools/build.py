@@ -6,7 +6,7 @@ Edit page content HERE, not in the generated *.html files."""
 import pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1])
-V = "25"  # cache-busting version for CSS/JS
+V = "26"  # cache-busting version for CSS/JS
 
 EMAIL = "mmmalik1707@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mmahad-malik"
@@ -897,6 +897,10 @@ def src_fig(img, alt, caption, ref, wide=False):
     return f'''<figure class="srcfig{" wide" if wide else ""} reveal"><a href="assets/research/{img}" data-lightbox="gws" data-caption="{_html.escape(caption)}"><img src="assets/research/{img}" alt="{alt}" loading="lazy" /></a>
     <figcaption>{caption} <span class="src">Source: {ref}</span></figcaption></figure>'''
 
+def own_fig(img, alt, caption, basis):
+    return f'''<figure class="srcfig own wide reveal"><a href="assets/research/{img}" data-lightbox="gws" data-caption="{_html.escape(caption)}"><img src="assets/research/{img}" alt="{alt}" loading="lazy" /></a>
+    <figcaption>{caption} <span class="src">My diagram, based on {basis}</span></figcaption></figure>'''
+
 GWS_RESULTS = '''<div class="container"><div class="results" data-stagger aria-label="Key numbers from the sources">
   <a class="result" href="#size"><span class="r-k">WORST-CASE SKEW</span><span class="r-v">~7<small> ps/inch</small></span><span class="r-s">measured across glass styles [3] →</span></a>
   <a class="result" href="#size"><span class="r-k">GLASS vs RESIN Dk</span><span class="r-v">~6<small> vs ~3.5</small></span><span class="r-s">signals slow down over glass [1] →</span></a>
@@ -934,8 +938,9 @@ gws_sections = f'''
   {src_fig("backplane-60ps.webp", "Two step responses, one per line of a differential pair, offset in time by about 60 picoseconds", "Measured on a real 24-inch backplane: the same step arrives on the two lines of one pair about 60 ps apart. Boards like this can look like a channel with excess loss, working with some cards and failing with others.", "Bogatin et al. [3], Fig. 2")}
   <h4>Why reported numbers vary so much</h4>
   <p class="reveal">Measuring the effect is hard in itself. Bogatin et al. built a test board able to resolve about 0.04 ps/inch, and found that the alignment between the lines and the weave dominates the result{cite(3)}. Over a 4-inch line, drifting by just one weave pitch is only <b>0.32°</b>, and a rotation of <b>0.3°</b> completely hides the true skew. Most of their production boards were misaligned by more than 0.5°, which may explain why published skew values for the same glass vary so widely{cite(3)}.</p>
-  <p class="reveal">Simulating it is hard too. Full 3D electromagnetic models of the weave are accurate but computationally expensive, and simpler approximations often lack accuracy. Khilkevich and Hinaga proposed a 2D cross-sectional method that keeps a field solver's accuracy at much lower cost, fast enough to model several-inch lines in reasonable time{cite(5)}. They also note that over long enough lines, weave skew can raise insertion loss at frequencies as low as a few GHz{cite(5)}.</p>
   {src_fig("skew-vs-angle.webp", "Scatter plot of measured skew in picoseconds per inch against angle in radians, falling from about 6.5 at zero angle to under 1 beyond 0.01 radians, with a model curve", "Measured skew (red) against the angle between lines and weave, with their simple model (blue). By 0.01 rad (about 0.6°) the skew has fallen from over 6 ps/inch to under 1.", "Bogatin et al. [3], Fig. 16", wide=True)}
+  <p class="reveal">Simulating it is hard too. Full 3D electromagnetic models of the weave are accurate but computationally expensive, and simpler approximations often lack accuracy. Khilkevich and Hinaga proposed a 2D cross-sectional method that keeps a field solver's accuracy at much lower cost, fast enough to model several-inch lines in reasonable time{cite(5)}. They also note that over long enough lines, weave skew can raise insertion loss at frequencies as low as a few GHz{cite(5)}.</p>
+  {own_fig("slicing-2d.svg", "Diagram: a trace over the glass weave is cut into thin slices; each slice is solved as a 2D cross-section to get inductance and capacitance per unit length, and the slices are cascaded to get the total delay", "The 2D method in outline: cut the line into thin slices, solve each cross-section for its inductance and capacitance per unit length, then cascade the slices. Their 1000-slice test line took 82 s on 12 parallel workers.", "Khilkevich &amp; Hinaga [5]")}
 </section>
 
 <section id="fixes">
@@ -949,6 +954,11 @@ gws_sections = f'''
       <tr><td><b>Rotated layout or glass</b></td><td>Rotate the whole artwork (or the glass) about 10° on the panel.</td><td>Intel test boards showed no manufacturing problems: trace widths, feature positions, solder joints, stiffness and warpage up to 240 °C were all unaffected{cite(1)}.</td><td>Expected ~10% cost adder from larger panels{cite(1)}, because fewer boards fit on each panel{cite(4)}; the supplier "un-rotated" the first boards, so rotation must be on the fab drawing{cite(1)}.</td></tr>
       <tr><td><b>Jogged routing</b></td><td>Split a short trace into two segments and offset the second by half a weave pitch, so its skew cancels the first. Common server glass has a 14–18 mil pitch, so a 7.9-mil offset worked best.</td><td>Over a 1.2-inch breakout, skew fell from 7.2 ps by about 5 ps, roughly two-thirds{cite(4)}. A related trick, extra copper (CuMax) that covers the glass window, cut skew below 1 ps/inch{cite(4)}.</td><td>Cost not discussed. Extra copper adds via-to-line crosstalk{cite(4)}.</td></tr>
     </tbody></table></div>
+
+  <h4>How jogged routing cancels skew</h4>
+  <p class="reveal">Near the worst-case position, skew changes with the trace's position across the weave like a sine wave whose period is about one weave pitch, so it can be positive at one position and negative at another{cite(4)}. Splitting the breakout into two segments offset by half a pitch puts the second segment on the opposite sign, and the two partly cancel{cite(4)}.</p>
+  {own_fig("jogged-routing.svg", "Diagram: a straight differential pair keeps P over glass and N over resin; a jogged pair shifts by half a weave pitch halfway along so the roles swap; below, a sine curve of skew against position shows the two segments at opposite signs", "Straight vs. jogged breakout. In the jogged version the second segment is shifted half a weave pitch, so its skew has the opposite sign to the first.", "Yan et al. [4], Fig. 8 and Sec. II")}
+  {own_fig("skew-mitigation-bars.svg", "Bar chart: worst-case skew over a 1.2-inch breakout is 7.2 ps with no mitigation, about 2.2 ps with jogged routing and under 1.2 ps with extra copper; a dashed line marks a quarter of a PCIe 6.0 unit interval at about 7.8 ps", "The numbers side by side. Without mitigation the skew is close to a quarter of a PCIe 6.0 unit interval. Jogged routing and CuMax values are derived from the reductions the paper reports.", "values reported by Yan et al. [4]")}
 
   <h4>How much angle is enough?</h4>
   <p class="reveal">If a pair crosses two weave bundles along its length, the fast and slow sections cancel out. With bundles about 20 mils apart, that needs θ = tan⁻¹(0.04/L), where L is the trace length in inches{cite(1)}. The angle needed falls quickly with length, but boards can arrive with the weave itself skewed by up to 5°, which is why Intel chose a conservative 10°{cite(1)}. Try it:</p>
